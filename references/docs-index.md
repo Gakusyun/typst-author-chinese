@@ -1,8 +1,8 @@
 # Typst 官方文档索引
 
-本文件是 `docs/` 目录的快速导航。references/ 下的文件是中文排版常见问题的精简参考；当 references 中找不到答案时，请查阅本索引对应的官方文档。
+本文件是 `docs/` 目录的快速导航，对应 Typst **0.15.1**。references/ 下的文件是中文排版常见问题的精简参考；当 references 中找不到答案时，请查阅本索引对应的官方文档。
 
-> 路径均相对于本项目根目录。例如 `docs/reference/model/title.md`。
+> 路径均相对于本项目根目录。例如 `docs/reference/model/title.md`。0.15 的破坏性变更见 `references/typst-0.15.md`。
 
 ## 入门
 
@@ -31,7 +31,9 @@
 
 | 函数 | 路径 | 说明 |
 |------|------|------|
-| `document` | `docs/reference/model/document.md` | 文档元数据（标题、作者等） |
+| `document` | `docs/reference/model/document.md` | 文档元数据；bundle 导出中的单个文档 |
+| `asset` | `docs/reference/model/asset.md` | bundle 导出中的静态资源（0.15+） |
+| `divider` | `docs/reference/model/divider.md` | 主题分隔线（0.15+） |
 | `title` | `docs/reference/model/title.md` | 文档标题 |
 | `heading` | `docs/reference/model/heading.md` | 章节标题 |
 | `outline` | `docs/reference/model/outline.md` | 目录 |
@@ -127,7 +129,7 @@
 | `rect` / `square` | `docs/reference/visualize/rect.md` / `square.md` | 矩形 / 正方形 |
 | `circle` / `ellipse` | `docs/reference/visualize/circle.md` / `ellipse.md` | 圆 / 椭圆 |
 | `polygon` | `docs/reference/visualize/polygon.md` | 多边形 |
-| `path` / `curve` | `docs/reference/visualize/path.md` / `curve.md` | 路径 / 曲线 |
+| `curve` | `docs/reference/visualize/curve.md` | 曲线（0.15 起原 `path` 元素并入 `curve`） |
 | `tiling` | `docs/reference/visualize/tiling.md` | 平铺图案 |
 
 ## 内省（Introspection）
@@ -160,7 +162,7 @@
 | `eval` | `docs/reference/foundations/eval.md` | 动态求值 |
 | `repr` | `docs/reference/foundations/repr.md` | 调试表示 |
 | `sys` | `docs/reference/foundations/sys.md` | 系统信息 |
-| `selector` | `docs/reference/foundations/selector.md` | 选择器 |
+| `selector` | `docs/reference/foundations/selector.md` | 选择器；`within` 用于局部查询（0.15+） |
 | `label` | `docs/reference/foundations/label.md` | 标签 |
 | `arguments` | `docs/reference/foundations/arguments.md` | 函数参数 |
 | `plugin` | `docs/reference/foundations/plugin.md` | 插件 |
@@ -168,6 +170,7 @@
 | `std` | `docs/reference/foundations/std.md` | 标准库 |
 | `symbol` | `docs/reference/foundations/symbol.md` | 符号类型 |
 | `target` | `docs/reference/foundations/target.md` | 导出目标检测 |
+| `path` | `docs/reference/foundations/path.md` | 项目相对文件路径类型（0.15+） |
 | `version` | `docs/reference/foundations/version.md` | 版本号 |
 | `module` | `docs/reference/foundations/module.md` | 模块 |
 
@@ -198,11 +201,14 @@
 | PNG 导出 | `docs/reference/png.md` | 图片导出 |
 | SVG 导出 | `docs/reference/svg.md` | 矢量图导出 |
 | HTML 导出 | `docs/reference/html/index.md` | HTML 导出（实验性） |
+| HTML 元素 | `docs/reference/html/elem.md` / `frame.md` / `typed.md` | 原始元素 / SVG 嵌入 / 类型化元素 |
+| Bundle 导出 | `docs/reference/bundle.md` | 单项目多文件输出（0.15+，实验性） |
 
 ## 更新日志
 
 | 版本 | 路径 |
 |------|------|
+| 0.15.x | `docs/changelog/0.15.0.md` ~ `0.15.1.md` |
 | 0.14.x | `docs/changelog/0.14.0.md` ~ `0.14.2.md` |
 | 0.13.x | `docs/changelog/0.13.0.md` ~ `0.13.1.md` |
 | 0.12.0 | `docs/changelog/0.12.0.md` |

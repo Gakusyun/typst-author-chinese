@@ -17,32 +17,60 @@ $ f(x, y) := cases(
 ) $
 ```
 
+## Parameters
+
 ```typst
-#math.cases(
-  delim: none | str | array | symbol,
+math.cases(
+  delim: none | str | symbol | array,
   reverse: bool,
   gap: relative,
-  children
+  children: content,
 ) -> content
 ```
 
-## Parameters
+### `delim`
 
-- delim:
-  - description: The delimiter to use. Can be a single character specifying the left delimiter, in which case the right delimiter is inferred. Otherwise, can be an array containing a left and a right delimiter. ```typst #set math.cases(delim: "[") $ x = cases(1, 2) $ ```
-  - type: none | str | array | symbol
-  - default: ("{", "}")
-- reverse:
-  - description: Whether the direction of cases should be reversed. ```typst #set math.cases(reverse: true) $ cases(1, 2) = x $ ```
-  - type: bool
-  - default: false
-- gap:
-  - description: The gap between branches. ```typst #set math.cases(gap: 1em) $ x = cases(1, 2) $ ```
-  - type: relative
-  - default: 0 % + 0.2em
-- children:
-  - description: The branches of the case distinction.
-  - type: content
-  - default: None
+[none](../foundations/none.md) or [str](../foundations/str.md) or [symbol](../foundations/symbol.md) or [array](../foundations/array.md)
 
+Default: ("{", "}")
 
+The delimiter to use.
+
+Can be a single character specifying the left delimiter, in which case the right delimiter is inferred. Otherwise, can be an array containing a left and a right delimiter.
+
+```typst
+#set math.cases(delim: "[")
+$ x = cases(1, 2) $
+```
+
+### `reverse`
+
+[bool](../foundations/bool.md)
+
+Default: false
+
+Whether the direction of cases should be reversed.
+
+```typst
+#set math.cases(reverse: true)
+$ cases(1, 2) = x $
+```
+
+### `gap`
+
+[relative](../layout/relative.md)
+
+Default: 0% + 0.2em
+
+The gap between branches.
+
+```typst
+#set math.cases(gap: 1em)
+$ x = cases(1, 2) $
+```
+
+### `children`
+
+[content](../foundations/content.md)
+
+The branches of the case distinction.

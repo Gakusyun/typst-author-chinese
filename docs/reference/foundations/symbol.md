@@ -2,12 +2,12 @@
 
 A Unicode symbol.
 
-Typst defines common symbols so that they can easily be written with standard keyboards. The symbols are defined in modules, from which they can be accessed using [field access notation](/docs/reference/scripting/#fields):
+Typst defines common symbols so that they can easily be written with standard keyboards. The symbols are defined in modules, from which they can be accessed using [field access notation](../scripting.md#fields):
 
-- General symbols are defined in the [`sym` module](/docs/reference/symbols/sym/) and are accessible without the `sym.` prefix in math mode.
-- Emoji are defined in the [`emoji` module](/docs/reference/symbols/emoji/)
+-   General symbols are defined in the [`sym` module](../symbols/sym.md) and are accessible without the `sym.` prefix in math mode.
+-   Emoji are defined in the [`emoji` module](../symbols/emoji.md)
 
-Moreover, you can define custom symbols with this type's constructor function.
+Moreover, you can define custom symbols with this type’s constructor function.
 
 ```typst
 #sym.arrow.r \
@@ -25,7 +25,6 @@ $arrow.t.quad$
 ```
 
 ## Constructor
-## symbol
 
 Create a custom symbol with modifiers.
 
@@ -46,16 +45,13 @@ Create a custom symbol with modifiers.
 ```
 
 ```typst
-#symbol(
-  variants
-) -> symbol
+symbol(variants: str | array) -> symbol
 ```
 
-### Parameters
+### `variants`
 
-- variants:
-  - description: The variants of the symbol. Can be a just a string consisting of a single character for the modifierless variant or an array with two strings specifying the modifiers and the symbol. Individual modifiers should be separated by dots. When displaying a symbol, Typst selects the first from the variants that have all attached modifiers and the minimum number of other modifiers.
-  - type: str | array
-  - default: None
+[str](str.md) or [array](array.md)
 
+The variants of the symbol.
 
+Can be a just a string consisting of a single character for the modifierless variant or an array with two strings specifying the modifiers and the symbol. Individual modifiers should be separated by dots. When displaying a symbol, Typst selects the first from the variants that have all attached modifiers and the minimum number of other modifiers.

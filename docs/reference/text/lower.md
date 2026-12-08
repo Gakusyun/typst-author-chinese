@@ -12,17 +12,14 @@ Converts a string or content to lowercase.
 #lower[already low]
 ```
 
-```typst
-#lower(
-  text
-) -> str content
-```
-
 ## Parameters
 
-- text:
-  - description: The text to convert to lowercase.
-  - type: str | content
-  - default: None
+```typst
+lower(text: str | content) -> str | content
+```
 
+### `text`
 
+[str](../foundations/str.md) or [content](../foundations/content.md)
+
+The text to convert to lowercase.

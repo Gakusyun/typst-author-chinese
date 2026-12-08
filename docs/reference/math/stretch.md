@@ -15,22 +15,37 @@ $ x stretch(harpoons.ltrb, size: #3em) y
     stretch(\[, size: #150%) z $
 ```
 
+## Parameters
+
 ```typst
-#math.stretch(
-  body,
-  size: relative
+math.stretch(
+  body: content,
+  size: relative,
 ) -> content
 ```
 
-## Parameters
+### `body`
 
-- body:
-  - description: The glyph to stretch.
-  - type: content
-  - default: None
-- size:
-  - description: The size to stretch to, relative to the maximum size of the glyph and its attachments.
-  - type: relative
-  - default: 100 % + 0pt
+[content](../foundations/content.md)
 
+The glyph to stretch.
 
+### `size`
+
+[relative](../layout/relative.md)
+
+Default: 100% + 0pt
+
+The size to stretch to, relative to the maximum size of the glyph and its attachments.
+
+Note that the resulting glyph may not have the exact desired size. A stretched glyph may be either a pre-defined glyph, or a glyph assembled from building blocks provided by the font. The possible sizes may not cover the entire span. In the example below, when the `size` parameter is increased from `101%` to `200%`, the selected glyph remains the same, so the actual size does not change.
+
+```typst
+#for size in (
+  100%, // short
+  101%, 200%, // tall
+  201%, 300%, 400%, 500%, 600%, // taller
+) {
+  $stretch(integral, size: #size)$
+}
+```

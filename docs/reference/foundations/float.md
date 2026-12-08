@@ -2,9 +2,9 @@
 
 A floating-point number.
 
-A limited-precision representation of a real number. Typst uses 64 bits to store floats. Wherever a float is expected, you can also pass an [integer](/docs/reference/foundations/int/).
+A limited-precision representation of a real number. Typst uses 64 bits to store floats. Wherever a float is expected, you can also pass an [integer](int.md).
 
-You can convert a value to a float with this type's constructor.
+You can convert a value to a float with this type’s constructor.
 
 NaN and positive infinity are available as `float.nan` and `float.inf` respectively.
 
@@ -17,14 +17,13 @@ NaN and positive infinity are available as `float.nan` and `float.inf` respectiv
 ```
 
 ## Constructor
-## float
 
 Converts a value to a float.
 
-- Booleans are converted to `0.0` or `1.0`.
-- Integers are converted to the closest 64-bit float. For integers with absolute value less than `calc.pow(2, 53)`, this conversion is exact.
-- Ratios are divided by 100%.
-- Strings are parsed in base 10 to the closest 64-bit float. Exponential notation is supported.
+-   Booleans are converted to `0.0` or `1.0`.
+-   Integers are converted to the closest 64-bit float. For integers with absolute value less than `calc.pow(2, 53)`, this conversion is exact.
+-   Ratios are divided by 100%.
+-   Strings are parsed in base 10 to the closest 64-bit float. Exponential notation is supported.
 
 ```typst
 #float(false) \
@@ -36,22 +35,18 @@ Converts a value to a float.
 ```
 
 ```typst
-#float(
-  value
-) -> float
+float(value: bool | int | float | ratio | decimal | str) -> float
 ```
 
-### Parameters
+### `value`
 
-- value:
-  - description: The value that should be converted to a float.
-  - type: bool | int | float | ratio | str | decimal
-  - default: None
+[bool](bool.md) or [int](int.md) or [float](float.md) or [ratio](../layout/ratio.md) or [decimal](decimal.md) or [str](str.md)
 
+The value that should be converted to a float.
 
-## Methods
+## Definitions
 
-## float.is-nan
+### `float.is-nan`
 
 Checks if a float is not a number.
 
@@ -63,7 +58,11 @@ In IEEE 754, more than one bit pattern represents a NaN. This function returns `
 #float.is-nan(float.nan)
 ```
 
-## float.is-infinite
+```typst
+float.is-nan() -> bool
+```
+
+### `float.is-infinite`
 
 Checks if a float is infinite.
 
@@ -75,13 +74,17 @@ Floats can represent positive infinity and negative infinity. This function retu
 #float.is-infinite(float.inf)
 ```
 
-## float.signum
+```typst
+float.is-infinite() -> bool
+```
+
+### `float.signum`
 
 Calculates the sign of a floating point number.
 
-- If the number is positive (including `+0.0`), returns `1.0`.
-- If the number is negative (including `-0.0`), returns `-1.0`.
-- If the number is NaN, returns `float.nan`.
+-   If the number is positive (including `+0.0`), returns `1.0`.
+-   If the number is negative (including `-0.0`), returns `-1.0`.
+-   If the number is NaN, returns `float.nan`.
 
 ```typst
 #(5.0).signum() \
@@ -90,7 +93,11 @@ Calculates the sign of a floating point number.
 #float.nan.signum()
 ```
 
-## float.from-bytes
+```typst
+float.signum() -> float
+```
+
+### `float.from-bytes`
 
 Interprets bytes as a float.
 
@@ -100,24 +107,34 @@ Interprets bytes as a float.
 ```
 
 ```typst
-#float.from-bytes(
-  bytes,
-  endian: str
+float.from-bytes(
+  bytes: bytes,
+  endian: str,
 ) -> float
 ```
 
-### Parameters
+#### `bytes`
 
-- bytes:
-  - description: The bytes that should be converted to a float. Must have a length of either 4 or 8. The bytes are then interpreted in [IEEE 754](https://en.wikipedia.org/wiki/IEEE_754)\'s binary32 (single-precision) or binary64 (double-precision) format depending on the length of the bytes.
-  - type: bytes
-  - default: None
-- endian:
-  - description: The endianness of the conversion.
-  - type: str
-  - default: "little"
+[bytes](bytes.md)
 
-## float.to-bytes
+The bytes that should be converted to a float.
+
+Must have a length of either 4 or 8. The bytes are then interpreted in [IEEE 754](https://en.wikipedia.org/wiki/IEEE_754)′s binary32 (single-precision) or binary64 (double-precision) format depending on the length of the bytes.
+
+#### `endian`
+
+[str](str.md)
+
+Default: "little"
+
+The endianness of the conversion.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"big"` | Big-endian byte order: The highest-value byte is at the beginning of the bytes. |
+| `"little"` | Little-endian byte order: The lowest-value byte is at the beginning of the bytes. |
+
+### `float.to-bytes`
 
 Converts a float to bytes.
 
@@ -127,21 +144,31 @@ Converts a float to bytes.
 ```
 
 ```typst
-#float.to-bytes(
+float.to-bytes(
   endian: str,
-  size: int
+  size: int,
 ) -> bytes
 ```
 
-### Parameters
+#### `endian`
 
-- endian:
-  - description: The endianness of the conversion.
-  - type: str
-  - default: "little"
-- size:
-  - description: The size of the resulting bytes. This must be either 4 or 8. The call will return the representation of this float in either [IEEE 754](https://en.wikipedia.org/wiki/IEEE_754)\'s binary32 (single-precision) or binary64 (double-precision) format depending on the provided size.
-  - type: int
-  - default: 8
+[str](str.md)
 
+Default: "little"
 
+The endianness of the conversion.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"big"` | Big-endian byte order: The highest-value byte is at the beginning of the bytes. |
+| `"little"` | Little-endian byte order: The lowest-value byte is at the beginning of the bytes. |
+
+#### `size`
+
+[int](int.md)
+
+Default: 8
+
+The size of the resulting bytes.
+
+This must be either 4 or 8. The call will return the representation of this float in either [IEEE 754](https://en.wikipedia.org/wiki/IEEE_754)′s binary32 (single-precision) or binary64 (double-precision) format depending on the provided size.

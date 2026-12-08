@@ -6,7 +6,7 @@ Aligns content horizontally and vertically.
 
 ## Example
 
-Let's start with centering our content horizontally:
+Let’s start with centering our content horizontally:
 
 ```typst
 #set page(height: 120pt)
@@ -31,7 +31,7 @@ a new paragraph.
 
 ## Combining alignments
 
-You can combine two alignments with the `+` operator. Let's also only apply this to one piece of content by using the function form instead of a set rule:
+You can combine two alignments with the `+` operator. Let’s also only apply this to one piece of content by using the function form instead of a set rule:
 
 ```typst
 #set page(height: 120pt)
@@ -61,28 +61,42 @@ You can use varying alignments for layout containers and the elements within the
 
 ## Alignment within the same line
 
-The `align` function performs block-level alignment and thus always interrupts the current paragraph. To have different alignment for parts of the same line, you should use [fractional spacing](/docs/reference/layout/h/) instead:
+The `align` function performs block-level alignment and thus always interrupts the current paragraph. To have different alignment for parts of the same line, you should use [fractional spacing](h.md) instead:
 
 ```typst
 Start #h(1fr) End
 ```
 
+## Parameters
+
 ```typst
-#align(
-  alignment,
-  body
+align(
+  alignment: alignment,
+  body: content,
 ) -> content
 ```
 
-## Parameters
+### `alignment`
 
-- alignment:
-  - description: The [alignment](/docs/reference/layout/alignment/) along both axes. ```typst #set page(height: 6cm) #set text(lang: "ar") مثال #align(  end + horizon,  rect(inset: 12pt)[ركن] ) ```
-  - type: alignment
-  - default: start + top
-- body:
-  - description: The content to align.
-  - type: content
-  - default: None
+[alignment](alignment.md)
 
+Default: start + top
 
+The [alignment](alignment.md) along both axes.
+
+```typst
+#set page(height: 6cm)
+#set text(lang: "ar")
+
+مثال
+#align(
+  end + horizon,
+  rect(inset: 12pt)[ركن]
+)
+```
+
+### `body`
+
+[content](../foundations/content.md)
+
+The content to align.

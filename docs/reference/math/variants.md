@@ -2,28 +2,27 @@
 
 Alternate typefaces within formulas.
 
-These functions are distinct from the [`text`](/docs/reference/text/text/) function because math fonts contain multiple variants of each letter.
+These functions are distinct from the [`text`](../text/text.md) function because math fonts contain multiple variants of each letter.
 
-# math.serif
+## Functions
+
+### `serif`
 
 Serif (roman) font style in math.
 
 This is already the default.
 
 ```typst
-#math.serif(
-  body
-) -> content
+math.serif(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The content to style.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# math.sans
+The content to style.
+
+### `sans`
 
 Sans-serif font style in math.
 
@@ -32,19 +31,16 @@ $ sans(A B C) $
 ```
 
 ```typst
-#math.sans(
-  body
-) -> content
+math.sans(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The content to style.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# math.frak
+The content to style.
+
+### `frak`
 
 Fraktur font style in math.
 
@@ -53,19 +49,16 @@ $ frak(P) $
 ```
 
 ```typst
-#math.frak(
-  body
-) -> content
+math.frak(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The content to style.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# math.mono
+The content to style.
+
+### `mono`
 
 Monospace font style in math.
 
@@ -74,23 +67,20 @@ $ mono(x + y = z) $
 ```
 
 ```typst
-#math.mono(
-  body
-) -> content
+math.mono(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The content to style.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# math.bb
+The content to style.
+
+### `bb`
 
 Blackboard bold (double-struck) font style in math.
 
-For uppercase latin letters, blackboard bold is additionally available through [symbols](/docs/reference/symbols/sym/) of the form `NN` and `RR`.
+For uppercase latin letters, blackboard bold is additionally available through [symbols](../symbols/sym.md) of the form `NN` and `RR`.
 
 ```typst
 $ bb(b) $
@@ -99,19 +89,16 @@ $ f: NN -> RR $
 ```
 
 ```typst
-#math.bb(
-  body
-) -> content
+math.bb(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The content to style.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# math.cal
+The content to style.
+
+### `cal`
 
 Calligraphic (chancery) font style in math.
 
@@ -119,22 +106,19 @@ Calligraphic (chancery) font style in math.
 Let $cal(P)$ be the set of ...
 ```
 
-This is the default calligraphic/script style for most math fonts. See [`scr`](/docs/reference/math/variants/#functions-scr) for more on how to get the other style (roundhand).
+This is the default calligraphic/script style for most math fonts. See [`scr`](#functions-scr) for more on how to get the other style (roundhand).
 
 ```typst
-#math.cal(
-  body
-) -> content
+math.cal(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The content to style.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# math.scr
+The content to style.
+
+### `scr`
 
 Script (roundhand) font style in math.
 
@@ -145,7 +129,7 @@ maps $cal(L)$.
 
 There are two ways that fonts can support differentiating `cal` and `scr`. The first is using Unicode variation sequences. This works out of the box in Typst, however only a few math fonts currently support this.
 
-The other way is using [font features](/docs/reference/text/text/#parameters-features). For example, the roundhand style might be available in a font through the _stylistic set 1_ (`ss01`) feature. To use it in Typst, you could then define your own version of `scr` like in the example below.
+The other way is using [font features](../text/text.md#parameters-features). For example, the roundhand style might be available in a font through the _[stylistic set](../text/text.md#parameters-stylistic-set) 1_ (`ss01`) feature. To use it in Typst, you could then define your own version of `scr` like in the example below.
 
 ```typst
 #let scr(it) = text(
@@ -157,16 +141,11 @@ We establish $cal(P) != scr(P)$.
 ```
 
 ```typst
-#math.scr(
-  body
-) -> content
+math.scr(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The content to style.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-
+The content to style.

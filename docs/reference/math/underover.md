@@ -4,7 +4,9 @@ Delimiters above or below parts of an equation.
 
 The braces and brackets further allow you to add an optional annotation below or above themselves.
 
-# math.underline
+## Functions
+
+### `underline`Element
 
 A horizontal line under content.
 
@@ -13,19 +15,16 @@ $ underline(1 + 2 + ... + 5) $
 ```
 
 ```typst
-#math.underline(
-  body
-) -> content
+math.underline(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The content above the line.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# math.overline
+The content above the line.
+
+### `overline`Element
 
 A horizontal line over content.
 
@@ -34,19 +33,16 @@ $ overline(1 + 2 + ... + 5) $
 ```
 
 ```typst
-#math.overline(
-  body
-) -> content
+math.overline(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The content below the line.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# math.underbrace
+The content below the line.
+
+### `underbrace`Element
 
 A horizontal brace under content, with an optional annotation below.
 
@@ -55,24 +51,27 @@ $ underbrace(0 + 1 + dots.c + n, n + 1 "numbers") $
 ```
 
 ```typst
-#math.underbrace(
-  body,
-  annotation
+math.underbrace(
+  body: content,
+  annotation: none | content,
 ) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The content above the brace.
-  - type: content
-  - default: None
-- annotation:
-  - description: The optional content below the brace.
-  - type: none | content
-  - default: none
+[content](../foundations/content.md)
 
-# math.overbrace
+The content above the brace.
+
+#### `annotation`
+
+[none](../foundations/none.md) or [content](../foundations/content.md)
+
+Default: none
+
+The optional content below the brace.
+
+### `overbrace`Element
 
 A horizontal brace over content, with an optional annotation above.
 
@@ -81,24 +80,27 @@ $ overbrace(0 + 1 + dots.c + n, n + 1 "numbers") $
 ```
 
 ```typst
-#math.overbrace(
-  body,
-  annotation
+math.overbrace(
+  body: content,
+  annotation: none | content,
 ) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The content below the brace.
-  - type: content
-  - default: None
-- annotation:
-  - description: The optional content above the brace.
-  - type: none | content
-  - default: none
+[content](../foundations/content.md)
 
-# math.underbracket
+The content below the brace.
+
+#### `annotation`
+
+[none](../foundations/none.md) or [content](../foundations/content.md)
+
+Default: none
+
+The optional content above the brace.
+
+### `underbracket`Element
 
 A horizontal bracket under content, with an optional annotation below.
 
@@ -107,24 +109,27 @@ $ underbracket(0 + 1 + dots.c + n, n + 1 "numbers") $
 ```
 
 ```typst
-#math.underbracket(
-  body,
-  annotation
+math.underbracket(
+  body: content,
+  annotation: none | content,
 ) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The content above the bracket.
-  - type: content
-  - default: None
-- annotation:
-  - description: The optional content below the bracket.
-  - type: none | content
-  - default: none
+[content](../foundations/content.md)
 
-# math.overbracket
+The content above the bracket.
+
+#### `annotation`
+
+[none](../foundations/none.md) or [content](../foundations/content.md)
+
+Default: none
+
+The optional content below the bracket.
+
+### `overbracket`Element
 
 A horizontal bracket over content, with an optional annotation above.
 
@@ -133,24 +138,27 @@ $ overbracket(0 + 1 + dots.c + n, n + 1 "numbers") $
 ```
 
 ```typst
-#math.overbracket(
-  body,
-  annotation
+math.overbracket(
+  body: content,
+  annotation: none | content,
 ) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The content below the bracket.
-  - type: content
-  - default: None
-- annotation:
-  - description: The optional content above the bracket.
-  - type: none | content
-  - default: none
+[content](../foundations/content.md)
 
-# math.underparen
+The content below the bracket.
+
+#### `annotation`
+
+[none](../foundations/none.md) or [content](../foundations/content.md)
+
+Default: none
+
+The optional content above the bracket.
+
+### `underparen`Element
 
 A horizontal parenthesis under content, with an optional annotation below.
 
@@ -159,24 +167,27 @@ $ underparen(0 + 1 + dots.c + n, n + 1 "numbers") $
 ```
 
 ```typst
-#math.underparen(
-  body,
-  annotation
+math.underparen(
+  body: content,
+  annotation: none | content,
 ) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The content above the parenthesis.
-  - type: content
-  - default: None
-- annotation:
-  - description: The optional content below the parenthesis.
-  - type: none | content
-  - default: none
+[content](../foundations/content.md)
 
-# math.overparen
+The content above the parenthesis.
+
+#### `annotation`
+
+[none](../foundations/none.md) or [content](../foundations/content.md)
+
+Default: none
+
+The optional content below the parenthesis.
+
+### `overparen`Element
 
 A horizontal parenthesis over content, with an optional annotation above.
 
@@ -185,24 +196,27 @@ $ overparen(0 + 1 + dots.c + n, n + 1 "numbers") $
 ```
 
 ```typst
-#math.overparen(
-  body,
-  annotation
+math.overparen(
+  body: content,
+  annotation: none | content,
 ) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The content below the parenthesis.
-  - type: content
-  - default: None
-- annotation:
-  - description: The optional content above the parenthesis.
-  - type: none | content
-  - default: none
+[content](../foundations/content.md)
 
-# math.undershell
+The content below the parenthesis.
+
+#### `annotation`
+
+[none](../foundations/none.md) or [content](../foundations/content.md)
+
+Default: none
+
+The optional content above the parenthesis.
+
+### `undershell`Element
 
 A horizontal tortoise shell bracket under content, with an optional annotation below.
 
@@ -211,24 +225,27 @@ $ undershell(0 + 1 + dots.c + n, n + 1 "numbers") $
 ```
 
 ```typst
-#math.undershell(
-  body,
-  annotation
+math.undershell(
+  body: content,
+  annotation: none | content,
 ) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The content above the tortoise shell bracket.
-  - type: content
-  - default: None
-- annotation:
-  - description: The optional content below the tortoise shell bracket.
-  - type: none | content
-  - default: none
+[content](../foundations/content.md)
 
-# math.overshell
+The content above the tortoise shell bracket.
+
+#### `annotation`
+
+[none](../foundations/none.md) or [content](../foundations/content.md)
+
+Default: none
+
+The optional content below the tortoise shell bracket.
+
+### `overshell`Element
 
 A horizontal tortoise shell bracket over content, with an optional annotation above.
 
@@ -237,21 +254,22 @@ $ overshell(0 + 1 + dots.c + n, n + 1 "numbers") $
 ```
 
 ```typst
-#math.overshell(
-  body,
-  annotation
+math.overshell(
+  body: content,
+  annotation: none | content,
 ) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The content below the tortoise shell bracket.
-  - type: content
-  - default: None
-- annotation:
-  - description: The optional content above the tortoise shell bracket.
-  - type: none | content
-  - default: none
+[content](../foundations/content.md)
 
+The content below the tortoise shell bracket.
 
+#### `annotation`
+
+[none](../foundations/none.md) or [content](../foundations/content.md)
+
+Default: none
+
+The optional content above the tortoise shell bracket.

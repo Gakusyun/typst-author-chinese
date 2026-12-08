@@ -1,6 +1,6 @@
-# typst query — 提取元数据
+# typst query — 提取元数据（已弃用）
 
-从编译后的文档中提取指定元素。
+从编译后的文档中提取指定元素。Typst 0.15 起 `query` 已弃用，推荐改用 [`typst eval`](eval.md)。本页保留旧命令的用法，便于维护既有脚本。
 
 ```
 typst query [OPTIONS] <INPUT> <SELECTOR>
@@ -21,7 +21,7 @@ typst query [OPTIONS] <INPUT> <SELECTOR>
 | `--one` | 期望恰好匹配一个元素 |
 | `--format <json\|yaml>` | 输出格式（默认 json） |
 | `--pretty` | 美化输出（仅 JSON） |
-| `--target <paged\|html>` | 编译目标（默认 paged） |
+| `--target <paged\|html\|bundle>` | 编译目标（默认 paged） |
 | `--root <DIR>` | 项目根目录（用于绝对路径解析）[env: TYPST_ROOT=] |
 | `--input <key=value>` | 传入键值对，代码中通过 `sys.inputs` 访问 |
 | `--font-path <DIR>` | 额外字体搜索目录（Windows 用 `;` 分隔，Unix 用 `:`）[env: TYPST_FONT_PATHS=] |
@@ -31,7 +31,7 @@ typst query [OPTIONS] <INPUT> <SELECTOR>
 | `--package-cache-path <DIR>` | 包缓存路径 [env: TYPST_PACKAGE_CACHE_PATH=] |
 | `--creation-timestamp <UNIX>` | 文档创建时间戳 [env: SOURCE_DATE_EPOCH=] |
 | `-j, --jobs <N>` | 并行编译线程数，默认等于 CPU 核心数，`1` 禁用并行 |
-| `--features <FEATURES>` | 启用实验性功能 [env: TYPST_FEATURES=]，可选：`html`, `a11y-extras` |
+| `--features <FEATURES>` | 启用实验性功能 [env: TYPST_FEATURES=]，可选：`html`, `bundle`, `a11y-extras` |
 | `--diagnostic-format <human\|short>` | 诊断信息格式（默认 human） |
 
 ## 常用示例

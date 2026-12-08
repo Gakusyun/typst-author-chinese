@@ -4,20 +4,19 @@
 
 Returns the current export target.
 
-This function returns either
+This function returns
 
-- `"paged"` (for PDF, PNG, and SVG export), or
-- `"html"` (for HTML export).
-
-The design of this function is not yet finalized and for this reason it is guarded behind the `html` feature. Visit the [HTML documentation page](/docs/reference/html/) for more details.
+-   `"paged"` in [PDF](../pdf/index.md), [PNG](../png.md), and [SVG](../svg.md) export, or within an [HTML frame](../html/frame.md)
+-   `"html"` in [HTML](../html/index.md) export
+-   `"bundle"` in [Bundle](../bundle.md) export
 
 ## When to use it
 
-This function allows you to format your document properly across both HTML and paged export targets. It should primarily be used in templates and show rules, rather than directly in content. This way, the document's contents can be fully agnostic to the export target and content can be shared between PDF and HTML export.
+This function allows you to format your document properly across the paged, HTML, and multi file export targets. It should primarily be used in templates and show rules, rather than directly in content. This way, the document’s contents can be fully agnostic to the export target and content can be shared between different export targets.
 
 ## Varying targets
 
-This function is [contextual](/docs/reference/context/) as the target can vary within a single compilation: When exporting to HTML, the target will be `"paged"` while within an [`html.frame`](/docs/reference/html/frame/).
+This function is [contextual](../context.md) as the target can vary within a single compilation: When exporting to HTML, the target will be `"paged"` while within an [`html.frame`](../html/frame.md).
 
 ## Example
 
@@ -42,4 +41,8 @@ This function is [contextual](/docs/reference/context/) as the target can vary w
 Press #kbd("F1") for help.
 ```
 
+## Parameters
 
+```typst
+target() -> str
+```

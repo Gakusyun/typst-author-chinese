@@ -1,6 +1,12 @@
 # 中文排版参考索引
 
-按需查阅，每个文件聚焦一个主题。
+按需查阅，每个文件聚焦一个主题。`docs/` 与以下内容对应 Typst 0.15.1；从 0.14 升级请先看 [typst-0.15.md](typst-0.15.md)。
+
+## 版本迁移
+
+| 文件 | 主题 |
+|------|------|
+| [typst-0.15.md](typst-0.15.md) | 0.15 破坏性变更、新特性、升级检查清单 |
 
 ## 字体与排版基础
 
@@ -29,7 +35,7 @@
 
 | 文件 | 主题 |
 |------|------|
-| [cli/README.md](cli/README.md) | `typst compile`、`watch`、`init`、`query`、`fonts`、`update`、`completions`、`info` 全部命令详解 |
+| [cli/README.md](cli/README.md) | `typst compile`、`watch`、`init`、`eval`、`query`、`fonts`、`update`、`completions`、`info` 全部命令详解 |
 
 ## 完整模板
 

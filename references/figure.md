@@ -9,7 +9,13 @@
 )
 ```
 
-`width` 和 `height` 可选，只设一个时按比例缩放。Typst 支持本地图片文件和 raw bytes，不支持 HTTP URL 直接引用。可用 `image.decode()` 从字符串解码图片。支持格式：png、jpg、gif、svg、pdf、webp。
+`width` 和 `height` 可选，只设一个时按比例缩放。Typst 支持本地图片文件和 raw bytes，不支持 HTTP URL 直接引用。文件路径统一使用正斜杠 `/`（0.15 起反斜杠会报错）。支持格式：png、jpg、gif、svg、pdf、webp。
+
+Typst 0.15 起 `image.decode()` 已移除，直接把字节传给 `image()`：
+
+```typst
+#image(read("photo.png", encoding: none))
+```
 
 ## 子图
 

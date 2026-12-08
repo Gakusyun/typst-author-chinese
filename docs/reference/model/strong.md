@@ -20,22 +20,30 @@ And this is *evermore.*
 
 This function also has dedicated syntax: To strongly emphasize content, simply enclose it in stars/asterisks (`*`). Note that this only works at word boundaries. To strongly emphasize part of a word, you have to use the function.
 
+## Parameters
+
 ```typst
-#strong(
+strong(
   delta: int,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+### `delta`
 
-- delta:
-  - description: The delta to apply on the font weight. ```typst #set strong(delta: 0) No *effect!* ```
-  - type: int
-  - default: 300
-- body:
-  - description: The content to strongly emphasize.
-  - type: content
-  - default: None
+[int](../foundations/int.md)
 
+Default: 300
 
+The delta to apply on the font weight.
+
+```typst
+#set strong(delta: 0)
+No *effect!*
+```
+
+### `body`
+
+[content](../foundations/content.md)
+
+The content to strongly emphasize.

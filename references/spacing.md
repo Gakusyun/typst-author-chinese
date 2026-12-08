@@ -2,23 +2,21 @@
 
 ## 行距
 
-中文黄金行高为字号 1.5–1.75 倍。`1em` 等于当前字号，直接写倍数即可：
+Typst 的 `par.leading` 是相邻两行文字框之间的**间隙**，不是 Word 的“倍数行距”。基线间距可按下式估算：
 
-```typst
-// 小四号（12pt）正文
-#set text(size: 12pt)
-#set par(leading: 1.5em)
-
-// 五号（10.5pt）正文
-#set text(size: 10.5pt)
-#set par(leading: 1.5em)
+```
+基线间距 = leading + top-edge - bottom-edge
 ```
 
-设置 `top-edge` / `bottom-edge` 使文字外框更接近中文习惯：
+默认 `top-edge: "cap-height"`、`bottom-edge: "baseline"`、`leading: 0.65em`，基线间距约为 1.35em，已接近中文常用的 1.4–1.5 倍行高。**多数情况直接用默认值**；需要精确控制时，固定边缘值再计算 `leading`：
 
 ```typst
-#set text(top-edge: "ascender", bottom-edge: "descender")
+// 小四号（12pt）正文，目标基线间距 1.5em
+#set text(size: 12pt, top-edge: 0.8em, bottom-edge: -0.2em)
+#set par(leading: 0.5em)  // 0.5 + 0.8 - (-0.2) = 1.5em
 ```
+
+⚠️ 不要直接把 `leading` 写成 `1.5em`：在默认边缘值下会得到约 2.2em 的基线间距，行距过松。若改用中文字体度量（`ascender` / `descender`），按同一公式重新计算。
 
 ## "行"的视觉定义
 
@@ -37,7 +35,7 @@
 段间距 > 行高，清晰区分段落。不要用空行控制段距。
 
 ```typst
-#set par(spacing: 2em)  // 段距应明显大于行高（leading: 1.5em）
+#set par(spacing: 2em)  // 段距应明显大于行距；默认 spacing 为 1.2em
 // 标题段前段后距
 #show heading.where(level: 1): set block(above: 24pt, below: 18pt)
 #show heading.where(level: 2): set block(above: 12pt, below: 6pt)

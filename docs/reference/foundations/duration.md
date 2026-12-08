@@ -3,11 +3,10 @@
 Represents a positive or negative span of time.
 
 ## Constructor
-## duration
 
 Creates a new duration.
 
-You can specify the [duration](/docs/reference/foundations/duration/) using weeks, days, hours, minutes and seconds. You can also get a duration by subtracting two [datetimes](/docs/reference/foundations/datetime/).
+You can specify the [duration](duration.md) using weeks, days, hours, minutes and seconds. You can also get a duration by subtracting two [datetimes](datetime.md).
 
 ```typst
 #duration(
@@ -17,69 +16,103 @@ You can specify the [duration](/docs/reference/foundations/duration/) using week
 ```
 
 ```typst
-#duration(
+duration(
   seconds: int,
   minutes: int,
   hours: int,
   days: int,
-  weeks: int
+  weeks: int,
 ) -> duration
 ```
 
-### Parameters
+### `seconds`
 
-- seconds:
-  - description: The number of seconds.
-  - type: int
-  - default: 0
-- minutes:
-  - description: The number of minutes.
-  - type: int
-  - default: 0
-- hours:
-  - description: The number of hours.
-  - type: int
-  - default: 0
-- days:
-  - description: The number of days.
-  - type: int
-  - default: 0
-- weeks:
-  - description: The number of weeks.
-  - type: int
-  - default: 0
+[int](int.md)
 
+Default: 0
 
-## Methods
+The number of seconds.
 
-## duration.seconds
+### `minutes`
+
+[int](int.md)
+
+Default: 0
+
+The number of minutes.
+
+### `hours`
+
+[int](int.md)
+
+Default: 0
+
+The number of hours.
+
+### `days`
+
+[int](int.md)
+
+Default: 0
+
+The number of days.
+
+### `weeks`
+
+[int](int.md)
+
+Default: 0
+
+The number of weeks.
+
+## Definitions
+
+### `duration.seconds`
 
 The duration expressed in seconds.
 
-This function returns the total duration represented in seconds as a floating-point number rather than the second component of the duration.
+This function returns the total duration represented in seconds as a floating-point number, rather than the seconds component of the duration.
 
-## duration.minutes
+```typst
+duration.seconds() -> float
+```
+
+### `duration.minutes`
 
 The duration expressed in minutes.
 
-This function returns the total duration represented in minutes as a floating-point number rather than the second component of the duration.
+This function returns the total duration represented in minutes as a floating-point number, rather than the minutes component of the duration.
 
-## duration.hours
+```typst
+duration.minutes() -> float
+```
+
+### `duration.hours`
 
 The duration expressed in hours.
 
-This function returns the total duration represented in hours as a floating-point number rather than the second component of the duration.
+This function returns the total duration represented in hours as a floating-point number, rather than the hours component of the duration.
 
-## duration.days
+```typst
+duration.hours() -> float
+```
+
+### `duration.days`
 
 The duration expressed in days.
 
-This function returns the total duration represented in days as a floating-point number rather than the second component of the duration.
+This function returns the total duration represented in days as a floating-point number, rather than the days component of the duration.
 
-## duration.weeks
+```typst
+duration.days() -> float
+```
+
+### `duration.weeks`
 
 The duration expressed in weeks.
 
-This function returns the total duration represented in weeks as a floating-point number rather than the second component of the duration.
+This function returns the total duration represented in weeks as a floating-point number, rather than the weeks component of the duration.
 
-
+```typst
+duration.weeks() -> float
+```

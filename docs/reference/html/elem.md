@@ -4,7 +4,7 @@
 
 An HTML element that can contain Typst content.
 
-Typst's HTML export automatically generates the appropriate tags for most elements. However, sometimes, it is desirable to retain more control. For example, when using Typst to generate your blog, you could use this function to wrap each article in an `<article>` tag.
+Typst’s HTML export automatically generates the appropriate tags for most elements. However, sometimes, it is desirable to retain more control. For example, when using Typst to generate your blog, you could use this function to wrap each article in an `<article>` tag.
 
 Typst is aware of what is valid HTML. A tag and its attributes must form syntactically valid HTML. Some tags, like `meta` do not accept content. Hence, you must not provide a body for them. We may add more checks in the future, so be sure that you are generating valid HTML when using this function.
 
@@ -16,27 +16,36 @@ Normally, Typst will generate `html`, `head`, and `body` tags for you. If you in
 ]
 ```
 
+## Parameters
+
 ```typst
-#html.elem(
-  tag,
+html.elem(
+  tag: str,
   attrs: dictionary,
-  body
+  body: none | content,
 ) -> content
 ```
 
-## Parameters
+### `tag`
 
-- tag:
-  - description: The element\'s tag.
-  - type: str
-  - default: None
-- attrs:
-  - description: The element\'s HTML attributes.
-  - type: dictionary
-  - default: (:)
-- body:
-  - description: The contents of the HTML element. The body can be arbitrary Typst content.
-  - type: none | content
-  - default: none
+[str](../foundations/str.md)
 
+The element’s tag.
 
+### `attrs`
+
+[dictionary](../foundations/dictionary.md)
+
+Default: (:)
+
+The element’s HTML attributes.
+
+### `body`
+
+[none](../foundations/none.md) or [content](../foundations/content.md)
+
+Default: none
+
+The contents of the HTML element.
+
+The body can be arbitrary Typst content.

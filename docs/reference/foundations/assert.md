@@ -6,7 +6,7 @@ Ensures that a condition is fulfilled.
 
 Fails with an error if the condition is not fulfilled. Does not produce any output in the document.
 
-If you wish to test equality between two values, see [`assert.eq`](/docs/reference/foundations/assert/#definitions-eq) and [`assert.ne`](/docs/reference/foundations/assert/#definitions-ne).
+If you wish to test equality between two values, see [`assert.eq`](#definitions-eq) and [`assert.ne`](#definitions-ne).
 
 ## Example
 
@@ -14,27 +14,30 @@ If you wish to test equality between two values, see [`assert.eq`](/docs/referen
 #assert(1 < 2, message: "math broke")
 ```
 
-```typst
-#assert(
-  condition,
-  message: str
-) -> 
-```
-
 ## Parameters
 
-- condition:
-  - description: The condition that must be true for the assertion to pass.
-  - type: bool
-  - default: None
-- message:
-  - description: The error message when the assertion fails.
-  - type: str
-  - default: None
+```typst
+assert(
+  condition: bool,
+  message: str,
+) -> none
+```
 
+### `condition`
+
+[bool](bool.md)
+
+The condition that must be true for the assertion to pass.
+
+### `message`
+
+[str](str.md)
+
+The error message when the assertion fails.
 
 ## Definitions
-### assert.eq
+
+### `assert.eq`
 
 Ensures that two values are equal.
 
@@ -45,29 +48,32 @@ Fails with an error if the first value is not equal to the second. Does not prod
 ```
 
 ```typst
-#assert.eq(
-  left,
-  right,
-  message: str
-) -> 
+assert.eq(
+  left: any,
+  right: any,
+  message: str,
+) -> none
 ```
 
-#### Parameters
+#### `left`
 
-- left:
-  - description: The first value to compare.
-  - type: any
-  - default: None
-- right:
-  - description: The second value to compare.
-  - type: any
-  - default: None
-- message:
-  - description: An optional message to display on error instead of the representations of the compared values.
-  - type: str
-  - default: None
+any
 
-### assert.ne
+The first value to compare.
+
+#### `right`
+
+any
+
+The second value to compare.
+
+#### `message`
+
+[str](str.md)
+
+An optional message to display on error instead of the representations of the compared values.
+
+### `assert.ne`
 
 Ensures that two values are not equal.
 
@@ -78,26 +84,27 @@ Fails with an error if the first value is equal to the second. Does not produce 
 ```
 
 ```typst
-#assert.ne(
-  left,
-  right,
-  message: str
-) -> 
+assert.ne(
+  left: any,
+  right: any,
+  message: str,
+) -> none
 ```
 
-#### Parameters
+#### `left`
 
-- left:
-  - description: The first value to compare.
-  - type: any
-  - default: None
-- right:
-  - description: The second value to compare.
-  - type: any
-  - default: None
-- message:
-  - description: An optional message to display on error instead of the representations of the compared values.
-  - type: str
-  - default: None
+any
 
+The first value to compare.
 
+#### `right`
+
+any
+
+The second value to compare.
+
+#### `message`
+
+[str](str.md)
+
+An optional message to display on error instead of the representations of the compared values.

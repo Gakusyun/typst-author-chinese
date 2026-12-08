@@ -16,8 +16,10 @@ _Typing speeds can be
  measured in words per minute._
 ```
 
+## Parameters
+
 ```typst
-#pad(
+pad(
   left: relative,
   top: relative,
   right: relative,
@@ -25,43 +27,68 @@ _Typing speeds can be
   x: relative,
   y: relative,
   rest: relative,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+### `left`
 
-- left:
-  - description: The padding at the left side.
-  - type: relative
-  - default: 0 % + 0pt
-- top:
-  - description: The padding at the top side.
-  - type: relative
-  - default: 0 % + 0pt
-- right:
-  - description: The padding at the right side.
-  - type: relative
-  - default: 0 % + 0pt
-- bottom:
-  - description: The padding at the bottom side.
-  - type: relative
-  - default: 0 % + 0pt
-- x:
-  - description: A shorthand to set `left` and `right` to the same value.
-  - type: relative
-  - default: 0 % + 0pt
-- y:
-  - description: A shorthand to set `top` and `bottom` to the same value.
-  - type: relative
-  - default: 0 % + 0pt
-- rest:
-  - description: A shorthand to set all four sides to the same value.
-  - type: relative
-  - default: 0 % + 0pt
-- body:
-  - description: The content to pad at the sides.
-  - type: content
-  - default: None
+[relative](relative.md)
 
+Default: 0% + 0pt
 
+The padding at the left side.
+
+### `top`
+
+[relative](relative.md)
+
+Default: 0% + 0pt
+
+The padding at the top side.
+
+### `right`
+
+[relative](relative.md)
+
+Default: 0% + 0pt
+
+The padding at the right side.
+
+### `bottom`
+
+[relative](relative.md)
+
+Default: 0% + 0pt
+
+The padding at the bottom side.
+
+### `x`
+
+[relative](relative.md)
+
+Default: 0% + 0pt
+
+A shorthand to set `left` and `right` to the same value.
+
+### `y`
+
+[relative](relative.md)
+
+Default: 0% + 0pt
+
+A shorthand to set `top` and `bottom` to the same value.
+
+### `rest`
+
+[relative](relative.md)
+
+Default: 0% + 0pt
+
+A shorthand to set all four sides to the same value.
+
+### `body`
+
+[content](../foundations/content.md)
+
+The content to pad at the sides.

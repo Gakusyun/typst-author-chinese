@@ -18,56 +18,37 @@ The CSV file will be read and parsed into a 2-dimensional array of strings: Each
 )
 ```
 
-```typst
-#csv(
-  source,
-  delimiter: str,
-  row-type: type
-) -> array
-```
-
 ## Parameters
 
-- source:
-  - description: A [path](/docs/reference/syntax/#paths) to a CSV file or raw CSV bytes.
-  - type: str | bytes
-  - default: None
-- delimiter:
-  - description: The delimiter that separates columns in the CSV file. Must be a single ASCII character.
-  - type: str
-  - default: ","
-- row-type:
-  - description: How to represent the file\'s rows. - If set to `array`, each row is represented as a plain array of strings. - If set to `dictionary`, each row is represented as a dictionary mapping from header keys to strings. This option only makes sense when a header row is present in the CSV file.
-  - type: type
-  - default: array
-
-
-## Definitions
-### csv.decode
-
-Reads structured data from a CSV string/bytes.
-
 ```typst
-#csv.decode(
-  data,
+csv(
+  source: str | path | bytes,
   delimiter: str,
-  row-type: type
+  row-type: type,
 ) -> array
 ```
 
-#### Parameters
+### `source`
 
-- data:
-  - description: CSV data.
-  - type: str | bytes
-  - default: None
-- delimiter:
-  - description: The delimiter that separates columns in the CSV file. Must be a single ASCII character.
-  - type: str
-  - default: ","
-- row-type:
-  - description: How to represent the file\'s rows. - If set to `array`, each row is represented as a plain array of strings. - If set to `dictionary`, each row is represented as a dictionary mapping from header keys to strings. This option only makes sense when a header row is present in the CSV file.
-  - type: type
-  - default: array
+[str](../foundations/str.md) or [path](../foundations/path.md) or [bytes](../foundations/bytes.md)
 
+A path to a CSV file or raw CSV bytes.
 
+### `delimiter`
+
+[str](../foundations/str.md)
+
+Default: ","
+
+The delimiter that separates columns in the CSV file. Must be a single ASCII character.
+
+### `row-type`
+
+[type](../foundations/type.md)
+
+Default: array
+
+How to represent the file’s rows.
+
+-   If set to `array`, each row is represented as a plain array of strings.
+-   If set to `dictionary`, each row is represented as a dictionary mapping from header keys to strings. This option only makes sense when a header row is present in the CSV file.

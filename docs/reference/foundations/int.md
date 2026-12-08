@@ -1,12 +1,12 @@
 # Integer
 
-A whole number.
+An integer: a positive whole number, a negative whole number, or zero.
 
-The number can be negative, zero, or positive. As Typst uses 64 bits to store integers, integers cannot be smaller than `-9223372036854775808` or larger than `9223372036854775807`. Integer literals are always positive, so a negative integer such as `-1` is semantically the negation `-` of the positive literal `1`. A positive integer greater than the maximum value and a negative integer less than or equal to the minimum value cannot be represented as an integer literal, and are instead parsed as a `float`. The minimum integer value can still be obtained through integer arithmetic.
+Typst stores signed integers with the [two’s complement](https://en.wikipedia.org/wiki/Two%27s_complement) representation in 64 bits. This allows storing numbers up to 263−1 or `9223372036854775807`, and down to −263 or `-9223372036854775808`. These values are accessible as `int.max` and `int.min`.
 
-The number can also be specified as hexadecimal, octal, or binary by starting it with a zero followed by either `x`, `o`, or `b`.
+Integers can also be specified as hexadecimal, octal, or binary by starting with the prefixes: `0x`, `0o`, or `0b`.
 
-You can convert a value to an integer with this type's constructor.
+You can convert a value to an integer with this type’s constructor.
 
 ## Example
 
@@ -18,48 +18,60 @@ You can convert a value to an integer with this type's constructor.
 #0xff \
 #0o10 \
 #0b1001
+
+#(int(3.8) + int("26"))
+
+/ Max: #int.max
+/ Min: #int.min
 ```
 
 ## Constructor
-## int
 
-Converts a value to an integer. Raises an error if there is an attempt to produce an integer larger than the maximum 64-bit signed integer or smaller than the minimum 64-bit signed integer.
+Converts a value to an integer. Raises an error if there is an attempt to parse an invalid string or produce an integer that doesn’t fit into a 64-bit signed integer.
 
-- Booleans are converted to `0` or `1`.
-- Floats and decimals are rounded to the next 64-bit integer towards zero.
-- Strings are parsed in base 10.
+-   Booleans are converted to `0` or `1`.
+-   Floats and decimals are rounded to the next 64-bit integer towards zero.
+-   Strings are parsed in base 10 by default.
 
 ```typst
 #int(false) \
 #int(true) \
 #int(2.7) \
 #int(decimal("3.8")) \
-#(int("27") + int("4"))
+#(int("27") + int("4")) \
+#int("beef", base: 16)
 ```
 
 ```typst
-#int(
-  value
+int(
+  value: bool | int | float | decimal | str,
+  base: int,
 ) -> int
 ```
 
-### Parameters
+### `value`
 
-- value:
-  - description: The value that should be converted to an integer.
-  - type: bool | int | float | str | decimal
-  - default: None
+[bool](bool.md) or [int](int.md) or [float](float.md) or [decimal](decimal.md) or [str](str.md)
 
+The value that should be converted to an integer.
 
-## Methods
+### `base`
 
-## int.signum
+[int](int.md)
+
+Default: 10
+
+The base (radix) for parsing strings, between 2 and 36.
+
+## Definitions
+
+### `int.signum`
 
 Calculates the sign of an integer.
 
-- If the number is positive, returns `1`.
-- If the number is negative, returns `-1`.
-- If the number is zero, returns `0`.
+-   If the number is positive, returns `1`.
+-   If the number is negative, returns `-1`.
+-   If the number is zero, returns `0`.
 
 ```typst
 #(5).signum() \
@@ -67,7 +79,11 @@ Calculates the sign of an integer.
 #(0).signum()
 ```
 
-## int.bit-not
+```typst
+int.signum() -> int
+```
+
+### `int.bit-not`
 
 Calculates the bitwise NOT of an integer.
 
@@ -78,7 +94,11 @@ For the purposes of this function, the operand is treated as a signed integer of
 #(-1).bit-not()
 ```
 
-## int.bit-and
+```typst
+int.bit-not() -> int
+```
+
+### `int.bit-and`
 
 Calculates the bitwise AND between two integers.
 
@@ -89,19 +109,16 @@ For the purposes of this function, the operands are treated as signed integers o
 ```
 
 ```typst
-#int.bit-and(
-  rhs
-) -> int
+int.bit-and(rhs: int) -> int
 ```
 
-### Parameters
+#### `rhs`
 
-- rhs:
-  - description: The right-hand operand of the bitwise AND.
-  - type: int
-  - default: None
+[int](int.md)
 
-## int.bit-or
+The right-hand operand of the bitwise AND.
+
+### `int.bit-or`
 
 Calculates the bitwise OR between two integers.
 
@@ -112,19 +129,16 @@ For the purposes of this function, the operands are treated as signed integers o
 ```
 
 ```typst
-#int.bit-or(
-  rhs
-) -> int
+int.bit-or(rhs: int) -> int
 ```
 
-### Parameters
+#### `rhs`
 
-- rhs:
-  - description: The right-hand operand of the bitwise OR.
-  - type: int
-  - default: None
+[int](int.md)
 
-## int.bit-xor
+The right-hand operand of the bitwise OR.
+
+### `int.bit-xor`
 
 Calculates the bitwise XOR between two integers.
 
@@ -135,21 +149,18 @@ For the purposes of this function, the operands are treated as signed integers o
 ```
 
 ```typst
-#int.bit-xor(
-  rhs
-) -> int
+int.bit-xor(rhs: int) -> int
 ```
 
-### Parameters
+#### `rhs`
 
-- rhs:
-  - description: The right-hand operand of the bitwise XOR.
-  - type: int
-  - default: None
+[int](int.md)
 
-## int.bit-lshift
+The right-hand operand of the bitwise XOR.
 
-Shifts the operand's bits to the left by the specified amount.
+### `int.bit-lshift`
+
+Shifts the operand’s bits to the left by the specified amount.
 
 For the purposes of this function, the operand is treated as a signed integer of 64 bits. An error will occur if the result is too large to fit in a 64-bit integer.
 
@@ -159,21 +170,18 @@ For the purposes of this function, the operand is treated as a signed integer of
 ```
 
 ```typst
-#int.bit-lshift(
-  shift
-) -> int
+int.bit-lshift(shift: int) -> int
 ```
 
-### Parameters
+#### `shift`
 
-- shift:
-  - description: The amount of bits to shift. Must not be negative.
-  - type: int
-  - default: None
+[int](int.md)
 
-## int.bit-rshift
+The amount of bits to shift. Must not be negative.
 
-Shifts the operand's bits to the right by the specified amount. Performs an arithmetic shift by default (extends the sign bit to the left, such that negative numbers stay negative), but that can be changed by the `logical` parameter.
+### `int.bit-rshift`
+
+Shifts the operand’s bits to the right by the specified amount. Performs an arithmetic shift by default (extends the sign bit to the left, such that negative numbers stay negative), but that can be changed by the `logical` parameter.
 
 For the purposes of this function, the operand is treated as a signed integer of 64 bits.
 
@@ -184,24 +192,29 @@ For the purposes of this function, the operand is treated as a signed integer of
 ```
 
 ```typst
-#int.bit-rshift(
-  shift,
-  logical: bool
+int.bit-rshift(
+  shift: int,
+  logical: bool,
 ) -> int
 ```
 
-### Parameters
+#### `shift`
 
-- shift:
-  - description: The amount of bits to shift. Must not be negative. Shifts larger than 63 are allowed and will cause the return value to saturate. For non-negative numbers, the return value saturates at `0`, while, for negative numbers, it saturates at `-1` if `logical` is set to `false`, or `0` if it is `true`. This behavior is consistent with just applying this operation multiple times. Therefore, the shift will always succeed.
-  - type: int
-  - default: None
-- logical:
-  - description: Toggles whether a logical (unsigned) right shift should be performed instead of arithmetic right shift. If this is `true`, negative operands will not preserve their sign bit, and bits which appear to the left after the shift will be `0`. This parameter has no effect on non-negative operands.
-  - type: bool
-  - default: false
+[int](int.md)
 
-## int.from-bytes
+The amount of bits to shift. Must not be negative.
+
+Shifts larger than 63 are allowed and will cause the return value to saturate. For non-negative numbers, the return value saturates at `0`, while, for negative numbers, it saturates at `-1` if `logical` is set to `false`, or `0` if it is `true`. This behavior is consistent with just applying this operation multiple times. Therefore, the shift will always succeed.
+
+#### `logical`
+
+[bool](bool.md)
+
+Default: false
+
+Toggles whether a logical (unsigned) right shift should be performed instead of arithmetic right shift. If this is `true`, negative operands will not preserve their sign bit, and bits which appear to the left after the shift will be `0`. This parameter has no effect on non-negative operands.
+
+### `int.from-bytes`
 
 Converts bytes to an integer.
 
@@ -211,29 +224,43 @@ Converts bytes to an integer.
 ```
 
 ```typst
-#int.from-bytes(
-  bytes,
+int.from-bytes(
+  bytes: bytes,
   endian: str,
-  signed: bool
+  signed: bool,
 ) -> int
 ```
 
-### Parameters
+#### `bytes`
 
-- bytes:
-  - description: The bytes that should be converted to an integer. Must be of length at most 8 so that the result fits into a 64-bit signed integer.
-  - type: bytes
-  - default: None
-- endian:
-  - description: The endianness of the conversion.
-  - type: str
-  - default: "little"
-- signed:
-  - description: Whether the bytes should be treated as a signed integer. If this is `true` and the most significant bit is set, the resulting number will negative.
-  - type: bool
-  - default: true
+[bytes](bytes.md)
 
-## int.to-bytes
+The bytes that should be converted to an integer.
+
+Must be of length at most 8 so that the result fits into a 64-bit signed integer.
+
+#### `endian`
+
+[str](str.md)
+
+Default: "little"
+
+The endianness of the conversion.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"big"` | Big-endian byte order: The highest-value byte is at the beginning of the bytes. |
+| `"little"` | Little-endian byte order: The lowest-value byte is at the beginning of the bytes. |
+
+#### `signed`
+
+[bool](bool.md)
+
+Default: true
+
+Whether the bytes should be treated as a signed integer. If this is `true` and the most significant bit is set, the resulting number will negative.
+
+### `int.to-bytes`
 
 Converts an integer to bytes.
 
@@ -243,21 +270,31 @@ Converts an integer to bytes.
 ```
 
 ```typst
-#int.to-bytes(
+int.to-bytes(
   endian: str,
-  size: int
+  size: int,
 ) -> bytes
 ```
 
-### Parameters
+#### `endian`
 
-- endian:
-  - description: The endianness of the conversion.
-  - type: str
-  - default: "little"
-- size:
-  - description: The size in bytes of the resulting bytes (must be at least zero). If the integer is too large to fit in the specified size, the conversion will truncate the remaining bytes based on the endianness. To keep the same resulting value, if the endianness is big-endian, the truncation will happen at the rightmost bytes. Otherwise, if the endianness is little-endian, the truncation will happen at the leftmost bytes. Be aware that if the integer is negative and the size is not enough to make the number fit, when passing the resulting bytes to `int.from-bytes`, the resulting number might be positive, as the most significant bit might not be set to 1.
-  - type: int
-  - default: 8
+[str](str.md)
 
+Default: "little"
 
+The endianness of the conversion.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"big"` | Big-endian byte order: The highest-value byte is at the beginning of the bytes. |
+| `"little"` | Little-endian byte order: The lowest-value byte is at the beginning of the bytes. |
+
+#### `size`
+
+[int](int.md)
+
+Default: 8
+
+The size in bytes of the resulting bytes (must be at least zero). If the integer is too large to fit in the specified size, the conversion will truncate the remaining bytes based on the endianness. To keep the same resulting value, if the endianness is big-endian, the truncation will happen at the rightmost bytes. Otherwise, if the endianness is little-endian, the truncation will happen at the leftmost bytes.
+
+Be aware that if the integer is negative and the size is not enough to make the number fit, when passing the resulting bytes to `int.from-bytes`, the resulting number might be positive, as the most significant bit might not be set to 1.

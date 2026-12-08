@@ -43,4 +43,4 @@
 #underline(stroke: (thickness: 3pt, paint: pat), evade: false, offset: 2pt)[波浪下划线]
 ```
 
-不同 PDF 阅读器对 pattern/tiling 支持可能不同。
+不同 PDF 阅读器对 tiling 的支持可能不同。Typst 0.15 起 `pattern` 类型已移除，统一使用 `tiling`。

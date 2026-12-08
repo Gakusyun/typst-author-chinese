@@ -8,10 +8,9 @@ The list of components is semantically extended by an infinite list of zeros. Th
 
 The current version of the Typst compiler is available as `sys.version`.
 
-You can convert a version to an array of explicitly given components using the [`array`](/docs/reference/foundations/array/) constructor.
+You can convert a version to an array of explicitly given components using the [`array`](array.md) constructor.
 
 ## Constructor
-## version
 
 Creates a new version.
 
@@ -25,7 +24,7 @@ It can have any number of components (even zero).
 #version((1, 2), 3)
 ```
 
-As a practical use case, this allows comparing the current version ([`sys.version`](/docs/reference/foundations/version/)) to a specific one.
+As a practical use case, this allows comparing the current version ([`sys.version`](version.md)) to a specific one.
 
 ```typst
 Current version: #sys.version \
@@ -34,38 +33,29 @@ Current version: #sys.version \
 ```
 
 ```typst
-#version(
-  components
-) -> version
+version(components: int | array) -> version
 ```
 
-### Parameters
+### `components`
 
-- components:
-  - description: The components of the version (array arguments are flattened)
-  - type: int | array
-  - default: None
+[int](int.md) or [array](array.md)
 
+The components of the version (array arguments are flattened)
 
-## Methods
+## Definitions
 
-## version.at
+### `version.at`
 
 Retrieves a component of a version.
 
-The returned integer is always non-negative. Returns `0` if the version isn't specified to the necessary length.
+The returned integer is always non-negative. Returns `0` if the version isn’t specified to the necessary length.
 
 ```typst
-#version.at(
-  index
-) -> int
+version.at(index: int) -> int
 ```
 
-### Parameters
+#### `index`
 
-- index:
-  - description: The index at which to retrieve the component. If negative, indexes from the back of the explicitly given components.
-  - type: int
-  - default: None
+[int](int.md)
 
-
+The index at which to retrieve the component. If negative, indexes from the back of the explicitly given components.

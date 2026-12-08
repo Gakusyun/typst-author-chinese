@@ -2,15 +2,15 @@
 
 A sequence of bytes.
 
-This is conceptually similar to an array of [integers](/docs/reference/foundations/int/) between `0` and `255`, but represented much more efficiently. You can iterate over it using a [for loop](/docs/reference/scripting/#loops).
+This is conceptually similar to an array of [integers](int.md) between `0` and `255`, but represented much more efficiently. You can iterate over it using a [for loop](../scripting.md#loops).
 
 You can convert
 
-- a [string](/docs/reference/foundations/str/) or an [array](/docs/reference/foundations/array/) of integers to bytes with the [`bytes`](/docs/reference/foundations/bytes/) constructor
-- bytes to a string with the [`str`](/docs/reference/foundations/str/) constructor, with UTF-8 encoding
-- bytes to an array of integers with the [`array`](/docs/reference/foundations/array/) constructor
+-   a [string](str.md) or an [array](array.md) of integers to bytes with the [`bytes`](bytes.md) constructor
+-   bytes to a string with the [`str`](str.md) constructor, with UTF-8 encoding
+-   bytes to an array of integers with the [`array`](array.md) constructor
 
-When [reading](/docs/reference/data-loading/read/) data from a file, you can decide whether to load it as a string or as raw bytes.
+When [reading](../data-loading/read.md) data from a file, you can decide whether to load it as a string or as raw bytes.
 
 ```typst
 #bytes((123, 160, 22, 0)) \
@@ -27,12 +27,11 @@ When [reading](/docs/reference/data-loading/read/) data from a file, you can dec
 ```
 
 ## Constructor
-## bytes
 
 Converts a value to bytes.
 
-- Strings are encoded in UTF-8.
-- Arrays of integers between `0` and `255` are converted directly. The dedicated byte representation is much more efficient than the array representation and thus typically used for large byte buffers (e.g. image data).
+-   Strings are encoded in UTF-8.
+-   Arrays of integers between `0` and `255` are converted directly. The dedicated byte representation is much more efficient than the array representation and thus typically used for large byte buffers (e.g. image data).
 
 ```typst
 #bytes("Hello 😃") \
@@ -40,72 +39,76 @@ Converts a value to bytes.
 ```
 
 ```typst
-#bytes(
-  value
-) -> bytes
+bytes(value: str | bytes | array) -> bytes
 ```
 
-### Parameters
+### `value`
 
-- value:
-  - description: The value that should be converted to bytes.
-  - type: str | bytes | array
-  - default: None
+[str](str.md) or [bytes](bytes.md) or [array](array.md)
 
+The value that should be converted to bytes.
 
-## Methods
+## Definitions
 
-## bytes.len
+### `bytes.len`
 
 The length in bytes.
 
-## bytes.at
+```typst
+bytes.len() -> int
+```
+
+### `bytes.at`
 
 Returns the byte at the specified index. Returns the default value if the index is out of bounds or fails with an error if no default value was specified.
 
 ```typst
-#bytes.at(
-  index,
-  default: any
+bytes.at(
+  index: int,
+  default: any,
 ) -> any
 ```
 
-### Parameters
+#### `index`
 
-- index:
-  - description: The index at which to retrieve the byte.
-  - type: int
-  - default: None
-- default:
-  - description: A default value to return if the index is out of bounds.
-  - type: any
-  - default: None
+[int](int.md)
 
-## bytes.slice
+The index at which to retrieve the byte.
+
+#### `default`
+
+any
+
+A default value to return if the index is out of bounds.
+
+### `bytes.slice`
 
 Extracts a subslice of the bytes. Fails with an error if the start or end index is out of bounds.
 
 ```typst
-#bytes.slice(
-  start,
-  end,
-  count: int
+bytes.slice(
+  start: int,
+  end: none | int,
+  count: int,
 ) -> bytes
 ```
 
-### Parameters
+#### `start`
 
-- start:
-  - description: The start index (inclusive).
-  - type: int
-  - default: None
-- end:
-  - description: The end index (exclusive). If omitted, the whole slice until the end is extracted.
-  - type: none | int
-  - default: none
-- count:
-  - description: The number of items to extract. This is equivalent to passing `start + count` as the `end` position. Mutually exclusive with `end`.
-  - type: int
-  - default: None
+[int](int.md)
 
+The start index (inclusive).
 
+#### `end`
+
+[none](none.md) or [int](int.md)
+
+Default: none
+
+The end index (exclusive). If omitted, the whole slice until the end is extracted.
+
+#### `count`
+
+[int](int.md)
+
+The number of items to extract. This is equivalent to passing `start + count` as the `end` position. Mutually exclusive with `end`.

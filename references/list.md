@@ -47,6 +47,23 @@
 +  两位数
 ```
 
+## 标记对齐（0.15+）
+
+`marker-align` 控制列表标记的水平和垂直对齐。水平方向默认 `end`，垂直方向默认与项目首行基线对齐；设为 `horizon` 可改为垂直居中：
+
+```typst
+#set list(marker-align: horizon)
+
+- 较长的项目文本
+  换行后标记仍垂直居中
+```
+
+也可以组合水平和垂直分量。有序列表对应的参数名为 `number-align`：
+
+```typst
+#set enum(number-align: center + horizon)
+```
+
 ## 列表样式自定义
 
 通过 show rule 修改标记符号、间距：

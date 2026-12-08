@@ -4,14 +4,19 @@ A color in a specific color space.
 
 Typst supports:
 
-- sRGB through the [`rgb` function](/docs/reference/visualize/color/#definitions-rgb)
-- Device CMYK through the [`cmyk` function](/docs/reference/visualize/color/#definitions-cmyk)
-- D65 Gray through the [`luma` function](/docs/reference/visualize/color/#definitions-luma)
-- Oklab through the [`oklab` function](/docs/reference/visualize/color/#definitions-oklab)
-- Oklch through the [`oklch` function](/docs/reference/visualize/color/#definitions-oklch)
-- Linear RGB through the [`color.linear-rgb` function](/docs/reference/visualize/color/#definitions-linear-rgb)
-- HSL through the [`color.hsl` function](/docs/reference/visualize/color/#definitions-hsl)
-- HSV through the [`color.hsv` function](/docs/reference/visualize/color/#definitions-hsv)
+-   sRGB through the [`rgb` function](#definitions-rgb)
+-   Device CMYK through the [`cmyk` function](#definitions-cmyk)
+-   D65 Gray through the [`luma` function](#definitions-luma)
+-   Oklab through the [`oklab` function](#definitions-oklab)
+-   Oklch through the [`oklch` function](#definitions-oklch)
+-   Linear RGB through the [`color.linear-rgb` function](#definitions-linear-rgb)
+-   HSL through the [`color.hsl` function](#definitions-hsl)
+-   HSV through the [`color.hsv` function](#definitions-hsv)
+-   Color spaces described by spot colorants through the [`color.spot` type](#definitions-spot)
+
+All color spaces except for CMYK and spot colorants have alpha channels.
+
+Throughout the documentation, we use the term _process color_ for colors that can be blended with each other (currently all colors other than spot colors). In this term, _process_ signifies that the shade is being created throughout the printing process instead of ahead of time.
 
 ## Example
 
@@ -23,7 +28,7 @@ Typst supports:
 
 Typst defines the following built-in colors:
 
-| Color | Definition |
+| **Color** | **Definition** |
 | --- | --- |
 | `black` | `luma(0)` |
 | `gray` | `luma(170)` |
@@ -44,21 +49,21 @@ Typst defines the following built-in colors:
 | `green` | `rgb("#2ecc40")` |
 | `lime` | `rgb("#01ff70")` |
 
-The predefined colors and the most important color constructors are available globally and also in the color type's scope, so you can write either `color.red` or just `red`.
+The predefined colors and the most important color constructors are available globally and also in the color type’s scope, so you can write either `color.red` or just `red`.
 
 ## Predefined color maps
 
-Typst also includes a number of preset color maps that can be used for [gradients](/docs/reference/visualize/gradient/#stops). These are simply arrays of colors defined in the module `color.map`.
+Typst also includes a number of preset color maps that can be used for [gradients](gradient.md#stops). These are simply arrays of colors defined in the module `color.map`.
 
 ```typst
 #circle(fill: gradient.linear(..color.map.crest))
 ```
 
-| Map | Details |
+| **Map** | **Details** |
 | --- | --- |
 | `turbo` | A perceptually uniform rainbow-like color map. Read [this blog post](https://ai.googleblog.com/2019/08/turbo-improved-rainbow-colormap-for.html) for more details. |
 | `cividis` | A blue to gray to yellow color map. See [this blog post](https://bids.github.io/colormap/) for more details. |
-| `rainbow` | Cycles through the full color spectrum. This color map is best used by setting the interpolation color space to [HSL](/docs/reference/visualize/color/#definitions-hsl). The rainbow gradient is **not suitable** for data visualization because it is not perceptually uniform, so the differences between values become unclear to your readers. It should only be used for decorative purposes. |
+| `rainbow` | Cycles through the full color spectrum. This color map is best used by setting the interpolation color space to [HSL](#definitions-hsl). The rainbow gradient is **not suitable** for data visualization because it is not perceptually uniform, so the differences between values become unclear to your readers. It should only be used for decorative purposes. |
 | `spectral` | Red to yellow to blue color map. |
 | `viridis` | A purple to teal to yellow color map. |
 | `inferno` | A black to red to yellow color map. |
@@ -66,6 +71,7 @@ Typst also includes a number of preset color maps that can be used for [gradient
 | `plasma` | A purple to pink to yellow color map. |
 | `rocket` | A black to red to white color map. |
 | `mako` | A black to teal to white color map. |
+| `coolwarm` | A blue to white to red color map with smooth transitions. |
 | `vlag` | A light blue to white to red color map. |
 | `icefire` | A light teal to black to orange color map. |
 | `flare` | A orange to purple color map that is perceptually uniform. |
@@ -73,16 +79,15 @@ Typst also includes a number of preset color maps that can be used for [gradient
 
 Some popular presets are not included because they are not available under a free licence. Others, like [Jet](https://jakevdp.github.io/blog/2014/10/16/how-bad-is-your-colormap/), are not included because they are not color blind friendly. Feel free to use or create a package with other presets that are useful to you!
 
+## Definitions
 
-## Methods
-
-## color.luma
+### `color.luma`
 
 Create a grayscale color.
 
 A grayscale color is represented internally by a single `lightness` component.
 
-These components are also available using the [`components`](/docs/reference/visualize/color/#definitions-components) method.
+These components are also available using the [`components`](#definitions-components) method.
 
 ```typst
 #for x in range(250, step: 50) {
@@ -91,46 +96,51 @@ These components are also available using the [`components`](/docs/reference/vis
 ```
 
 ```typst
-#color.luma(
-  lightness,
-  alpha,
-  color
+color.luma(
+  lightness: int | ratio,
+  alpha: ratio,
+  color: color,
 ) -> color
 ```
 
-### Parameters
+#### `lightness`
 
-- lightness:
-  - description: The lightness component.
-  - type: int | ratio
-  - default: None
-- alpha:
-  - description: The alpha component.
-  - type: ratio
-  - default: None
-- color:
-  - description: Alternatively: The color to convert to grayscale. If this is given, the `lightness` should not be given.
-  - type: color
-  - default: None
+[int](../foundations/int.md) or [ratio](../layout/ratio.md)
 
-## color.oklab
+The lightness component.
+
+#### `alpha`
+
+[ratio](../layout/ratio.md)
+
+The alpha component.
+
+#### `color`
+
+[color](color.md)
+
+Alternatively: The color to convert to grayscale.
+
+If this is given, the `lightness` should not be given.
+
+### `color.oklab`
 
 Create an [Oklab](https://bottosson.github.io/posts/oklab/) color.
 
 This color space is well suited for the following use cases:
 
-- Color manipulation such as saturating while keeping perceived hue
-- Creating grayscale images with uniform perceived lightness
-- Creating smooth and uniform color transition and gradients
+-   Color manipulation such as saturating while keeping perceived hue
+-   Creating grayscale images with uniform perceived lightness
+-   Creating smooth and uniform color transition and gradients
 
 A linear Oklab color is represented internally by an array of four components:
 
-- lightness ([`ratio`](/docs/reference/layout/ratio/))
-- a ([`float`](/docs/reference/foundations/float/) or [`ratio`](/docs/reference/layout/ratio/). Ratios are relative to `0.4`; meaning `50%` is equal to `0.2`)
-- b ([`float`](/docs/reference/foundations/float/) or [`ratio`](/docs/reference/layout/ratio/). Ratios are relative to `0.4`; meaning `50%` is equal to `0.2`)
-- alpha ([`ratio`](/docs/reference/layout/ratio/))
+-   lightness ([`ratio`](../layout/ratio.md))
+-   a ([`float`](../foundations/float.md) or [`ratio`](../layout/ratio.md). Ratios are relative to `0.4`; meaning `50%` is equal to `0.2`)
+-   b ([`float`](../foundations/float.md) or [`ratio`](../layout/ratio.md). Ratios are relative to `0.4`; meaning `50%` is equal to `0.2`)
+-   alpha ([`ratio`](../layout/ratio.md))
 
-These components are also available using the [`components`](/docs/reference/visualize/color/#definitions-components) method.
+These components are also available using the [`components`](#definitions-components) method.
 
 ```typst
 #square(
@@ -139,56 +149,65 @@ These components are also available using the [`components`](/docs/reference/vis
 ```
 
 ```typst
-#color.oklab(
-  lightness,
-  a,
-  b,
-  alpha,
-  color
+color.oklab(
+  lightness: ratio,
+  a: float | ratio,
+  b: float | ratio,
+  alpha: ratio,
+  color: color,
 ) -> color
 ```
 
-### Parameters
+#### `lightness`
 
-- lightness:
-  - description: The lightness component.
-  - type: ratio
-  - default: None
-- a:
-  - description: The a ("green/red") component.
-  - type: float | ratio
-  - default: None
-- b:
-  - description: The b ("blue/yellow") component.
-  - type: float | ratio
-  - default: None
-- alpha:
-  - description: The alpha component.
-  - type: ratio
-  - default: None
-- color:
-  - description: Alternatively: The color to convert to Oklab. If this is given, the individual components should not be given.
-  - type: color
-  - default: None
+[ratio](../layout/ratio.md)
 
-## color.oklch
+The lightness component.
+
+#### `a`
+
+[float](../foundations/float.md) or [ratio](../layout/ratio.md)
+
+The a (“green/red”) component.
+
+#### `b`
+
+[float](../foundations/float.md) or [ratio](../layout/ratio.md)
+
+The b (“blue/yellow”) component.
+
+#### `alpha`
+
+[ratio](../layout/ratio.md)
+
+The alpha component.
+
+#### `color`
+
+[color](color.md)
+
+Alternatively: The color to convert to Oklab.
+
+If this is given, the individual components should not be given.
+
+### `color.oklch`
 
 Create an [Oklch](https://bottosson.github.io/posts/oklab/) color.
 
 This color space is well suited for the following use cases:
 
-- Color manipulation involving lightness, chroma, and hue
-- Creating grayscale images with uniform perceived lightness
-- Creating smooth and uniform color transition and gradients
+-   Color manipulation involving lightness, chroma, and hue
+-   Creating grayscale images with uniform perceived lightness
+-   Creating smooth and uniform color transition and gradients
 
 A linear Oklch color is represented internally by an array of four components:
 
-- lightness ([`ratio`](/docs/reference/layout/ratio/))
-- chroma ([`float`](/docs/reference/foundations/float/) or [`ratio`](/docs/reference/layout/ratio/). Ratios are relative to `0.4`; meaning `50%` is equal to `0.2`)
-- hue ([`angle`](/docs/reference/layout/angle/))
-- alpha ([`ratio`](/docs/reference/layout/ratio/))
+-   lightness ([`ratio`](../layout/ratio.md))
+-   chroma ([`float`](../foundations/float.md) or [`ratio`](../layout/ratio.md). Ratios are relative to `0.4`; meaning `50%` is equal to `0.2`)
+-   hue ([`angle`](../layout/angle.md))
+-   alpha ([`ratio`](../layout/ratio.md))
 
-These components are also available using the [`components`](/docs/reference/visualize/color/#definitions-components) method.
+These components are also available using the [`components`](#definitions-components) method.
 
 ```typst
 #square(
@@ -197,52 +216,61 @@ These components are also available using the [`components`](/docs/reference/vis
 ```
 
 ```typst
-#color.oklch(
-  lightness,
-  chroma,
-  hue,
-  alpha,
-  color
+color.oklch(
+  lightness: ratio,
+  chroma: float | ratio,
+  hue: angle,
+  alpha: ratio,
+  color: color,
 ) -> color
 ```
 
-### Parameters
+#### `lightness`
 
-- lightness:
-  - description: The lightness component.
-  - type: ratio
-  - default: None
-- chroma:
-  - description: The chroma component.
-  - type: float | ratio
-  - default: None
-- hue:
-  - description: The hue component.
-  - type: angle
-  - default: None
-- alpha:
-  - description: The alpha component.
-  - type: ratio
-  - default: None
-- color:
-  - description: Alternatively: The color to convert to Oklch. If this is given, the individual components should not be given.
-  - type: color
-  - default: None
+[ratio](../layout/ratio.md)
 
-## color.linear-rgb
+The lightness component.
+
+#### `chroma`
+
+[float](../foundations/float.md) or [ratio](../layout/ratio.md)
+
+The chroma component.
+
+#### `hue`
+
+[angle](../layout/angle.md)
+
+The hue component.
+
+#### `alpha`
+
+[ratio](../layout/ratio.md)
+
+The alpha component.
+
+#### `color`
+
+[color](color.md)
+
+Alternatively: The color to convert to Oklch.
+
+If this is given, the individual components should not be given.
+
+### `color.linear-rgb`
 
 Create an RGB(A) color with linear luma.
 
-This color space is similar to sRGB, but with the distinction that the color component are not gamma corrected. This makes it easier to perform color operations such as blending and interpolation. Although, you should prefer to use the [`oklab` function](/docs/reference/visualize/color/#definitions-oklab) for these.
+This color space is similar to sRGB, but with the distinction that the color component are not gamma corrected. This makes it easier to perform color operations such as blending and interpolation. Although, you should prefer to use the [`oklab` function](#definitions-oklab) for these.
 
 A linear RGB(A) color is represented internally by an array of four components:
 
-- red ([`ratio`](/docs/reference/layout/ratio/))
-- green ([`ratio`](/docs/reference/layout/ratio/))
-- blue ([`ratio`](/docs/reference/layout/ratio/))
-- alpha ([`ratio`](/docs/reference/layout/ratio/))
+-   red ([`ratio`](../layout/ratio.md))
+-   green ([`ratio`](../layout/ratio.md))
+-   blue ([`ratio`](../layout/ratio.md))
+-   alpha ([`ratio`](../layout/ratio.md))
 
-These components are also available using the [`components`](/docs/reference/visualize/color/#definitions-components) method.
+These components are also available using the [`components`](#definitions-components) method.
 
 ```typst
 #square(fill: color.linear-rgb(
@@ -251,39 +279,48 @@ These components are also available using the [`components`](/docs/reference/vis
 ```
 
 ```typst
-#color.linear-rgb(
-  red,
-  green,
-  blue,
-  alpha,
-  color
+color.linear-rgb(
+  red: int | ratio,
+  green: int | ratio,
+  blue: int | ratio,
+  alpha: int | ratio,
+  color: color,
 ) -> color
 ```
 
-### Parameters
+#### `red`
 
-- red:
-  - description: The red component.
-  - type: int | ratio
-  - default: None
-- green:
-  - description: The green component.
-  - type: int | ratio
-  - default: None
-- blue:
-  - description: The blue component.
-  - type: int | ratio
-  - default: None
-- alpha:
-  - description: The alpha component.
-  - type: int | ratio
-  - default: None
-- color:
-  - description: Alternatively: The color to convert to linear RGB(A). If this is given, the individual components should not be given.
-  - type: color
-  - default: None
+[int](../foundations/int.md) or [ratio](../layout/ratio.md)
 
-## color.rgb
+The red component.
+
+#### `green`
+
+[int](../foundations/int.md) or [ratio](../layout/ratio.md)
+
+The green component.
+
+#### `blue`
+
+[int](../foundations/int.md) or [ratio](../layout/ratio.md)
+
+The blue component.
+
+#### `alpha`
+
+[int](../foundations/int.md) or [ratio](../layout/ratio.md)
+
+The alpha component.
+
+#### `color`
+
+[color](color.md)
+
+Alternatively: The color to convert to linear RGB(A).
+
+If this is given, the individual components should not be given.
+
+### `color.rgb`
 
 Create an RGB(A) color.
 
@@ -291,12 +328,12 @@ The color is specified in the sRGB color space.
 
 An RGB(A) color is represented internally by an array of four components:
 
-- red ([`ratio`](/docs/reference/layout/ratio/))
-- green ([`ratio`](/docs/reference/layout/ratio/))
-- blue ([`ratio`](/docs/reference/layout/ratio/))
-- alpha ([`ratio`](/docs/reference/layout/ratio/))
+-   red ([`ratio`](../layout/ratio.md))
+-   green ([`ratio`](../layout/ratio.md))
+-   blue ([`ratio`](../layout/ratio.md))
+-   alpha ([`ratio`](../layout/ratio.md))
 
-These components are also available using the [`components`](/docs/reference/visualize/color/#definitions-components) method.
+These components are also available using the [`components`](#definitions-components) method.
 
 ```typst
 #square(fill: rgb("#b1f2eb"))
@@ -305,44 +342,65 @@ These components are also available using the [`components`](/docs/reference/vis
 ```
 
 ```typst
-#color.rgb(
-  red,
-  green,
-  blue,
-  alpha,
-  hex,
-  color
+color.rgb(
+  red: int | ratio,
+  green: int | ratio,
+  blue: int | ratio,
+  alpha: int | ratio,
+  hex: str,
+  color: color,
 ) -> color
 ```
 
-### Parameters
+#### `red`
 
-- red:
-  - description: The red component.
-  - type: int | ratio
-  - default: None
-- green:
-  - description: The green component.
-  - type: int | ratio
-  - default: None
-- blue:
-  - description: The blue component.
-  - type: int | ratio
-  - default: None
-- alpha:
-  - description: The alpha component.
-  - type: int | ratio
-  - default: None
-- hex:
-  - description: Alternatively: The color in hexadecimal notation. Accepts three, four, six or eight hexadecimal digits and optionally a leading hash. If this is given, the individual components should not be given. ```typst #text(16pt, rgb("#239dad"))[  *Typst* ] ```
-  - type: str
-  - default: None
-- color:
-  - description: Alternatively: The color to convert to RGB(a). If this is given, the individual components should not be given.
-  - type: color
-  - default: None
+[int](../foundations/int.md) or [ratio](../layout/ratio.md)
 
-## color.cmyk
+The red component.
+
+#### `green`
+
+[int](../foundations/int.md) or [ratio](../layout/ratio.md)
+
+The green component.
+
+#### `blue`
+
+[int](../foundations/int.md) or [ratio](../layout/ratio.md)
+
+The blue component.
+
+#### `alpha`
+
+[int](../foundations/int.md) or [ratio](../layout/ratio.md)
+
+The alpha component.
+
+#### `hex`
+
+[str](../foundations/str.md)
+
+Alternatively: The color in hexadecimal notation.
+
+Accepts three, four, six or eight hexadecimal digits and optionally a leading hash.
+
+If this is given, the individual components should not be given.
+
+```typst
+#text(16pt, rgb("#239dad"))[
+  *Typst*
+]
+```
+
+#### `color`
+
+[color](color.md)
+
+Alternatively: The color to convert to RGB(a).
+
+If this is given, the individual components should not be given.
+
+### `color.cmyk`
 
 Create a CMYK color.
 
@@ -350,12 +408,12 @@ This is useful if you want to target a specific printer. The conversion to RGB f
 
 A CMYK color is represented internally by an array of four components:
 
-- cyan ([`ratio`](/docs/reference/layout/ratio/))
-- magenta ([`ratio`](/docs/reference/layout/ratio/))
-- yellow ([`ratio`](/docs/reference/layout/ratio/))
-- key ([`ratio`](/docs/reference/layout/ratio/))
+-   cyan ([`ratio`](../layout/ratio.md))
+-   magenta ([`ratio`](../layout/ratio.md))
+-   yellow ([`ratio`](../layout/ratio.md))
+-   key ([`ratio`](../layout/ratio.md))
 
-These components are also available using the [`components`](/docs/reference/visualize/color/#definitions-components) method.
+These components are also available using the [`components`](#definitions-components) method.
 
 Note that CMYK colors are not currently supported when PDF/A output is enabled.
 
@@ -366,39 +424,48 @@ Note that CMYK colors are not currently supported when PDF/A output is enabled.
 ```
 
 ```typst
-#color.cmyk(
-  cyan,
-  magenta,
-  yellow,
-  key,
-  color
+color.cmyk(
+  cyan: ratio,
+  magenta: ratio,
+  yellow: ratio,
+  key: ratio,
+  color: color,
 ) -> color
 ```
 
-### Parameters
+#### `cyan`
 
-- cyan:
-  - description: The cyan component.
-  - type: ratio
-  - default: None
-- magenta:
-  - description: The magenta component.
-  - type: ratio
-  - default: None
-- yellow:
-  - description: The yellow component.
-  - type: ratio
-  - default: None
-- key:
-  - description: The key component.
-  - type: ratio
-  - default: None
-- color:
-  - description: Alternatively: The color to convert to CMYK. If this is given, the individual components should not be given.
-  - type: color
-  - default: None
+[ratio](../layout/ratio.md)
 
-## color.hsl
+The cyan component.
+
+#### `magenta`
+
+[ratio](../layout/ratio.md)
+
+The magenta component.
+
+#### `yellow`
+
+[ratio](../layout/ratio.md)
+
+The yellow component.
+
+#### `key`
+
+[ratio](../layout/ratio.md)
+
+The key component.
+
+#### `color`
+
+[color](color.md)
+
+Alternatively: The color to convert to CMYK.
+
+If this is given, the individual components should not be given.
+
+### `color.hsl`
 
 Create an HSL color.
 
@@ -406,12 +473,12 @@ This color space is useful for specifying colors by hue, saturation and lightnes
 
 An HSL color is represented internally by an array of four components:
 
-- hue ([`angle`](/docs/reference/layout/angle/))
-- saturation ([`ratio`](/docs/reference/layout/ratio/))
-- lightness ([`ratio`](/docs/reference/layout/ratio/))
-- alpha ([`ratio`](/docs/reference/layout/ratio/))
+-   hue ([`angle`](../layout/angle.md))
+-   saturation ([`ratio`](../layout/ratio.md))
+-   lightness ([`ratio`](../layout/ratio.md))
+-   alpha ([`ratio`](../layout/ratio.md))
 
-These components are also available using the [`components`](/docs/reference/visualize/color/#definitions-components) method.
+These components are also available using the [`components`](#definitions-components) method.
 
 ```typst
 #square(
@@ -420,39 +487,48 @@ These components are also available using the [`components`](/docs/reference/vis
 ```
 
 ```typst
-#color.hsl(
-  hue,
-  saturation,
-  lightness,
-  alpha,
-  color
+color.hsl(
+  hue: angle,
+  saturation: int | ratio,
+  lightness: int | ratio,
+  alpha: int | ratio,
+  color: color,
 ) -> color
 ```
 
-### Parameters
+#### `hue`
 
-- hue:
-  - description: The hue angle.
-  - type: angle
-  - default: None
-- saturation:
-  - description: The saturation component.
-  - type: int | ratio
-  - default: None
-- lightness:
-  - description: The lightness component.
-  - type: int | ratio
-  - default: None
-- alpha:
-  - description: The alpha component.
-  - type: int | ratio
-  - default: None
-- color:
-  - description: Alternatively: The color to convert to HSL. If this is given, the individual components should not be given.
-  - type: color
-  - default: None
+[angle](../layout/angle.md)
 
-## color.hsv
+The hue angle.
+
+#### `saturation`
+
+[int](../foundations/int.md) or [ratio](../layout/ratio.md)
+
+The saturation component.
+
+#### `lightness`
+
+[int](../foundations/int.md) or [ratio](../layout/ratio.md)
+
+The lightness component.
+
+#### `alpha`
+
+[int](../foundations/int.md) or [ratio](../layout/ratio.md)
+
+The alpha component.
+
+#### `color`
+
+[color](color.md)
+
+Alternatively: The color to convert to HSL.
+
+If this is given, the individual components should not be given.
+
+### `color.hsv`
 
 Create an HSV color.
 
@@ -460,12 +536,12 @@ This color space is useful for specifying colors by hue, saturation and value. I
 
 An HSV color is represented internally by an array of four components:
 
-- hue ([`angle`](/docs/reference/layout/angle/))
-- saturation ([`ratio`](/docs/reference/layout/ratio/))
-- value ([`ratio`](/docs/reference/layout/ratio/))
-- alpha ([`ratio`](/docs/reference/layout/ratio/))
+-   hue ([`angle`](../layout/angle.md))
+-   saturation ([`ratio`](../layout/ratio.md))
+-   value ([`ratio`](../layout/ratio.md))
+-   alpha ([`ratio`](../layout/ratio.md))
 
-These components are also available using the [`components`](/docs/reference/visualize/color/#definitions-components) method.
+These components are also available using the [`components`](#definitions-components) method.
 
 ```typst
 #square(
@@ -474,54 +550,64 @@ These components are also available using the [`components`](/docs/reference/vis
 ```
 
 ```typst
-#color.hsv(
-  hue,
-  saturation,
-  value,
-  alpha,
-  color
+color.hsv(
+  hue: angle,
+  saturation: int | ratio,
+  value: int | ratio,
+  alpha: int | ratio,
+  color: color,
 ) -> color
 ```
 
-### Parameters
+#### `hue`
 
-- hue:
-  - description: The hue angle.
-  - type: angle
-  - default: None
-- saturation:
-  - description: The saturation component.
-  - type: int | ratio
-  - default: None
-- value:
-  - description: The value component.
-  - type: int | ratio
-  - default: None
-- alpha:
-  - description: The alpha component.
-  - type: int | ratio
-  - default: None
-- color:
-  - description: Alternatively: The color to convert to HSL. If this is given, the individual components should not be given.
-  - type: color
-  - default: None
+[angle](../layout/angle.md)
 
-## color.components
+The hue angle.
+
+#### `saturation`
+
+[int](../foundations/int.md) or [ratio](../layout/ratio.md)
+
+The saturation component.
+
+#### `value`
+
+[int](../foundations/int.md) or [ratio](../layout/ratio.md)
+
+The value component.
+
+#### `alpha`
+
+[int](../foundations/int.md) or [ratio](../layout/ratio.md)
+
+The alpha component.
+
+#### `color`
+
+[color](color.md)
+
+Alternatively: The color to convert to HSL.
+
+If this is given, the individual components should not be given.
+
+### `color.components`
 
 Extracts the components of this color.
 
-The size and values of this array depends on the color space. You can obtain the color space using [`space`](/docs/reference/visualize/color/#definitions-space). Below is a table of the color spaces and their components:
+The size and values of this array depends on the color space. You can obtain the color space using [`space`](#definitions-space). Below is a table of the color spaces and their components:
 
-| Color space | C1 | C2 | C3 | C4 |
+| **Color space** | **C1** | **C2** | **C3** | **C4** |
 | --- | --- | --- | --- | --- |
-| [`luma`](/docs/reference/visualize/color/#definitions-luma) | Lightness |  |  |  |
-| [`oklab`](/docs/reference/visualize/color/#definitions-oklab) | Lightness | `a` | `b` | Alpha |
-| [`oklch`](/docs/reference/visualize/color/#definitions-oklch) | Lightness | Chroma | Hue | Alpha |
-| [`linear-rgb`](/docs/reference/visualize/color/#definitions-linear-rgb) | Red | Green | Blue | Alpha |
-| [`rgb`](/docs/reference/visualize/color/#definitions-rgb) | Red | Green | Blue | Alpha |
-| [`cmyk`](/docs/reference/visualize/color/#definitions-cmyk) | Cyan | Magenta | Yellow | Key |
-| [`hsl`](/docs/reference/visualize/color/#definitions-hsl) | Hue | Saturation | Lightness | Alpha |
-| [`hsv`](/docs/reference/visualize/color/#definitions-hsv) | Hue | Saturation | Value | Alpha |
+| [`luma`](#definitions-luma) | Lightness |  |  |  |
+| [`oklab`](#definitions-oklab) | Lightness | `a` | `b` | Alpha |
+| [`oklch`](#definitions-oklch) | Lightness | Chroma | Hue | Alpha |
+| [`linear-rgb`](#definitions-linear-rgb) | Red | Green | Blue | Alpha |
+| [`rgb`](#definitions-rgb) | Red | Green | Blue | Alpha |
+| [`cmyk`](#definitions-cmyk) | Cyan | Magenta | Yellow | Key |
+| [`hsl`](#definitions-hsl) | Hue | Saturation | Lightness | Alpha |
+| [`hsv`](#definitions-hsv) | Hue | Saturation | Value | Alpha |
+| [`spot`](#definitions-spot) | Tint |  |  |  |
 
 For the meaning and type of each individual value, see the documentation of the corresponding color space. The alpha component is optional and only included if the `alpha` argument is `true`. The length of the returned array depends on the number of components and whether the alpha component is included.
 
@@ -531,111 +617,110 @@ For the meaning and type of each individual value, see the documentation of the 
 ```
 
 ```typst
-#color.components(
-  alpha: bool
-) -> array
+color.components(alpha: bool) -> array
 ```
 
-### Parameters
+#### `alpha`
 
-- alpha:
-  - description: Whether to include the alpha component.
-  - type: bool
-  - default: true
+[bool](../foundations/bool.md)
 
-## color.space
+Default: true
 
-Returns the constructor function for this color's space.
+Whether to include the alpha component.
+
+### `color.space`
+
+Returns the constructor function for this color’s space.
 
 Returns one of:
 
-- [`luma`](/docs/reference/visualize/color/#definitions-luma)
-- [`oklab`](/docs/reference/visualize/color/#definitions-oklab)
-- [`oklch`](/docs/reference/visualize/color/#definitions-oklch)
-- [`linear-rgb`](/docs/reference/visualize/color/#definitions-linear-rgb)
-- [`rgb`](/docs/reference/visualize/color/#definitions-rgb)
-- [`cmyk`](/docs/reference/visualize/color/#definitions-cmyk)
-- [`hsl`](/docs/reference/visualize/color/#definitions-hsl)
-- [`hsv`](/docs/reference/visualize/color/#definitions-hsv)
+-   [`luma`](#definitions-luma)
+-   [`oklab`](#definitions-oklab)
+-   [`oklch`](#definitions-oklch)
+-   [`linear-rgb`](#definitions-linear-rgb)
+-   [`rgb`](#definitions-rgb)
+-   [`cmyk`](#definitions-cmyk)
+-   [`hsl`](#definitions-hsl)
+-   [`hsv`](#definitions-hsv)
 
 ```typst
 #let color = cmyk(1%, 2%, 3%, 4%)
 #(color.space() == cmyk)
 ```
 
-## color.to-hex
+```typst
+color.space() -> spot | any
+```
 
-Returns the color's RGB(A) hex representation (such as `#ffaa32` or `#020304fe`). The alpha component (last two digits in `#020304fe`) is omitted if it is equal to `ff` (255 / 100%).
+### `color.to-hex`
 
-## color.lighten
+Returns the color’s RGB(A) hex representation (such as `#ffaa32` or `#020304fe`). The alpha component (last two digits in `#020304fe`) is omitted if it is equal to `ff` (255 / 100%).
+
+```typst
+color.to-hex() -> str
+```
+
+### `color.lighten`
 
 Lightens a color by a given factor.
 
 ```typst
-#color.lighten(
-  factor
-) -> color
+color.lighten(factor: ratio) -> color
 ```
 
-### Parameters
+#### `factor`
 
-- factor:
-  - description: The factor to lighten the color by.
-  - type: ratio
-  - default: None
+[ratio](../layout/ratio.md)
 
-## color.darken
+The factor to lighten the color by.
+
+### `color.darken`
 
 Darkens a color by a given factor.
 
 ```typst
-#color.darken(
-  factor
-) -> color
+color.darken(factor: ratio) -> color
 ```
 
-### Parameters
+#### `factor`
 
-- factor:
-  - description: The factor to darken the color by.
-  - type: ratio
-  - default: None
+[ratio](../layout/ratio.md)
 
-## color.saturate
+The factor to darken the color by.
+
+### `color.saturate`
 
 Increases the saturation of a color by a given factor.
 
+Only process colors can be saturated. If you want to saturate a spot color, convert it into a process color first.
+
 ```typst
-#color.saturate(
-  factor
-) -> color
+color.saturate(factor: ratio) -> color
 ```
 
-### Parameters
+#### `factor`
 
-- factor:
-  - description: The factor to saturate the color by.
-  - type: ratio
-  - default: None
+[ratio](../layout/ratio.md)
 
-## color.desaturate
+The factor to saturate the color by.
+
+### `color.desaturate`
 
 Decreases the saturation of a color by a given factor.
 
+Only process colors can be desaturated. If you want to desaturate a spot color, convert it into a process color first.
+
 ```typst
-#color.desaturate(
-  factor
-) -> color
+color.desaturate(factor: ratio) -> color
 ```
 
-### Parameters
+#### `factor`
 
-- factor:
-  - description: The factor to desaturate the color by.
-  - type: ratio
-  - default: None
+[ratio](../layout/ratio.md)
 
-## color.negate
+The factor to desaturate the color by.
+
+### `color.negate`
 
 Produces the complementary color using a provided color space. You can think of it as the opposite side on a color wheel.
 
@@ -646,45 +731,49 @@ Produces the complementary color using a provided color space. You can think of 
 ```
 
 ```typst
-#color.negate(
-  space: any
-) -> color
+color.negate(space: auto | spot | any) -> color
 ```
 
-### Parameters
+#### `space`
 
-- space:
-  - description: The color space used for the transformation. By default, a perceptual color space is used.
-  - type: any
-  - default: oklab
+[auto](../foundations/auto.md) or [spot](#definitions-spot) or any
 
-## color.rotate
+Default: auto
+
+The color space used for the transformation. By default, a perceptual color space is used.
+
+### `color.rotate`
 
 Rotates the hue of the color by a given angle.
 
+This function only works on color models with a well-defined hue component, i.e. Oklch, HSL, and HSV.
+
 ```typst
-#color.rotate(
-  angle,
-  space: any
+color.rotate(
+  angle: angle,
+  space: any,
 ) -> color
 ```
 
-### Parameters
+#### `angle`
 
-- angle:
-  - description: The angle to rotate the hue by.
-  - type: angle
-  - default: None
-- space:
-  - description: The color space used to rotate. By default, this happens in a perceptual color space ([`oklch`](/docs/reference/visualize/color/#definitions-oklch)).
-  - type: any
-  - default: oklch
+[angle](../layout/angle.md)
 
-## color.mix
+The angle to rotate the hue by.
+
+#### `space`
+
+any
+
+Default: oklch
+
+The color space used to rotate. By default, this happens in a perceptual color space ([`oklch`](#definitions-oklch)).
+
+### `color.mix`
 
 Create a color by mixing two or more colors.
 
-In color spaces with a hue component (hsl, hsv, oklch), only two colors can be mixed at once. Mixing more than two colors in such a space will result in an error!
+In color spaces with a hue component (HSL, HSV, Oklch), only two colors can be mixed at once. Mixing more than two colors in such a space will result in an error!
 
 ```typst
 #set block(height: 20pt, width: 100%)
@@ -695,24 +784,31 @@ In color spaces with a hue component (hsl, hsv, oklch), only two colors can be m
 ```
 
 ```typst
-#color.mix(
-  colors,
-  space: any
+color.mix(
+  colors: color | array,
+  space: auto | spot | any,
 ) -> color
 ```
 
-### Parameters
+#### `colors`
 
-- colors:
-  - description: The colors, optionally with weights, specified as a pair (array of length two) of color and weight (float or ratio). The weights do not need to add to `100%`, they are relative to the sum of all weights.
-  - type: color | array
-  - default: None
-- space:
-  - description: The color space to mix in. By default, this happens in a perceptual color space ([`oklab`](/docs/reference/visualize/color/#definitions-oklab)).
-  - type: any
-  - default: oklab
+[color](color.md) or [array](../foundations/array.md)
 
-## color.transparentize
+The colors, optionally with weights, specified as a pair (array of length two) of color and weight (float or ratio).
+
+The weights do not need to add to `100%`, they are relative to the sum of all weights.
+
+#### `space`
+
+[auto](../foundations/auto.md) or [spot](#definitions-spot) or any
+
+Default: auto
+
+The color space to mix in. By default, this happens in a perceptual color space ([`oklab`](#definitions-oklab)) or, if all colors use the same spot colorant, using that colorant.
+
+All colors will be converted into this color space.
+
+### `color.transparentize`
 
 Makes a color more transparent by a given factor.
 
@@ -725,19 +821,16 @@ This method is relative to the existing alpha value. If the scale is positive, c
 ```
 
 ```typst
-#color.transparentize(
-  scale
-) -> color
+color.transparentize(scale: ratio) -> color
 ```
 
-### Parameters
+#### `scale`
 
-- scale:
-  - description: The factor to change the alpha value by.
-  - type: ratio
-  - default: None
+[ratio](../layout/ratio.md)
 
-## color.opacify
+The factor to change the alpha value by.
+
+### `color.opacify`
 
 Makes a color more opaque by a given scale.
 
@@ -751,16 +844,83 @@ This method is relative to the existing alpha value. If the scale is positive, c
 ```
 
 ```typst
-#color.opacify(
-  scale
-) -> color
+color.opacify(scale: ratio) -> color
 ```
 
-### Parameters
+#### `scale`
 
-- scale:
-  - description: The scale to change the alpha value by.
-  - type: ratio
-  - default: None
+[ratio](../layout/ratio.md)
 
+The scale to change the alpha value by.
 
+### spot
+
+A spot colorant from which spot colors can be created.
+
+Use spot colors to request a precise pigment in a professional print environment. Once you have created a spot colorant, you can create colors using its [`tint` method](#definitions-spot-definitions-tint).
+
+#### Constructor
+
+Create a new spot colorant.
+
+```typst
+color.spot(
+  spot: none | str,
+  color,
+) -> spot
+```
+
+##### `name`
+
+[none](../foundations/none.md) or [str](../foundations/str.md)
+
+Name of the spot colorant to use.
+
+In production, this name will be manually checked and matched to a colorant, so this value needs to be unambiguous. It’s best to reference a color from a registry like PANTONE, HKS, RAL, Toyo & DIC, etc.
+
+Values in here may be treated case-sensitively during production: `"PANTONE 2221 C"` and `"PANTONE 2221 c"` may be treated as separate colors. Ensure that you are using a consistent naming convention, either referencing a registry or through coordination with your production printing experts.
+
+If this value is `"all"` and your print will involve multiple [color plates](https://en.wikipedia.org/wiki/Offset_printing#Plates), use of this colorant will result in the specified tint being applied equally to all plates. If you choose `none`, no colorant will be applied when using this color. This special value is often used to indicate cuts or varnishes. Be sure to discuss this with your production printer!
+
+We do not recommend using the names `"Cyan"`, `"Magenta"`, `"Yellow"`, `"Key"`, `"Black"`, or their translations to your local language. Depending on your printer, they may or may not be interpreted as CMYK process colors.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"all"` | Use all available color plates instead of only a specific colorant. |
+
+##### `fallback`
+
+[color](color.md)
+
+How to render this color if the specified colorant is not available.
+
+Many mediums, like on-screen preview and household printers, will not have this specific spot colorant available. To display an approximation of the intended print, another, available color is used instead.
+
+#### Definitions on `spot`
+
+##### `tint`
+
+Create a spot color at a specific tint of this colorant.
+
+The tint represents what percentage of the colorant is applied. A tint of `100%` means the colorant is applied at full strength, while `0%` means no colorant is applied.
+
+```typst
+#let pantone = color.spot(
+  "PANTONE 2221 C",
+  rgb("#239dad")
+)
+
+#square(fill: pantone.tint(100%))
+#square(fill: pantone.tint(70%))
+#square(fill: pantone.tint(40%))
+```
+
+```typst
+tint(ratio) -> color
+```
+
+###### `value`
+
+[ratio](../layout/ratio.md)
+
+The tint percentage, between `0%` and `100%`.

@@ -4,7 +4,9 @@ Forced size styles for expressions within formulas.
 
 These functions allow manual configuration of the size of equation elements to make them look as in a display/inline equation or as if used in a root or sub/superscripts.
 
-# math.display
+## Functions
+
+### `display`
 
 Forced display style in math.
 
@@ -15,24 +17,27 @@ $sum_i x_i/2 = display(sum_i x_i/2)$
 ```
 
 ```typst
-#math.display(
-  body,
-  cramped: bool
+math.display(
+  body: content,
+  cramped: bool,
 ) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The content to size.
-  - type: content
-  - default: None
-- cramped:
-  - description: Whether to impose a height restriction for exponents, like regular sub- and superscripts do.
-  - type: bool
-  - default: false
+[content](../foundations/content.md)
 
-# math.inline
+The content to size.
+
+#### `cramped`
+
+[bool](../foundations/bool.md)
+
+Default: false
+
+Whether to impose a height restriction for exponents, like regular sub- and superscripts do.
+
+### `inline`
 
 Forced inline (text) style in math.
 
@@ -44,24 +49,27 @@ $ sum_i x_i/2
 ```
 
 ```typst
-#math.inline(
-  body,
-  cramped: bool
+math.inline(
+  body: content,
+  cramped: bool,
 ) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The content to size.
-  - type: content
-  - default: None
-- cramped:
-  - description: Whether to impose a height restriction for exponents, like regular sub- and superscripts do.
-  - type: bool
-  - default: false
+[content](../foundations/content.md)
 
-# math.script
+The content to size.
+
+#### `cramped`
+
+[bool](../foundations/bool.md)
+
+Default: false
+
+Whether to impose a height restriction for exponents, like regular sub- and superscripts do.
+
+### `script`
 
 Forced script style in math.
 
@@ -72,24 +80,27 @@ $sum_i x_i/2 = script(sum_i x_i/2)$
 ```
 
 ```typst
-#math.script(
-  body,
-  cramped: bool
+math.script(
+  body: content,
+  cramped: bool,
 ) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The content to size.
-  - type: content
-  - default: None
-- cramped:
-  - description: Whether to impose a height restriction for exponents, like regular sub- and superscripts do.
-  - type: bool
-  - default: true
+[content](../foundations/content.md)
 
-# math.sscript
+The content to size.
+
+#### `cramped`
+
+[bool](../foundations/bool.md)
+
+Default: true
+
+Whether to impose a height restriction for exponents, like regular sub- and superscripts do.
+
+### `sscript`
 
 Forced second script style in math.
 
@@ -100,21 +111,22 @@ $sum_i x_i/2 = sscript(sum_i x_i/2)$
 ```
 
 ```typst
-#math.sscript(
-  body,
-  cramped: bool
+math.sscript(
+  body: content,
+  cramped: bool,
 ) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The content to size.
-  - type: content
-  - default: None
-- cramped:
-  - description: Whether to impose a height restriction for exponents, like regular sub- and superscripts do.
-  - type: bool
-  - default: true
+[content](../foundations/content.md)
 
+The content to size.
 
+#### `cramped`
+
+[bool](../foundations/bool.md)
+
+Default: true
+
+Whether to impose a height restriction for exponents, like regular sub- and superscripts do.

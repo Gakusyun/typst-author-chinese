@@ -4,8 +4,10 @@ Named emojis.
 
 For example, `#emoji.face` produces the 😀 emoji. If you frequently use certain emojis, you can also import them from the `emoji` module (`#import emoji: face`) to use them without the `emoji.` prefix.
 
+Click on a [symbol](../foundations/symbol.md) to copy it to the clipboard.
+
 | Symbol | Name | Math Class |
-| ----- | ----- | ----- |
+| --- | --- | --- |
 | 🔠 | ABCD | None |
 | 🅰️ | a | None |
 | 🆎 | ab | None |
@@ -107,6 +109,7 @@ For example, `#emoji.face` produces the 😀 emoji. If you frequently use certai
 | 🍱 | bento | None |
 | 🚴 | bicyclist | None |
 | 🚵 | bicyclist.mountain | None |
+| 🫈 | bigfoot | None |
 | 🚲️ | bike | None |
 | 🚳 | bike.not | None |
 | 👙 | bikini | None |
@@ -364,6 +367,7 @@ For example, `#emoji.face` produces the 😀 emoji. If you frequently use certai
 | 🛃 | customs | None |
 | 🍴 | cutlery | None |
 | 🌀 | cyclone | None |
+| 🧑‍🩰 | dancing.ballet | None |
 | 🕺 | dancing.man | None |
 | 💃 | dancing.woman | None |
 | 👯 | dancing.bunny | None |
@@ -445,6 +449,7 @@ For example, `#emoji.face` produces the 😀 emoji. If you frequently use certai
 | 👿 | face.devil.frown | None |
 | 🫤 | face.diagonal | None |
 | 🥸 | face.disguise | None |
+| 🫪 | face.distorted | None |
 | 😫 | face.distress | None |
 | 😵 | face.dizzy | None |
 | 🫥 | face.dotted | None |
@@ -551,6 +556,7 @@ For example, `#emoji.face` produces the 😀 emoji. If you frequently use certai
 | 🤱 | feeding.breast | None |
 | 🤺 | fencing | None |
 | 🎡 | ferriswheel | None |
+| 🫯 | fightcloud | None |
 | 🗃️ | filebox | None |
 | 🗂️ | filedividers | None |
 | 🎞️ | film | None |
@@ -782,6 +788,7 @@ For example, `#emoji.face` produces the 😀 emoji. If you frequently use certai
 | 🥍 | lacrosse | None |
 | 🪜 | ladder | None |
 | 🪔 | lamp.diya | None |
+| 🛘 | landslide | None |
 | 💻️ | laptop | None |
 | ☘️ | leaf.clover.three | None |
 | 🍀 | leaf.clover.four | None |
@@ -935,6 +942,7 @@ For example, `#emoji.face` produces the 😀 emoji. If you frequently use certai
 | 👹 | oni | None |
 | 🧅 | onion | None |
 | 🦧 | orangutan | None |
+| 🫍 | orca | None |
 | 🦦 | otter | None |
 | 🦉 | owl | None |
 | 🐂 | ox | None |
@@ -1295,6 +1303,7 @@ For example, `#emoji.face` produces the 😀 emoji. If you frequently use certai
 | 📥️ | tray.inbox | None |
 | 📨 | tray.mail | None |
 | 📤️ | tray.outbox | None |
+| 🪎 | treasure | None |
 | 🌳 | tree.deciduous | None |
 | 🌲 | tree.evergreen | None |
 | 🪾 | tree.leafless | None |
@@ -1308,6 +1317,7 @@ For example, `#emoji.face` produces the 😀 emoji. If you frequently use certai
 | 🔻 | triangle.b.red | None |
 | 🔱 | trident | None |
 | 🧌 | troll | None |
+| 🪊 | trombone | None |
 | 🏆️ | trophy | None |
 | 🚚 | truck | None |
 | 🚛 | truck.trailer | None |
@@ -1384,4 +1394,3 @@ For example, `#emoji.face` produces the 😀 emoji. If you frequently use certai
 | ♍️ | zodiac.virgo | None |
 | 🧟 | zombie | None |
 | 💤 | zzz | None |
-

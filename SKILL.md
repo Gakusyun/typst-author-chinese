@@ -7,6 +7,7 @@ description: 生成符合中文排版习惯的 Typst（.typ）代码，编辑、
 
 **本文件只包含了 Typst 的最基本操作，请按需阅读本 Skill 中的其他文件。**
 **其他文件优先级：references > docs。references 是中文排版常见问题的精简参考；docs 是 Typst 官方文档，内容全面但较长，按需查阅。**
+**本 skill 已同步到 Typst 0.15.1。从 0.14 升级或遇到旧写法报错时，先看 [references/typst-0.15.md](references/typst-0.15.md)。**
 
 ## 最小中文文档
 
@@ -25,7 +26,7 @@ description: 生成符合中文排版习惯的 Typst（.typ）代码，编辑、
 ```
 
 ## 工作流程
-0. **确认版本**: 使用`typst --version`确认 Typst 是否安装并确认版本号
+0. **确认版本**: 使用 `typst --version` 确认 Typst 是否安装并确认版本号；0.15.x 用户可直接按本 skill 操作
 1. **新手入门**：使用最小中文文档模板，阅读 [docs/tutorial/writing-in-typst.md](docs/tutorial/writing-in-typst.md) 入门
 2. **语法熟悉**：对照 [docs/reference/syntax.md](docs/reference/syntax.md) 和 [docs/reference/scripting.md](docs/reference/scripting.md) 确认语法
 3. **样式配置**：参考 [docs/reference/styling.md](docs/reference/styling.md) 完成全局样式，参考 [docs/guides/page-setup.md](docs/guides/page-setup.md) 调整页面设置
@@ -42,26 +43,26 @@ description: 生成符合中文排版习惯的 Typst（.typ）代码，编辑、
 2. **字体**：优先使用：宋体 `SimSun`/`Source Han Serif`，黑体 `SimHei`/`Source Han Sans`，楷体 `KaiTi`，西文 `Times New Roman`/`New Computer Modern`，如果遇到报错，执行 `typst fonts` 确认可用字体。
 3. **首行缩进**：`#set par(first-line-indent: (amount: 2em, all: true))` — `all: true` 确保标题后首段也缩进
 4. **行距段距**：推荐使用 Typst 默认值，无需显式设置。如有特殊需求（如设置 1.25 倍行距），参考 [references/spacing.md](references/spacing.md)
-5. **常用包**：`cuti` 0.4.0（伪粗体）、`pointless-size` 0.1.2（中文字号）
+5. **常用包**：`cuti` 0.4.0（伪粗体）、`pointless-size` 0.1.3（中文字号）
 
 → 详细用法和完整模板请查阅 [references/README.md](references/README.md)。references 中未覆盖的函数请查阅 [references/docs-index.md](references/docs-index.md)。
 
 ## 操作规范
 
 1. **优先查本地文档**再生成代码。训练数据可能过时。
-2. 生成/编辑 `.typ` 后执行**格式化检查**（见下方）。
-3. 可用 `typst compile` 验证编译。
+2. 生成/编辑 `.typ` 后检查语法与明显排版问题。
+3. 用 `typst compile` 验证编译（CLI 可用时）。
 4. CLI 详细用法参阅 [references/cli/README.md](references/cli/README.md)。
 
 ### 探测不确定行为
 
-文档无法确定运行时行为时，用 stdin 探测：
+文档无法确定运行时行为时，用 stdin 探测（`typst eval` 是 0.15+ 的推荐方式）：
 
 ```
-echo '#metadata(1 + 2) <probe>' | typst query - "<probe>" --field value --one
+echo '#metadata(1 + 2) <probe>' | typst eval --in - 'query(<probe>).first().value'
 ```
 
-参见 [docs/reference/introspection/query.md](docs/reference/introspection/query.md) 和 [docs/reference/introspection/metadata.md](docs/reference/introspection/metadata.md)。
+旧版可用 `typst query - "<probe>" --field value --one`，但 `query` 已弃用。参见 [docs/reference/introspection/query.md](docs/reference/introspection/query.md) 和 [docs/reference/introspection/metadata.md](docs/reference/introspection/metadata.md)。
 
 
 ## Quick syntax
@@ -89,9 +90,12 @@ echo '#metadata(1 + 2) <probe>' | typst query - "<probe>" --field value --one
 - `prod`（不存在的符号，应用 `product`）
 - 猜测字体名而不执行 `typst fonts` 验证
 - 忘记 `lang: "zh"` 或 `first-line-indent: (amount: 2em, all: true)`
-- 在Typst中错误使用`---`作为分隔线
-- 在Typst中错误使用`>`作为引用
-- 导入第三方包时误用标记语法而非代码语法（正确写法：`#import "@preview/pointless-size:0.1.2": zh, zihao`）
+- 用 `---` 作分隔线（应用 `#divider()`，Typst 0.15+；旧版可用 `#line(length: 100%)`）
+- 用 `>` 作引用块（应用 `#quote[...]`）
+- 文件路径里用反斜杠 `\`（0.15 起必须用正斜杠 `/`）
+- 继续使用 0.15 已移除的 `pattern`、可视化 `path` 元素、`pdf.embed`、`image.decode()` / `json.decode()` 等 `*.decode()` 函数
+- 继续使用已弃用的 `typst query`（改用 `typst eval`）
+- 导入第三方包时误用标记语法而非代码语法（正确写法：`#import "@preview/pointless-size:0.1.3": zh, zihao`）
 - `(name: "Times New Roman", covers: "latin-in-cjk")` 中错把 `"Times New Roman"` 部分写成一个数组，而非一个字体名字符串
 - 把`(name: "Times New Roman", covers: "latin-in-cjk")`错误写成`("Times New Roman", covers: "latin-in-cjk")`
 - margin错误使用`(2.5cm, 2.5cm, 2.5cm, 2.5cm)`而不是`(top: 2.5cm, bottom: 3cm, left: 2.5cm, right: 2.5cm)`
@@ -104,12 +108,17 @@ echo '#metadata(1 + 2) <probe>' | typst query - "<probe>" --field value --one
 - 目录：`#outline(title: [目录], indent: auto)`
 - 日期：`datetime.today().display("[year]年[month]月[day]日")`
 - 多文件：`#include "file.typ"`
+- 分隔线：`#divider()`（0.15+）
+- 局部查询：`query(selector(...).within(ancestor))`（0.15+）
+- 可变字体：`#set text(font: "Inter", variations: (wght: 650))`（0.15+）
+- 多篇文献：`#bibliography("refs.bib", target: selector(cite).within(here()), group: none)`（0.15+）
+- Bundle 多文件输出：`#document("index.html")[内容]`、`#asset("path", bytes)`（0.15+ 实验性）
 - 数学/可视化：`docs/reference/math/`、`docs/reference/visualize/`
 
 ## 故障排除
 
 - **字体缺失**：用 `typst fonts` 确认，移除不存在的字体
-- **variable fonts 警告**：不影响编译，可换静态字体版本
+- **可变字体**：0.15+ 原生支持；字体族名中的 `Variable` / `Var` / `VF` 后缀应省略，`weight`/`stretch`/`style`/`size` 会自动映射到常见轴
 - **包未找到**：核实 Typst Universe 包名和版本号
 - **"expected content"**：标记处用了代码，用 `#{ }` 包裹
 - **"unknown variable"**：检查拼写和导入

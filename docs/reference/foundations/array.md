@@ -4,7 +4,7 @@ A sequence of values.
 
 You can construct an array by enclosing a comma-separated sequence of values in parentheses. The values do not have to be of the same type.
 
-You can access and update array items with the `.at()` method. Indices are zero-based and negative indices wrap around to the end of the array. You can iterate over an array using a [for loop](/docs/reference/scripting/#loops). Arrays can be added together with the `+` operator, [joined together](/docs/reference/scripting/#blocks) and multiplied with integers.
+You can access and update array items with the `.at()` method. Indices are zero-based and negative indices wrap around to the end of the array. You can iterate over an array using a [for loop](../scripting.md#loops). Arrays can be added together with the `+` operator, [joined together](../scripting.md#blocks) and multiplied with integers.
 
 **Note:** An array of length one needs a trailing comma, as in `(1,)`. This is to disambiguate from a simple parenthesized expressions like `(1 + 2) * 3`. An empty array is written as `()`.
 
@@ -26,7 +26,6 @@ You can access and update array items with the `.at()` method. Indices are zero-
 ```
 
 ## Constructor
-## array
 
 Converts a value to an array.
 
@@ -38,235 +37,236 @@ Note that this function is only intended for conversion of a collection-like val
 ```
 
 ```typst
-#array(
-  value
-) -> array
+array(value: bytes | array | version) -> array
 ```
 
-### Parameters
+### `value`
 
-- value:
-  - description: The value that should be converted to an array.
-  - type: bytes | array | version
-  - default: None
+[bytes](bytes.md) or [array](array.md) or [version](version.md)
 
+The value that should be converted to an array.
 
-## Methods
+## Definitions
 
-## array.len
+### `array.len`
 
 The number of values in the array.
 
-## array.first
-
-Returns the first item in the array. May be used on the left-hand side an assignment. Returns the default value if the array is empty or fails with an error is no default value was specified.
-
 ```typst
-#array.first(
-  default: any
-) -> any
+array.len() -> int
 ```
 
-### Parameters
+### `array.first`
 
-- default:
-  - description: A default value to return if the array is empty.
-  - type: any
-  - default: None
-
-## array.last
-
-Returns the last item in the array. May be used on the left-hand side of an assignment. Returns the default value if the array is empty or fails with an error is no default value was specified.
+Returns the first item in the array. May be used on the left-hand side of an assignment. Returns the default value if the array is empty or fails with an error if no default value was specified.
 
 ```typst
-#array.last(
-  default: any
-) -> any
+array.first(default: any) -> any
 ```
 
-### Parameters
+#### `default`
 
-- default:
-  - description: A default value to return if the array is empty.
-  - type: any
-  - default: None
+any
 
-## array.at
+A default value to return if the array is empty.
+
+### `array.last`
+
+Returns the last item in the array. May be used on the left-hand side of an assignment. Returns the default value if the array is empty or fails with an error if no default value was specified.
+
+```typst
+array.last(default: any) -> any
+```
+
+#### `default`
+
+any
+
+A default value to return if the array is empty.
+
+### `array.at`
 
 Returns the item at the specified index in the array. May be used on the left-hand side of an assignment. Returns the default value if the index is out of bounds or fails with an error if no default value was specified.
 
 ```typst
-#array.at(
-  index,
-  default: any
+array.at(
+  index: int,
+  default: any,
 ) -> any
 ```
 
-### Parameters
+#### `index`
 
-- index:
-  - description: The index at which to retrieve the item. If negative, indexes from the back.
-  - type: int
-  - default: None
-- default:
-  - description: A default value to return if the index is out of bounds.
-  - type: any
-  - default: None
+[int](int.md)
 
-## array.push
+The index at which to retrieve the item. If negative, indexes from the back.
+
+#### `default`
+
+any
+
+A default value to return if the index is out of bounds.
+
+### `array.push`
 
 Adds a value to the end of the array.
 
 ```typst
-#array.push(
-  value
-) -> 
+array.push(value: any) -> none
 ```
 
-### Parameters
+#### `value`
 
-- value:
-  - description: The value to insert at the end of the array.
-  - type: any
-  - default: None
+any
 
-## array.pop
+The value to insert at the end of the array.
+
+### `array.pop`
 
 Removes the last item from the array and returns it. Fails with an error if the array is empty.
 
-## array.insert
+```typst
+array.pop() -> any
+```
+
+### `array.insert`
 
 Inserts a value into the array at the specified index, shifting all subsequent elements to the right. Fails with an error if the index is out of bounds.
 
-To replace an element of an array, use [`at`](/docs/reference/foundations/array/#definitions-at).
+To replace an element of an array, use [`at`](#definitions-at).
 
 ```typst
-#array.insert(
-  index,
-  value
-) -> 
+array.insert(
+  index: int,
+  value: any,
+) -> none
 ```
 
-### Parameters
+#### `index`
 
-- index:
-  - description: The index at which to insert the item. If negative, indexes from the back.
-  - type: int
-  - default: None
-- value:
-  - description: The value to insert into the array.
-  - type: any
-  - default: None
+[int](int.md)
 
-## array.remove
+The index at which to insert the item. If negative, indexes from the back.
+
+#### `value`
+
+any
+
+The value to insert into the array.
+
+### `array.remove`
 
 Removes the value at the specified index from the array and return it.
 
 ```typst
-#array.remove(
-  index,
-  default: any
+array.remove(
+  index: int,
+  default: any,
 ) -> any
 ```
 
-### Parameters
+#### `index`
 
-- index:
-  - description: The index at which to remove the item. If negative, indexes from the back.
-  - type: int
-  - default: None
-- default:
-  - description: A default value to return if the index is out of bounds.
-  - type: any
-  - default: None
+[int](int.md)
 
-## array.slice
+The index at which to remove the item. If negative, indexes from the back.
+
+#### `default`
+
+any
+
+A default value to return if the index is out of bounds.
+
+### `array.slice`
 
 Extracts a subslice of the array. Fails with an error if the start or end index is out of bounds.
 
 ```typst
-#array.slice(
-  start,
-  end,
-  count: int
+array.slice(
+  start: int,
+  end: none | int,
+  count: int,
 ) -> array
 ```
 
-### Parameters
+#### `start`
 
-- start:
-  - description: The start index (inclusive). If negative, indexes from the back.
-  - type: int
-  - default: None
-- end:
-  - description: The end index (exclusive). If omitted, the whole slice until the end of the array is extracted. If negative, indexes from the back.
-  - type: none | int
-  - default: none
-- count:
-  - description: The number of items to extract. This is equivalent to passing `start + count` as the `end` position. Mutually exclusive with `end`.
-  - type: int
-  - default: None
+[int](int.md)
 
-## array.contains
+The start index (inclusive). If negative, indexes from the back.
+
+#### `end`
+
+[none](none.md) or [int](int.md)
+
+Default: none
+
+The end index (exclusive). If omitted, the whole slice until the end of the array is extracted. If negative, indexes from the back.
+
+#### `count`
+
+[int](int.md)
+
+The number of items to extract. This is equivalent to passing `start + count` as the `end` position. Mutually exclusive with `end`.
+
+### `array.contains`
 
 Whether the array contains the specified value.
 
 This method also has dedicated syntax: You can write `2 in (1, 2, 3)` instead of `(1, 2, 3).contains(2)`.
 
 ```typst
-#array.contains(
-  value
-) -> bool
+array.contains(value: any) -> bool
 ```
 
-### Parameters
+#### `value`
 
-- value:
-  - description: The value to search for.
-  - type: any
-  - default: None
+any
 
-## array.find
+The value to search for.
+
+### `array.find`
 
 Searches for an item for which the given function returns `true` and returns the first match or `none` if there is no match.
 
 ```typst
-#array.find(
-  searcher
-) -> any none
+array.find(searcher: function) -> none | any
 ```
 
-### Parameters
+#### `searcher`
 
-- searcher:
-  - description: The function to apply to each item. Must return a boolean.
-  - type: function
-  - default: None
+[function](function.md)
 
-## array.position
+The function to apply to each item. Must return a boolean.
+
+### `array.position`
 
 Searches for an item for which the given function returns `true` and returns the index of the first match or `none` if there is no match.
 
 ```typst
-#array.position(
-  searcher
-) -> none int
+array.position(searcher: function) -> none | int
 ```
 
-### Parameters
+#### `searcher`
 
-- searcher:
-  - description: The function to apply to each item. Must return a boolean.
-  - type: function
-  - default: None
+[function](function.md)
 
-## array.range
+The function to apply to each item. Must return a boolean.
+
+```typst
+#let values = (1, 7, 4, 6, 9)
+#values.position(x => calc.even(x)) \
+// Or equivalently:
+#values.position(calc.even)
+```
+
+### `array.range`
 
 Create an array consisting of a sequence of numbers.
 
 If you pass just one positional parameter, it is interpreted as the `end` of the range. If you pass two, they describe the `start` and `end` of the range.
 
-This function is available both in the array function's scope and globally.
+This function is available both in the array function’s scope and globally.
 
 ```typst
 #range(5) \
@@ -277,67 +277,84 @@ This function is available both in the array function's scope and globally.
 ```
 
 ```typst
-#array.range(
-  start,
-  end,
-  step: int
+array.range(
+  start: int,
+  end: int,
+  inclusive: bool,
+  step: int,
 ) -> array
 ```
 
-### Parameters
+#### `start`
 
-- start:
-  - description: The start of the range (inclusive).
-  - type: int
-  - default: 0
-- end:
-  - description: The end of the range (exclusive).
-  - type: int
-  - default: None
-- step:
-  - description: The distance between the generated numbers.
-  - type: int
-  - default: 1
+[int](int.md)
 
-## array.filter
+Default: 0
 
-Produces a new array with only the items from the original one for which the given function returns true.
+The start of the range (inclusive).
+
+#### `end`
+
+[int](int.md)
+
+The end of the range.
+
+#### `inclusive`
+
+[bool](bool.md)
+
+Default: false
+
+Whether `end` is inclusive.
 
 ```typst
-#array.filter(
-  test
-) -> array
+#range(0, inclusive: true) \
+#range(7, 10, inclusive: true) \
+#range(-8, -4, inclusive: true) \
+#range(-6, step: -2, inclusive: true)
 ```
 
-### Parameters
+#### `step`
 
-- test:
-  - description: The function to apply to each item. Must return a boolean.
-  - type: function
-  - default: None
+[int](int.md)
 
-## array.map
+Default: 1
+
+The distance between the generated numbers.
+
+### `array.filter`
+
+Produces a new array with only the items from the original one for which the given function returns `true`.
+
+```typst
+array.filter(test: function) -> array
+```
+
+#### `test`
+
+[function](function.md)
+
+The function to apply to each item. Must return a boolean.
+
+### `array.map`
 
 Produces a new array in which all items from the original one were transformed with the given function.
 
 ```typst
-#array.map(
-  mapper
-) -> array
+array.map(mapper: function) -> array
 ```
 
-### Parameters
+#### `mapper`
 
-- mapper:
-  - description: The function to apply to each item.
-  - type: function
-  - default: None
+[function](function.md)
 
-## array.enumerate
+The function to apply to each item.
+
+### `array.enumerate`
 
 Returns a new array with the values alongside their indices.
 
-The returned array consists of `(index, value)` pairs in the form of length-2 arrays. These can be [destructured](/docs/reference/scripting/#bindings) with a let binding or for loop.
+The returned array consists of `(index, value)` pairs in the form of length-2 arrays. These can be [destructured](../scripting.md#bindings) with a let binding or for loop.
 
 ```typst
 #for (i, value) in ("A", "B", "C").enumerate() {
@@ -348,19 +365,18 @@ The returned array consists of `(index, value)` pairs in the form of length-2 ar
 ```
 
 ```typst
-#array.enumerate(
-  start: int
-) -> array
+array.enumerate(start: int) -> array
 ```
 
-### Parameters
+#### `start`
 
-- start:
-  - description: The index returned for the first pair of the returned list.
-  - type: int
-  - default: 0
+[int](int.md)
 
-## array.zip
+Default: 0
+
+The index returned for the first pair of the returned list.
+
+### `array.zip`
 
 Zips the array with other arrays.
 
@@ -371,24 +387,27 @@ If the arrays to be zipped have different lengths, they are zipped up to the las
 This function is variadic, meaning that you can zip multiple arrays together at once: `(1, 2).zip(("A", "B"), (10, 20))` yields `((1, "A", 10), (2, "B", 20))`.
 
 ```typst
-#array.zip(
+array.zip(
   exact: bool,
-  others
+  others: array,
 ) -> array
 ```
 
-### Parameters
+#### `exact`
 
-- exact:
-  - description: Whether all arrays have to have the same length. For example, `(1, 2).zip((1, 2, 3), exact: true)` produces an error.
-  - type: bool
-  - default: false
-- others:
-  - description: The arrays to zip with.
-  - type: array
-  - default: None
+[bool](bool.md)
 
-## array.fold
+Default: false
+
+Whether all arrays have to have the same length. For example, `(1, 2).zip((1, 2, 3), exact: true)` produces an error.
+
+#### `others`
+
+[array](array.md)
+
+The arrays to zip with.
+
+### `array.fold`
 
 Folds all items into a single value using an accumulator function.
 
@@ -398,100 +417,97 @@ Folds all items into a single value using an accumulator function.
 ```
 
 ```typst
-#array.fold(
-  init,
-  folder
+array.fold(
+  init: any,
+  folder: function,
 ) -> any
 ```
 
-### Parameters
+#### `init`
 
-- init:
-  - description: The initial value to start with.
-  - type: any
-  - default: None
-- folder:
-  - description: The folding function. Must have two parameters: One for the accumulated value and one for an item.
-  - type: function
-  - default: None
+any
 
-## array.sum
+The initial value to start with.
+
+#### `folder`
+
+[function](function.md)
+
+The folding function. Must have two parameters: One for the accumulated value and one for an item.
+
+### `array.sum`
 
 Sums all items (works for all types that can be added).
 
 ```typst
-#array.sum(
-  default: any
-) -> any
+array.sum(default: any) -> any
 ```
 
-### Parameters
+#### `default`
 
-- default:
-  - description: What to return if the array is empty. Must be set if the array can be empty.
-  - type: any
-  - default: None
+any
 
-## array.product
+What to return if the array is empty. Must be set if the array can be empty.
+
+### `array.product`
 
 Calculates the product of all items (works for all types that can be multiplied).
 
 ```typst
-#array.product(
-  default: any
-) -> any
+array.product(default: any) -> any
 ```
 
-### Parameters
+#### `default`
 
-- default:
-  - description: What to return if the array is empty. Must be set if the array can be empty.
-  - type: any
-  - default: None
+any
 
-## array.any
+What to return if the array is empty. Must be set if the array can be empty.
+
+### `array.any`
 
 Whether the given function returns `true` for any item in the array.
 
 ```typst
-#array.any(
-  test
-) -> bool
+array.any(test: function) -> bool
 ```
 
-### Parameters
+#### `test`
 
-- test:
-  - description: The function to apply to each item. Must return a boolean.
-  - type: function
-  - default: None
+[function](function.md)
 
-## array.all
+The function to apply to each item. Must return a boolean.
+
+### `array.all`
 
 Whether the given function returns `true` for all items in the array.
 
 ```typst
-#array.all(
-  test
-) -> bool
+array.all(test: function) -> bool
 ```
 
-### Parameters
+#### `test`
 
-- test:
-  - description: The function to apply to each item. Must return a boolean.
-  - type: function
-  - default: None
+[function](function.md)
 
-## array.flatten
+The function to apply to each item. Must return a boolean.
+
+### `array.flatten`
 
 Combine all nested arrays into a single flat one.
 
-## array.rev
+```typst
+array.flatten() -> array
+```
+
+### `array.rev`
 
 Return a new array with the same items, but in reverse order.
 
-## array.split
+```typst
+array.rev() -> array
+```
+
+### `array.split`
 
 Split the array at occurrences of the specified value.
 
@@ -500,46 +516,50 @@ Split the array at occurrences of the specified value.
 ```
 
 ```typst
-#array.split(
-  at
-) -> array
+array.split(at: any) -> array
 ```
 
-### Parameters
+#### `at`
 
-- at:
-  - description: The value to split at.
-  - type: any
-  - default: None
+any
 
-## array.join
+The value to split at.
+
+### `array.join`
 
 Combine all items in the array into one.
 
 ```typst
-#array.join(
-  separator,
+array.join(
+  separator: none | any,
   last: any,
-  default: any | none
+  default: none | any,
 ) -> any
 ```
 
-### Parameters
+#### `separator`
 
-- separator:
-  - description: A value to insert between each item of the array.
-  - type: any | none
-  - default: none
-- last:
-  - description: An alternative separator between the last two items.
-  - type: any
-  - default: None
-- default:
-  - description: What to return if the array is empty.
-  - type: any | none
-  - default: none
+[none](none.md) or any
 
-## array.intersperse
+Default: none
+
+A value to insert between each item of the array.
+
+#### `last`
+
+any
+
+An alternative separator between the last two items.
+
+#### `default`
+
+[none](none.md) or any
+
+Default: none
+
+What to return if the array is empty.
+
+### `array.intersperse`
 
 Returns an array with a copy of the separator value placed between adjacent elements.
 
@@ -548,19 +568,16 @@ Returns an array with a copy of the separator value placed between adjacent elem
 ```
 
 ```typst
-#array.intersperse(
-  separator
-) -> array
+array.intersperse(separator: any) -> array
 ```
 
-### Parameters
+#### `separator`
 
-- separator:
-  - description: The value that will be placed between each adjacent element.
-  - type: any
-  - default: None
+any
 
-## array.chunks
+The value that will be placed between each adjacent element.
+
+### `array.chunks`
 
 Splits an array into non-overlapping chunks, starting at the beginning, ending with a single remainder chunk.
 
@@ -573,24 +590,27 @@ All chunks but the last have `chunk-size` elements. If `exact` is set to `true`,
 ```
 
 ```typst
-#array.chunks(
-  chunk-size,
-  exact: bool
+array.chunks(
+  chunk-size: int,
+  exact: bool,
 ) -> array
 ```
 
-### Parameters
+#### `chunk-size`
 
-- chunk-size:
-  - description: How many elements each chunk may at most contain.
-  - type: int
-  - default: None
-- exact:
-  - description: Whether to keep the remainder if its size is less than `chunk-size`.
-  - type: bool
-  - default: false
+[int](int.md)
 
-## array.windows
+How many elements each chunk may at most contain.
+
+#### `exact`
+
+[bool](bool.md)
+
+Default: false
+
+Whether to discard the remainder if its size is less than `chunk-size`.
+
+### `array.windows`
 
 Returns sliding windows of `window-size` elements over an array.
 
@@ -602,19 +622,16 @@ If the array length is less than `window-size`, this will return an empty array.
 ```
 
 ```typst
-#array.windows(
-  window-size
-) -> array
+array.windows(window-size: int) -> array
 ```
 
-### Parameters
+#### `window-size`
 
-- window-size:
-  - description: How many elements each window will contain.
-  - type: int
-  - default: None
+[int](int.md)
 
-## array.sorted
+How many elements each window will contain.
+
+### `array.sorted`
 
 Return a sorted version of this array, optionally by a given key function. The sorting algorithm used is stable.
 
@@ -632,24 +649,43 @@ To sort according to multiple criteria at once, e.g. in case of equality between
 ```
 
 ```typst
-#array.sorted(
+array.sorted(
   key: function,
-  by: function
+  by: function,
 ) -> array
 ```
 
-### Parameters
+#### `key`
 
-- key:
-  - description: If given, applies this function to each element in the array to determine the keys to sort by.
-  - type: function
-  - default: None
-- by:
-  - description: If given, uses this function to compare every two elements in the array. The function will receive two elements in the array for comparison, and should return a boolean indicating their order: `true` indicates that the elements are in order, while `false` indicates that they should be swapped. To keep the sort stable, if the two elements are equal, the function should return `true`. If this function does not order the elements properly (e.g., by returning `false` for both `(x, y)` and `(y, x)`, or for `(x, x)`), the resulting array will be in unspecified order. When used together with `key`, `by` will be passed the keys instead of the elements. ```typst #(  "sorted",  "by",  "decreasing",  "length", ).sorted(  key: s => s.len(),  by: (l, r) => l >= r, ) ```
-  - type: function
-  - default: None
+[function](function.md)
 
-## array.dedup
+If given, applies this function to each element in the array to determine the keys to sort by.
+
+#### `by`
+
+[function](function.md)
+
+If given, uses this function to compare every two elements in the array.
+
+The function will receive two elements in the array for comparison, and should return a boolean indicating their order: `true` indicates that the elements are in order, while `false` indicates that they should be swapped. To keep the sort stable, if the two elements are equal, the function should return `true`.
+
+If this function does not order the elements properly (e.g., by returning `false` for both `(x, y)` and `(y, x)`, or for `(x, x)`), the resulting array will be in unspecified order.
+
+When used together with `key`, `by` will be passed the keys instead of the elements.
+
+```typst
+#(
+  "sorted",
+  "by",
+  "decreasing",
+  "length",
+).sorted(
+  key: s => s.len(),
+  by: (l, r) => l >= r,
+)
+```
+
+### `array.dedup`
 
 Deduplicates all items in the array.
 
@@ -660,19 +696,20 @@ Returns a new array with all duplicate items removed. Only the first element of 
 ```
 
 ```typst
-#array.dedup(
-  key: function
-) -> array
+array.dedup(key: function) -> array
 ```
 
-### Parameters
+#### `key`
 
-- key:
-  - description: If given, applies this function to each element in the array to determine the keys to deduplicate by. ```typst #("apple", "banana", " apple ").dedup(key: s => s.trim()) ```
-  - type: function
-  - default: None
+[function](function.md)
 
-## array.to-dict
+If given, applies this function to each element in the array to determine the keys to deduplicate by.
+
+```typst
+#("apple", "banana", " apple ").dedup(key: s => s.trim())
+```
+
+### `array.to-dict`
 
 Converts an array of pairs into a dictionary. The first value of each pair is the key, the second the value.
 
@@ -686,15 +723,19 @@ If the same key occurs multiple times, the last value is selected.
 ).to-dict()
 ```
 
-## array.reduce
+```typst
+array.to-dict() -> dictionary
+```
+
+### `array.reduce`
 
 Reduces the elements to a single one, by repeatedly applying a reducing operation.
 
 If the array is empty, returns `none`, otherwise, returns the result of the reduction.
 
-The reducing function is a closure with two arguments: an "accumulator", and an element.
+The reducing function is a closure with two arguments: an “accumulator”, and an element.
 
-For arrays with at least one element, this is the same as [`array.fold`](/docs/reference/foundations/array/#definitions-fold) with the first element of the array as the initial accumulator value, folding every subsequent element into it.
+For arrays with at least one element, this is the same as [`array.fold`](#definitions-fold) with the first element of the array as the initial accumulator value, folding every subsequent element into it.
 
 ```typst
 #let array = (2, 1, 4, 3)
@@ -702,16 +743,11 @@ For arrays with at least one element, this is the same as [`array.fold`](/docs/r
 ```
 
 ```typst
-#array.reduce(
-  reducer
-) -> any
+array.reduce(reducer: function) -> any
 ```
 
-### Parameters
+#### `reducer`
 
-- reducer:
-  - description: The reducing function. Must have two parameters: One for the accumulated value and one for an item.
-  - type: function
-  - default: None
+[function](function.md)
 
-
+The reducing function. Must have two parameters: One for the accumulated value and one for an item.

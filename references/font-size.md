@@ -3,7 +3,7 @@
 ## 方式一：pointless-size 包（强烈推荐）
 
 ```typst
-#import "@preview/pointless-size:0.1.2": zh, zihao
+#import "@preview/pointless-size:0.1.3": zh, zihao
 #set text(size: zh("小四"))  // 12pt
 #show heading.where(level: 1): set text(size: zh("二号"))  // 22pt
 #show: zihao(5)  // 全文五号
