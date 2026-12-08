@@ -48,10 +48,14 @@ typst compile <file.typ>
 typst-author-chinese/
 ├── SKILL.md              # skill 入口文件
 ├── README.md             # 项目说明
-├── docs/                 # Typst 官方参考文档（只读）
+├── docs/                 # Typst 官方参考文档（由脚本生成，只读）
 │   ├── tutorial/         # 教程
 │   ├── guides/           # 指南（页面设置、表格等）
 │   └── reference/        # API 参考
+├── scripts/              # 文档同步工具（Node.js）
+│   ├── README.md         # 使用说明
+│   ├── fetch-docs.js     # 抓取并转换 typst.app 文档
+│   └── check-links.js    # 检查 Markdown 链接
 └── references/           # 中文排版参考（可编辑）
     ├── README.md         # 索引
     ├── font.md           # 字体配置
@@ -81,6 +85,19 @@ typst-author-chinese/
         ├── completions.md
         └── info.md
 ```
+
+## 更新官方文档
+
+Typst 发布新版本后，可用内置脚本同步 typst.app 的最新文档：
+
+```bash
+cd scripts
+npm ci
+npm run fetch      # 抓取并转换到 ../docs
+npm run check      # 校验链接
+```
+
+脚本会保留 HTML 缓存，之后可用 `npm run offline` 在断网时重新转换。详见 [scripts/README.md](scripts/README.md)。
 
 ## 致谢
 

@@ -1,0 +1,20 @@
+{
+  "name": "typst-author-chinese-docs-sync",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sync the bundled Typst documentation from typst.app",
+  "type": "commonjs",
+  "scripts": {
+    "fetch": "node fetch-docs.js",
+    "offline": "node fetch-docs.js --offline",
+    "check": "node check-links.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@mixmark-io/domino": "^2.2.0",
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2"
+  }
+}
