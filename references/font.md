@@ -11,6 +11,22 @@ Typst 0.13+ 提供 `covers` 选项。设置 `covers: "latin-in-cjk"` 防止共�
 ))
 ```
 
+## 可变字体（Typst 0.15+）
+
+Typst 0.15 起支持可变字体。常见的 `wght`、`wdth`、`ital`、`slnt`、`opsz` 轴会根据 `weight`、`stretch`、`style`、`size` 自动设置，一般无需手写：
+
+```typst
+#set text(font: "Inter", weight: 600)
+```
+
+需要其他轴或精确值时用 `variations`：
+
+```typst
+#set text(font: "Inter", variations: (wght: 650, opsz: 28))
+```
+
+字体族名中的 `Variable`、`Var`、`VF` 后缀会被自动去掉，因此静态字体和可变字体统一用同一族名引用。
+
 ## 中文没有加粗
 
 SimSun、SimHei、KaiTi、FangSong 没有粗体字形。解决方案：
@@ -84,3 +100,5 @@ SimSun、SimHei、KaiTi、FangSong 没有粗体字形。解决方案：
 1. 始终用 `covers` 明确每个字体覆盖的字符范围
 2. 中文字体的 `region` 须与 `lang` 匹配（Typst 中 Simplified Chinese 使用 `lang: "zh"`, `region: "CN"`）
 3. 用 `typst fonts` 确认字体确实存在
+
+Typst 0.15 起为 `SimSun-ExtB` 增加了字体例外，不会再被错误合并到 `SimSun` 字体族。

@@ -9,7 +9,9 @@ $ sqrt(3 - 2 sqrt(2)) = sqrt(2) - 1 $
 $ root(3, x) $
 ```
 
-# math.root
+## Functions
+
+### `root`Element
 
 A general root.
 
@@ -18,24 +20,27 @@ $ root(3, x) $
 ```
 
 ```typst
-#math.root(
-  index,
-  radicand
+math.root(
+  index: none | content,
+  radicand: content,
 ) -> content
 ```
 
-## Parameters
+#### `index`
 
-- index:
-  - description: Which root of the radicand to take.
-  - type: none | content
-  - default: none
-- radicand:
-  - description: The expression to take the root of.
-  - type: content
-  - default: None
+[none](../foundations/none.md) or [content](../foundations/content.md)
 
-# math.sqrt
+Default: none
+
+Which root of the radicand to take.
+
+#### `radicand`
+
+[content](../foundations/content.md)
+
+The expression to take the root of.
+
+### `sqrt`
 
 A square root.
 
@@ -44,16 +49,11 @@ $ sqrt(3 - 2 sqrt(2)) = sqrt(2) - 1 $
 ```
 
 ```typst
-#math.sqrt(
-  radicand
-) -> content
+math.sqrt(radicand: content) -> content
 ```
 
-## Parameters
+#### `radicand`
 
-- radicand:
-  - description: The expression to take the square root of.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-
+The expression to take the square root of.

@@ -11,5 +11,3 @@ The boolean type has two values: `true` and `false`. It denotes whether somethin
 #true \
 #(1 < 2)
 ```
-
-

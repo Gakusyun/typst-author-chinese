@@ -2,7 +2,7 @@
 
 A typed layer over raw HTML elements.
 
-The `html` module provides a typed layer over the raw [`html.elem`](/docs/reference/html/elem/) function that allows you to conveniently create HTML elements. HTML attributes are exposed as function parameters that accept Typst types and automatically take care of converting those into the appropriate HTML.
+The `html` module provides a typed layer over the raw [`html.elem`](elem.md) function that allows you to conveniently create HTML elements. HTML attributes are exposed as function parameters that accept Typst types and automatically take care of converting those into the appropriate HTML.
 
 Some parameters are common to all typed HTML functions. These are listed at the bottom in the [Global Attributes](#global-attributes) section instead of explicitly on each element for readability.
 
@@ -19,12 +19,14 @@ Some parameters are common to all typed HTML functions. These are listed at the 
 ]
 ```
 
-# html.a
+## Functions
+
+### `a`
 
 Hyperlink.
 
 ```typst
-#html.a(
+html.a(
   download: str,
   href: str,
   hreflang: str,
@@ -33,89 +35,146 @@ Hyperlink.
   rel: str | array,
   target: str,
   type: str,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `download`
 
-- download:
-  - description: Whether to download the resource instead of navigating to it, and its filename if so.
-  - type: str
-  - default: None
-- href:
-  - description: Address of the hyperlink.
-  - type: str
-  - default: None
-- hreflang:
-  - description: Language of the linked resource.
-  - type: str
-  - default: None
-- ping:
-  - description: URLs to ping.
-  - type: str | array
-  - default: None
-- referrerpolicy:
-  - description: Referrer policy for fetches initiated by the element.
-  - type: none | str
-  - default: None
-- rel:
-  - description: Relationship between the location in the document containing the hyperlink and the destination resource.
-  - type: str | array
-  - default: None
-- target:
-  - description: Navigable for hyperlink navigation.
-  - type: str
-  - default: None
-- type:
-  - description: Hint for the type of the referenced resource.
-  - type: str
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[str](../foundations/str.md)
 
-# html.abbr
+Whether to download the resource instead of navigating to it, and its filename if so.
+
+#### `href`
+
+[str](../foundations/str.md)
+
+Address of the hyperlink.
+
+#### `hreflang`
+
+[str](../foundations/str.md)
+
+Language of the linked resource.
+
+#### `ping`
+
+[str](../foundations/str.md) or [array](../foundations/array.md)
+
+URLs to ping.
+
+#### `referrerpolicy`
+
+[none](../foundations/none.md) or [str](../foundations/str.md)
+
+Referrer policy for fetches initiated by the element.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"no-referrer"` |  |
+| `"no-referrer-when-downgrade"` |  |
+| `"same-origin"` |  |
+| `"origin"` |  |
+| `"strict-origin"` |  |
+| `"origin-when-cross-origin"` |  |
+| `"strict-origin-when-cross-origin"` |  |
+| `"unsafe-url"` |  |
+
+#### `rel`
+
+[str](../foundations/str.md) or [array](../foundations/array.md)
+
+Relationship between the location in the document containing the hyperlink and the destination resource.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"alternate"` |  |
+| `"canonical"` |  |
+| `"author"` |  |
+| `"bookmark"` |  |
+| `"dns-prefetch"` |  |
+| `"expect"` |  |
+| `"external"` |  |
+| `"help"` |  |
+| `"icon"` |  |
+| `"manifest"` |  |
+| `"modulepreload"` |  |
+| `"license"` |  |
+| `"next"` |  |
+| `"nofollow"` |  |
+| `"noopener"` |  |
+| `"noreferrer"` |  |
+| `"opener"` |  |
+| `"pingback"` |  |
+| `"preconnect"` |  |
+| `"prefetch"` |  |
+| `"preload"` |  |
+| `"prev"` |  |
+| `"privacy-policy"` |  |
+| `"search"` |  |
+| `"stylesheet"` |  |
+| `"tag"` |  |
+| `"terms-of-service"` |  |
+
+#### `target`
+
+[str](../foundations/str.md)
+
+Navigable for hyperlink navigation.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"_blank"` |  |
+| `"_self"` |  |
+| `"_parent"` |  |
+| `"_top"` |  |
+
+#### `type`
+
+[str](../foundations/str.md)
+
+Hint for the type of the referenced resource.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `abbr`
 
 Abbreviation.
 
 ```typst
-#html.abbr(
-  body
-) -> content
+html.abbr(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.address
+The contents of the HTML element.
+
+### `address`
 
 Contact information for a page or article element.
 
 ```typst
-#html.address(
-  body
-) -> content
+html.address(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.area
+The contents of the HTML element.
+
+### `area`
 
 Hyperlink or dead area on an image map.
 
 ```typst
-#html.area(
+html.area(
   alt: str,
   coords: array,
   download: str,
@@ -124,89 +183,153 @@ Hyperlink or dead area on an image map.
   referrerpolicy: none | str,
   rel: str | array,
   shape: str,
-  target: str
+  target: str,
 ) -> content
 ```
 
-## Parameters
+#### `alt`
 
-- alt:
-  - description: Replacement text for use when images are not available.
-  - type: str
-  - default: None
-- coords:
-  - description: Coordinates for the shape to be created in an image map. Expects an array of floating point numbers.
-  - type: array
-  - default: None
-- download:
-  - description: Whether to download the resource instead of navigating to it, and its filename if so.
-  - type: str
-  - default: None
-- href:
-  - description: Address of the hyperlink.
-  - type: str
-  - default: None
-- ping:
-  - description: URLs to ping.
-  - type: str | array
-  - default: None
-- referrerpolicy:
-  - description: Referrer policy for fetches initiated by the element.
-  - type: none | str
-  - default: None
-- rel:
-  - description: Relationship between the location in the document containing the hyperlink and the destination resource.
-  - type: str | array
-  - default: None
-- shape:
-  - description: The kind of shape to be created in an image map.
-  - type: str
-  - default: None
-- target:
-  - description: Navigable for hyperlink navigation.
-  - type: str
-  - default: None
+[str](../foundations/str.md)
 
-# html.article
+Replacement text for use when images are not available.
+
+#### `coords`
+
+[array](../foundations/array.md)
+
+Coordinates for the shape to be created in an image map. Expects an array of floating point numbers.
+
+#### `download`
+
+[str](../foundations/str.md)
+
+Whether to download the resource instead of navigating to it, and its filename if so.
+
+#### `href`
+
+[str](../foundations/str.md)
+
+Address of the hyperlink.
+
+#### `ping`
+
+[str](../foundations/str.md) or [array](../foundations/array.md)
+
+URLs to ping.
+
+#### `referrerpolicy`
+
+[none](../foundations/none.md) or [str](../foundations/str.md)
+
+Referrer policy for fetches initiated by the element.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"no-referrer"` |  |
+| `"no-referrer-when-downgrade"` |  |
+| `"same-origin"` |  |
+| `"origin"` |  |
+| `"strict-origin"` |  |
+| `"origin-when-cross-origin"` |  |
+| `"strict-origin-when-cross-origin"` |  |
+| `"unsafe-url"` |  |
+
+#### `rel`
+
+[str](../foundations/str.md) or [array](../foundations/array.md)
+
+Relationship between the location in the document containing the hyperlink and the destination resource.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"alternate"` |  |
+| `"canonical"` |  |
+| `"author"` |  |
+| `"bookmark"` |  |
+| `"dns-prefetch"` |  |
+| `"expect"` |  |
+| `"external"` |  |
+| `"help"` |  |
+| `"icon"` |  |
+| `"manifest"` |  |
+| `"modulepreload"` |  |
+| `"license"` |  |
+| `"next"` |  |
+| `"nofollow"` |  |
+| `"noopener"` |  |
+| `"noreferrer"` |  |
+| `"opener"` |  |
+| `"pingback"` |  |
+| `"preconnect"` |  |
+| `"prefetch"` |  |
+| `"preload"` |  |
+| `"prev"` |  |
+| `"privacy-policy"` |  |
+| `"search"` |  |
+| `"stylesheet"` |  |
+| `"tag"` |  |
+| `"terms-of-service"` |  |
+
+#### `shape`
+
+[str](../foundations/str.md)
+
+The kind of shape to be created in an image map.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"circle"` |  |
+| `"default"` |  |
+| `"poly"` |  |
+| `"rect"` |  |
+
+#### `target`
+
+[str](../foundations/str.md)
+
+Navigable for hyperlink navigation.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"_blank"` |  |
+| `"_self"` |  |
+| `"_parent"` |  |
+| `"_top"` |  |
+
+### `article`
 
 Self-contained syndicatable or reusable composition.
 
 ```typst
-#html.article(
-  body
-) -> content
+html.article(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.aside
+The contents of the HTML element.
+
+### `aside`
 
 Sidebar for tangentially related content.
 
 ```typst
-#html.aside(
-  body
-) -> content
+html.aside(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.audio
+The contents of the HTML element.
+
+### `audio`
 
 Audio player.
 
 ```typst
-#html.audio(
+html.audio(
   autoplay: bool,
   controls: bool,
   crossorigin: str,
@@ -214,167 +337,190 @@ Audio player.
   muted: bool,
   preload: none | auto | str,
   src: str,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `autoplay`
 
-- autoplay:
-  - description: Hint that the media resource can be started automatically when the page is loaded.
-  - type: bool
-  - default: None
-- controls:
-  - description: Show user agent controls.
-  - type: bool
-  - default: None
-- crossorigin:
-  - description: How the element handles crossorigin requests.
-  - type: str
-  - default: None
-- loop:
-  - description: Whether to loop the media resource.
-  - type: bool
-  - default: None
-- muted:
-  - description: Whether to mute the media resource by default.
-  - type: bool
-  - default: None
-- preload:
-  - description: Hints how much buffering the media resource will likely need.
-  - type: none | auto | str
-  - default: None
-- src:
-  - description: Address of the resource.
-  - type: str
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[bool](../foundations/bool.md)
 
-# html.b
+Hint that the media resource can be started automatically when the page is loaded.
+
+#### `controls`
+
+[bool](../foundations/bool.md)
+
+Show user agent controls.
+
+#### `crossorigin`
+
+[str](../foundations/str.md)
+
+How the element handles crossorigin requests.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"anonymous"` |  |
+| `"use-credentials"` |  |
+
+#### `loop`
+
+[bool](../foundations/bool.md)
+
+Whether to loop the media resource.
+
+#### `muted`
+
+[bool](../foundations/bool.md)
+
+Whether to mute the media resource by default.
+
+#### `preload`
+
+[none](../foundations/none.md) or [auto](../foundations/auto.md) or [str](../foundations/str.md)
+
+Hints how much buffering the media resource will likely need.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"metadata"` |  |
+
+#### `src`
+
+[str](../foundations/str.md)
+
+Address of the resource.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `b`
 
 Keywords.
 
 ```typst
-#html.b(
-  body
-) -> content
+html.b(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.base
+The contents of the HTML element.
+
+### `base`
 
 Base URL and default target navigable for hyperlinks and forms.
 
 ```typst
-#html.base(
+html.base(
   href: str,
-  target: str
+  target: str,
 ) -> content
 ```
 
-## Parameters
+#### `href`
 
-- href:
-  - description: Document base URL.
-  - type: str
-  - default: None
-- target:
-  - description: Default navigable for hyperlink navigation and form submission.
-  - type: str
-  - default: None
+[str](../foundations/str.md)
 
-# html.bdi
+Document base URL.
+
+#### `target`
+
+[str](../foundations/str.md)
+
+Default navigable for hyperlink navigation and form submission.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"_blank"` |  |
+| `"_self"` |  |
+| `"_parent"` |  |
+| `"_top"` |  |
+
+### `bdi`
 
 Text directionality isolation.
 
 ```typst
-#html.bdi(
-  body
-) -> content
+html.bdi(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.bdo
+The contents of the HTML element.
+
+### `bdo`
 
 Text directionality formatting.
 
 ```typst
-#html.bdo(
-  body
-) -> content
+html.bdo(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.blockquote
+The contents of the HTML element.
+
+### `blockquote`
 
 A section quoted from another source.
 
 ```typst
-#html.blockquote(
+html.blockquote(
   cite: str,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `cite`
 
-- cite:
-  - description: Link to the source of the quotation or more information about the edit.
-  - type: str
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[str](../foundations/str.md)
 
-# html.body
+Link to the source of the quotation or more information about the edit.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `body`
 
 Document body.
 
 ```typst
-#html.body(
-  body
-) -> content
+html.body(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.br
+The contents of the HTML element.
+
+### `br`
 
 Line break, e.g. in poem or postal address.
 
-# html.button
+```typst
+html.br() -> content
+```
+
+### `button`
 
 Button control.
 
 ```typst
-#html.button(
+html.button(
   command: str,
   commandfor: str,
   disabled: bool,
@@ -389,528 +535,575 @@ Button control.
   popovertargetaction: str,
   type: str,
   value: str,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `command`
 
-- command:
-  - description: Indicates to the targeted element which action to take.
-  - type: str
-  - default: None
-- commandfor:
-  - description: Targets another element to be invoked.
-  - type: str
-  - default: None
-- disabled:
-  - description: Whether the form control is disabled.
-  - type: bool
-  - default: None
-- form:
-  - description: Associates the element with a form element.
-  - type: str
-  - default: None
-- formaction:
-  - description: URL to use for form submission.
-  - type: str
-  - default: None
-- formenctype:
-  - description: Entry list encoding type to use for form submission.
-  - type: str
-  - default: None
-- formmethod:
-  - description: Variant to use for form submission.
-  - type: str
-  - default: None
-- formnovalidate:
-  - description: Bypass form control validation for form submission.
-  - type: bool
-  - default: None
-- formtarget:
-  - description: Navigable for form submission.
-  - type: str
-  - default: None
-- name:
-  - description: Name of the element to use for form submission and in the form.elements API.
-  - type: str
-  - default: None
-- popovertarget:
-  - description: Targets a popover element to toggle, show, or hide.
-  - type: str
-  - default: None
-- popovertargetaction:
-  - description: Indicates whether a targeted popover element is to be toggled, shown, or hidden.
-  - type: str
-  - default: None
-- type:
-  - description: Type of button.
-  - type: str
-  - default: None
-- value:
-  - description: Value to be used for form submission.
-  - type: str
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[str](../foundations/str.md)
 
-# html.canvas
+Indicates to the targeted element which action to take.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"toggle-popover"` |  |
+| `"show-popover"` |  |
+| `"hide-popover"` |  |
+| `"close"` |  |
+| `"request-close"` |  |
+| `"show-modal"` |  |
+
+#### `commandfor`
+
+[str](../foundations/str.md)
+
+Targets another element to be invoked.
+
+#### `disabled`
+
+[bool](../foundations/bool.md)
+
+Whether the form control is disabled.
+
+#### `form`
+
+[str](../foundations/str.md)
+
+Associates the element with a form element.
+
+#### `formaction`
+
+[str](../foundations/str.md)
+
+URL to use for form submission.
+
+#### `formenctype`
+
+[str](../foundations/str.md)
+
+Entry list encoding type to use for form submission.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"application/x-www-form-urlencoded"` |  |
+| `"multipart/form-data"` |  |
+| `"text/plain"` |  |
+
+#### `formmethod`
+
+[str](../foundations/str.md)
+
+Variant to use for form submission.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"GET"` |  |
+| `"POST"` |  |
+| `"dialog"` |  |
+
+#### `formnovalidate`
+
+[bool](../foundations/bool.md)
+
+Bypass form control validation for form submission.
+
+#### `formtarget`
+
+[str](../foundations/str.md)
+
+Navigable for form submission.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"_blank"` |  |
+| `"_self"` |  |
+| `"_parent"` |  |
+| `"_top"` |  |
+
+#### `name`
+
+[str](../foundations/str.md)
+
+Name of the element to use for form submission and in the form.elements API.
+
+#### `popovertarget`
+
+[str](../foundations/str.md)
+
+Targets a popover element to toggle, show, or hide.
+
+#### `popovertargetaction`
+
+[str](../foundations/str.md)
+
+Indicates whether a targeted popover element is to be toggled, shown, or hidden.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"toggle"` |  |
+| `"show"` |  |
+| `"hide"` |  |
+
+#### `type`
+
+[str](../foundations/str.md)
+
+Type of button.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"submit"` |  |
+| `"reset"` |  |
+| `"button"` |  |
+
+#### `value`
+
+[str](../foundations/str.md)
+
+Value to be used for form submission.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `canvas`
 
 Scriptable bitmap canvas.
 
 ```typst
-#html.canvas(
+html.canvas(
   height: int,
   width: int,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `height`
 
-- height:
-  - description: Vertical dimension.
-  - type: int
-  - default: None
-- width:
-  - description: Horizontal dimension.
-  - type: int
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[int](../foundations/int.md)
 
-# html.caption
+Vertical dimension.
+
+#### `width`
+
+[int](../foundations/int.md)
+
+Horizontal dimension.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `caption`
 
 Table caption.
 
 ```typst
-#html.caption(
-  body
-) -> content
+html.caption(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.cite
+The contents of the HTML element.
+
+### `cite`
 
 Title of a work.
 
 ```typst
-#html.cite(
-  body
-) -> content
+html.cite(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.code
+The contents of the HTML element.
+
+### `code`
 
 Computer code.
 
 ```typst
-#html.code(
-  body
-) -> content
+html.code(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.col
+The contents of the HTML element.
+
+### `col`
 
 Table column.
 
 ```typst
-#html.col(
-  span: int
-) -> content
+html.col(span: int) -> content
 ```
 
-## Parameters
+#### `span`
 
-- span:
-  - description: Number of columns spanned by the element.
-  - type: int
-  - default: None
+[int](../foundations/int.md)
 
-# html.colgroup
+Number of columns spanned by the element.
+
+### `colgroup`
 
 Group of columns in a table.
 
 ```typst
-#html.colgroup(
+html.colgroup(
   span: int,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `span`
 
-- span:
-  - description: Number of columns spanned by the element.
-  - type: int
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[int](../foundations/int.md)
 
-# html.data
+Number of columns spanned by the element.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `data`
 
 Machine-readable equivalent.
 
 ```typst
-#html.data(
+html.data(
   value: str,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `value`
 
-- value:
-  - description: Machine-readable value.
-  - type: str
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[str](../foundations/str.md)
 
-# html.datalist
+Machine-readable value.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `datalist`
 
 Container for options for combo box control.
 
 ```typst
-#html.datalist(
-  body
-) -> content
+html.datalist(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.dd
+The contents of the HTML element.
+
+### `dd`
 
 Content for corresponding dt element(s).
 
 ```typst
-#html.dd(
-  body
-) -> content
+html.dd(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.del
+The contents of the HTML element.
+
+### `del`
 
 A removal from the document.
 
 ```typst
-#html.del(
+html.del(
   cite: str,
   datetime: datetime,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `cite`
 
-- cite:
-  - description: Link to the source of the quotation or more information about the edit.
-  - type: str
-  - default: None
-- datetime:
-  - description: Date and (optionally) time of the change.
-  - type: datetime
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[str](../foundations/str.md)
 
-# html.details
+Link to the source of the quotation or more information about the edit.
+
+#### `datetime`
+
+[datetime](../foundations/datetime.md)
+
+Date and (optionally) time of the change.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `details`
 
 Disclosure control for hiding details.
 
 ```typst
-#html.details(
+html.details(
   name: str,
   open: bool,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `name`
 
-- name:
-  - description: Name of group of mutually-exclusive details elements.
-  - type: str
-  - default: None
-- open:
-  - description: Whether the details are visible.
-  - type: bool
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[str](../foundations/str.md)
 
-# html.dfn
+Name of group of mutually-exclusive details elements.
+
+#### `open`
+
+[bool](../foundations/bool.md)
+
+Whether the details are visible.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `dfn`
 
 Defining instance.
 
 ```typst
-#html.dfn(
-  body
-) -> content
+html.dfn(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.dialog
+The contents of the HTML element.
+
+### `dialog`
 
 Dialog box or window.
 
 ```typst
-#html.dialog(
+html.dialog(
   open: bool,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `open`
 
-- open:
-  - description: Whether the dialog box is showing.
-  - type: bool
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[bool](../foundations/bool.md)
 
-# html.div
+Whether the dialog box is showing.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `div`
 
 Generic flow container, or container for name-value groups in dl elements.
 
 ```typst
-#html.div(
-  body
-) -> content
+html.div(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.dl
+The contents of the HTML element.
+
+### `dl`
 
 Association list consisting of zero or more name-value groups.
 
 ```typst
-#html.dl(
-  body
-) -> content
+html.dl(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.dt
+The contents of the HTML element.
+
+### `dt`
 
 Legend for corresponding dd element(s).
 
 ```typst
-#html.dt(
-  body
-) -> content
+html.dt(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.em
+The contents of the HTML element.
+
+### `em`
 
 Stress emphasis.
 
 ```typst
-#html.em(
-  body
-) -> content
+html.em(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.embed
+The contents of the HTML element.
+
+### `embed`
 
 Plugin.
 
 ```typst
-#html.embed(
+html.embed(
   height: int,
   src: str,
   type: str,
-  width: int
+  width: int,
 ) -> content
 ```
 
-## Parameters
+#### `height`
 
-- height:
-  - description: Vertical dimension.
-  - type: int
-  - default: None
-- src:
-  - description: Address of the resource.
-  - type: str
-  - default: None
-- type:
-  - description: Type of embedded resource.
-  - type: str
-  - default: None
-- width:
-  - description: Horizontal dimension.
-  - type: int
-  - default: None
+[int](../foundations/int.md)
 
-# html.fieldset
+Vertical dimension.
+
+#### `src`
+
+[str](../foundations/str.md)
+
+Address of the resource.
+
+#### `type`
+
+[str](../foundations/str.md)
+
+Type of embedded resource.
+
+#### `width`
+
+[int](../foundations/int.md)
+
+Horizontal dimension.
+
+### `fieldset`
 
 Group of form controls.
 
 ```typst
-#html.fieldset(
+html.fieldset(
   disabled: bool,
   form: str,
   name: str,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `disabled`
 
-- disabled:
-  - description: Whether the descendant form controls, except any inside legend, are disabled.
-  - type: bool
-  - default: None
-- form:
-  - description: Associates the element with a form element.
-  - type: str
-  - default: None
-- name:
-  - description: Name of the element to use for form submission and in the form.elements API.
-  - type: str
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[bool](../foundations/bool.md)
 
-# html.figcaption
+Whether the descendant form controls, except any inside legend, are disabled.
+
+#### `form`
+
+[str](../foundations/str.md)
+
+Associates the element with a form element.
+
+#### `name`
+
+[str](../foundations/str.md)
+
+Name of the element to use for form submission and in the form.elements API.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `figcaption`
 
 Caption for figure.
 
 ```typst
-#html.figcaption(
-  body
-) -> content
+html.figcaption(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.figure
+The contents of the HTML element.
+
+### `figure`
 
 Figure with optional caption.
 
 ```typst
-#html.figure(
-  body
-) -> content
+html.figure(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.footer
+The contents of the HTML element.
+
+### `footer`
 
 Footer for a page or section.
 
 ```typst
-#html.footer(
-  body
-) -> content
+html.footer(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.form
+The contents of the HTML element.
+
+### `form`
 
 User-submittable form.
 
 ```typst
-#html.form(
+html.form(
   accept-charset: str,
   action: str,
   autocomplete: bool,
@@ -920,250 +1113,291 @@ User-submittable form.
   novalidate: bool,
   rel: str | array,
   target: str,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `accept-charset`
 
-- accept-charset:
-  - description: Character encodings to use for form submission.
-  - type: str
-  - default: None
-- action:
-  - description: URL to use for form submission.
-  - type: str
-  - default: None
-- autocomplete:
-  - description: Default setting for autofill feature for controls in the form.
-  - type: bool
-  - default: None
-- enctype:
-  - description: Entry list encoding type to use for form submission.
-  - type: str
-  - default: None
-- method:
-  - description: Variant to use for form submission.
-  - type: str
-  - default: None
-- name:
-  - description: Name of form to use in the document.forms API.
-  - type: str
-  - default: None
-- novalidate:
-  - description: Bypass form control validation for form submission.
-  - type: bool
-  - default: None
-- rel:
-  - description: Relationship between the document containing the form and its action destination
-  - type: str | array
-  - default: None
-- target:
-  - description: Navigable for form submission.
-  - type: str
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[str](../foundations/str.md)
 
-# html.h1
+Character encodings to use for form submission.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"utf-8"` |  |
+
+#### `action`
+
+[str](../foundations/str.md)
+
+URL to use for form submission.
+
+#### `autocomplete`
+
+[bool](../foundations/bool.md)
+
+Default setting for autofill feature for controls in the form.
+
+#### `enctype`
+
+[str](../foundations/str.md)
+
+Entry list encoding type to use for form submission.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"application/x-www-form-urlencoded"` |  |
+| `"multipart/form-data"` |  |
+| `"text/plain"` |  |
+
+#### `method`
+
+[str](../foundations/str.md)
+
+Variant to use for form submission.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"GET"` |  |
+| `"POST"` |  |
+| `"dialog"` |  |
+
+#### `name`
+
+[str](../foundations/str.md)
+
+Name of form to use in the document.forms API.
+
+#### `novalidate`
+
+[bool](../foundations/bool.md)
+
+Bypass form control validation for form submission.
+
+#### `rel`
+
+[str](../foundations/str.md) or [array](../foundations/array.md)
+
+Relationship between the document containing the form and its action destination
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"alternate"` |  |
+| `"canonical"` |  |
+| `"author"` |  |
+| `"bookmark"` |  |
+| `"dns-prefetch"` |  |
+| `"expect"` |  |
+| `"external"` |  |
+| `"help"` |  |
+| `"icon"` |  |
+| `"manifest"` |  |
+| `"modulepreload"` |  |
+| `"license"` |  |
+| `"next"` |  |
+| `"nofollow"` |  |
+| `"noopener"` |  |
+| `"noreferrer"` |  |
+| `"opener"` |  |
+| `"pingback"` |  |
+| `"preconnect"` |  |
+| `"prefetch"` |  |
+| `"preload"` |  |
+| `"prev"` |  |
+| `"privacy-policy"` |  |
+| `"search"` |  |
+| `"stylesheet"` |  |
+| `"tag"` |  |
+| `"terms-of-service"` |  |
+
+#### `target`
+
+[str](../foundations/str.md)
+
+Navigable for form submission.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"_blank"` |  |
+| `"_self"` |  |
+| `"_parent"` |  |
+| `"_top"` |  |
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `h1`
 
 Heading.
 
 ```typst
-#html.h1(
-  body
-) -> content
+html.h1(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.h2
+The contents of the HTML element.
+
+### `h2`
 
 Heading.
 
 ```typst
-#html.h2(
-  body
-) -> content
+html.h2(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.h3
+The contents of the HTML element.
+
+### `h3`
 
 Heading.
 
 ```typst
-#html.h3(
-  body
-) -> content
+html.h3(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.h4
+The contents of the HTML element.
+
+### `h4`
 
 Heading.
 
 ```typst
-#html.h4(
-  body
-) -> content
+html.h4(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.h5
+The contents of the HTML element.
+
+### `h5`
 
 Heading.
 
 ```typst
-#html.h5(
-  body
-) -> content
+html.h5(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.h6
+The contents of the HTML element.
+
+### `h6`
 
 Heading.
 
 ```typst
-#html.h6(
-  body
-) -> content
+html.h6(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.head
+The contents of the HTML element.
+
+### `head`
 
 Container for document metadata.
 
 ```typst
-#html.head(
-  body
-) -> content
+html.head(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.header
+The contents of the HTML element.
+
+### `header`
 
 Introductory or navigational aids for a page or section.
 
 ```typst
-#html.header(
-  body
-) -> content
+html.header(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.hgroup
+The contents of the HTML element.
+
+### `hgroup`
 
 Heading container.
 
 ```typst
-#html.hgroup(
-  body
-) -> content
+html.hgroup(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.hr
+The contents of the HTML element.
+
+### `hr`
 
 Thematic break.
 
-# html.html
+```typst
+html.hr() -> content
+```
+
+### `html`
 
 Root element.
 
 ```typst
-#html.html(
-  body
-) -> content
+html.html(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.i
+The contents of the HTML element.
+
+### `i`
 
 Alternate voice.
 
 ```typst
-#html.i(
-  body
-) -> content
+html.i(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.iframe
+The contents of the HTML element.
+
+### `iframe`
 
 Child navigable.
 
 ```typst
-#html.iframe(
+html.iframe(
   allow: str,
   allowfullscreen: bool,
   height: int,
@@ -1174,63 +1408,121 @@ Child navigable.
   src: str,
   srcdoc: str,
   width: int,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `allow`
 
-- allow:
-  - description: Permissions policy to be applied to the iframe\'s contents.
-  - type: str
-  - default: None
-- allowfullscreen:
-  - description: Whether to allow the iframe\'s contents to use requestFullscreen().
-  - type: bool
-  - default: None
-- height:
-  - description: Vertical dimension.
-  - type: int
-  - default: None
-- loading:
-  - description: Used when determining loading deferral.
-  - type: str
-  - default: None
-- name:
-  - description: Name of content navigable.
-  - type: str
-  - default: None
-- referrerpolicy:
-  - description: Referrer policy for fetches initiated by the element.
-  - type: none | str
-  - default: None
-- sandbox:
-  - description: Security rules for nested content.
-  - type: str | array
-  - default: None
-- src:
-  - description: Address of the resource.
-  - type: str
-  - default: None
-- srcdoc:
-  - description: A document to render in the iframe.
-  - type: str
-  - default: None
-- width:
-  - description: Horizontal dimension.
-  - type: int
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[str](../foundations/str.md)
 
-# html.img
+Permissions policy to be applied to the iframe’s contents.
+
+#### `allowfullscreen`
+
+[bool](../foundations/bool.md)
+
+Whether to allow the iframe’s contents to use requestFullscreen().
+
+#### `height`
+
+[int](../foundations/int.md)
+
+Vertical dimension.
+
+#### `loading`
+
+[str](../foundations/str.md)
+
+Used when determining loading deferral.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"lazy"` |  |
+| `"eager"` |  |
+
+#### `name`
+
+[str](../foundations/str.md)
+
+Name of content navigable.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"_blank"` |  |
+| `"_self"` |  |
+| `"_parent"` |  |
+| `"_top"` |  |
+
+#### `referrerpolicy`
+
+[none](../foundations/none.md) or [str](../foundations/str.md)
+
+Referrer policy for fetches initiated by the element.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"no-referrer"` |  |
+| `"no-referrer-when-downgrade"` |  |
+| `"same-origin"` |  |
+| `"origin"` |  |
+| `"strict-origin"` |  |
+| `"origin-when-cross-origin"` |  |
+| `"strict-origin-when-cross-origin"` |  |
+| `"unsafe-url"` |  |
+
+#### `sandbox`
+
+[str](../foundations/str.md) or [array](../foundations/array.md)
+
+Security rules for nested content.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"allow-downloads"` |  |
+| `"allow-forms"` |  |
+| `"allow-modals"` |  |
+| `"allow-orientation-lock"` |  |
+| `"allow-pointer-lock"` |  |
+| `"allow-popups"` |  |
+| `"allow-popups-to-escape-sandbox"` |  |
+| `"allow-presentation"` |  |
+| `"allow-same-origin"` |  |
+| `"allow-scripts"` |  |
+| `"allow-top-navigation"` |  |
+| `"allow-top-navigation-by-user-activation"` |  |
+| `"allow-top-navigation-to-custom-protocols"` |  |
+
+#### `src`
+
+[str](../foundations/str.md)
+
+Address of the resource.
+
+#### `srcdoc`
+
+[str](../foundations/str.md)
+
+A document to render in the iframe.
+
+#### `width`
+
+[int](../foundations/int.md)
+
+Horizontal dimension.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `img`
 
 Image.
 
 ```typst
-#html.img(
+html.img(
   alt: str,
   crossorigin: str,
   decoding: auto | str,
@@ -1243,71 +1535,125 @@ Image.
   src: str,
   srcset: array,
   usemap: str,
-  width: int
+  width: int,
 ) -> content
 ```
 
-## Parameters
+#### `alt`
 
-- alt:
-  - description: Replacement text for use when images are not available.
-  - type: str
-  - default: None
-- crossorigin:
-  - description: How the element handles crossorigin requests.
-  - type: str
-  - default: None
-- decoding:
-  - description: Decoding hint to use when processing this image for presentation.
-  - type: auto | str
-  - default: None
-- fetchpriority:
-  - description: Sets the priority for fetches initiated by the element.
-  - type: auto | str
-  - default: None
-- height:
-  - description: Vertical dimension.
-  - type: int
-  - default: None
-- ismap:
-  - description: Whether the image is a server-side image map.
-  - type: bool
-  - default: None
-- loading:
-  - description: Used when determining loading deferral.
-  - type: str
-  - default: None
-- referrerpolicy:
-  - description: Referrer policy for fetches initiated by the element.
-  - type: none | str
-  - default: None
-- sizes:
-  - description: Image sizes for different page layouts. Expects an array of dictionaries with the keys `condition` (string) and `size` (length).
-  - type: array
-  - default: None
-- src:
-  - description: Address of the resource.
-  - type: str
-  - default: None
-- srcset:
-  - description: Images to use in different situations, e.g., high-resolution displays, small monitors, etc. Expects an array of dictionaries with the keys `src` (string) and `width` (integer) or `density` (float).
-  - type: array
-  - default: None
-- usemap:
-  - description: Name of image map to use.
-  - type: str
-  - default: None
-- width:
-  - description: Horizontal dimension.
-  - type: int
-  - default: None
+[str](../foundations/str.md)
 
-# html.input
+Replacement text for use when images are not available.
+
+#### `crossorigin`
+
+[str](../foundations/str.md)
+
+How the element handles crossorigin requests.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"anonymous"` |  |
+| `"use-credentials"` |  |
+
+#### `decoding`
+
+[auto](../foundations/auto.md) or [str](../foundations/str.md)
+
+Decoding hint to use when processing this image for presentation.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"sync"` |  |
+| `"async"` |  |
+
+#### `fetchpriority`
+
+[auto](../foundations/auto.md) or [str](../foundations/str.md)
+
+Sets the priority for fetches initiated by the element.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"high"` |  |
+| `"low"` |  |
+
+#### `height`
+
+[int](../foundations/int.md)
+
+Vertical dimension.
+
+#### `ismap`
+
+[bool](../foundations/bool.md)
+
+Whether the image is a server-side image map.
+
+#### `loading`
+
+[str](../foundations/str.md)
+
+Used when determining loading deferral.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"lazy"` |  |
+| `"eager"` |  |
+
+#### `referrerpolicy`
+
+[none](../foundations/none.md) or [str](../foundations/str.md)
+
+Referrer policy for fetches initiated by the element.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"no-referrer"` |  |
+| `"no-referrer-when-downgrade"` |  |
+| `"same-origin"` |  |
+| `"origin"` |  |
+| `"strict-origin"` |  |
+| `"origin-when-cross-origin"` |  |
+| `"strict-origin-when-cross-origin"` |  |
+| `"unsafe-url"` |  |
+
+#### `sizes`
+
+[array](../foundations/array.md)
+
+Image sizes for different page layouts. Expects an array of dictionaries with the keys `condition` (string) and `size` (length).
+
+#### `src`
+
+[str](../foundations/str.md)
+
+Address of the resource.
+
+#### `srcset`
+
+[array](../foundations/array.md)
+
+Images to use in different situations, e.g., high-resolution displays, small monitors, etc. Expects an array of dictionaries with the keys `src` (string) and `width` (integer) or `density` (float).
+
+#### `usemap`
+
+[str](../foundations/str.md)
+
+Name of image map to use.
+
+#### `width`
+
+[int](../foundations/int.md)
+
+Horizontal dimension.
+
+### `input`
 
 Form control.
 
 ```typst
-#html.input(
+html.input(
   accept: str | array,
   alpha: bool,
   alt: str,
@@ -1341,260 +1687,447 @@ Form control.
   step: float | str,
   type: str,
   value: float | color | datetime | str | array,
-  width: int
+  width: int,
 ) -> content
 ```
 
-## Parameters
+#### `accept`
 
-- accept:
-  - description: Hint for expected file type in file upload controls.
-  - type: str | array
-  - default: None
-- alpha:
-  - description: Allow the color\'s alpha component to be set.
-  - type: bool
-  - default: None
-- alt:
-  - description: Replacement text for use when images are not available.
-  - type: str
-  - default: None
-- autocomplete:
-  - description: Hint for form autofill feature.
-  - type: str | array
-  - default: None
-- checked:
-  - description: Whether the control is checked.
-  - type: bool
-  - default: None
-- colorspace:
-  - description: The color space of the serialized color.
-  - type: str
-  - default: None
-- dirname:
-  - description: Name of form control to use for sending the element\'s directionality in form submission.
-  - type: str
-  - default: None
-- disabled:
-  - description: Whether the form control is disabled.
-  - type: bool
-  - default: None
-- form:
-  - description: Associates the element with a form element.
-  - type: str
-  - default: None
-- formaction:
-  - description: URL to use for form submission.
-  - type: str
-  - default: None
-- formenctype:
-  - description: Entry list encoding type to use for form submission.
-  - type: str
-  - default: None
-- formmethod:
-  - description: Variant to use for form submission.
-  - type: str
-  - default: None
-- formnovalidate:
-  - description: Bypass form control validation for form submission.
-  - type: bool
-  - default: None
-- formtarget:
-  - description: Navigable for form submission.
-  - type: str
-  - default: None
-- height:
-  - description: Vertical dimension.
-  - type: int
-  - default: None
-- list:
-  - description: List of autocomplete options.
-  - type: str
-  - default: None
-- max:
-  - description: Maximum value.
-  - type: float | datetime | str
-  - default: None
-- maxlength:
-  - description: Maximum length of value.
-  - type: int
-  - default: None
-- min:
-  - description: Minimum value.
-  - type: float | datetime | str
-  - default: None
-- minlength:
-  - description: Minimum length of value.
-  - type: int
-  - default: None
-- multiple:
-  - description: Whether to allow multiple values.
-  - type: bool
-  - default: None
-- name:
-  - description: Name of the element to use for form submission and in the form.elements API.
-  - type: str
-  - default: None
-- pattern:
-  - description: Pattern to be matched by the form control\'s value.
-  - type: str
-  - default: None
-- placeholder:
-  - description: User-visible label to be placed within the form control.
-  - type: str
-  - default: None
-- popovertarget:
-  - description: Targets a popover element to toggle, show, or hide.
-  - type: str
-  - default: None
-- popovertargetaction:
-  - description: Indicates whether a targeted popover element is to be toggled, shown, or hidden.
-  - type: str
-  - default: None
-- readonly:
-  - description: Whether to allow the value to be edited by the user.
-  - type: bool
-  - default: None
-- required:
-  - description: Whether the control is required for form submission.
-  - type: bool
-  - default: None
-- size:
-  - description: Size of the control.
-  - type: int
-  - default: None
-- src:
-  - description: Address of the resource.
-  - type: str
-  - default: None
-- step:
-  - description: Granularity to be matched by the form control\'s value.
-  - type: float | str
-  - default: None
-- type:
-  - description: Type of form control.
-  - type: str
-  - default: None
-- value:
-  - description: Value of the form control.
-  - type: float | color | datetime | str | array
-  - default: None
-- width:
-  - description: Horizontal dimension.
-  - type: int
-  - default: None
+[str](../foundations/str.md) or [array](../foundations/array.md)
 
-# html.ins
+Hint for expected file type in file upload controls.
+
+#### `alpha`
+
+[bool](../foundations/bool.md)
+
+Allow the color’s alpha component to be set.
+
+#### `alt`
+
+[str](../foundations/str.md)
+
+Replacement text for use when images are not available.
+
+#### `autocomplete`
+
+[str](../foundations/str.md) or [array](../foundations/array.md)
+
+Hint for form autofill feature.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"shipping"` |  |
+| `"billing"` |  |
+| `"name"` |  |
+| `"honorific-prefix"` |  |
+| `"given-name"` |  |
+| `"additional-name"` |  |
+| `"family-name"` |  |
+| `"honorific-suffix"` |  |
+| `"nickname"` |  |
+| `"username"` |  |
+| `"new-password"` |  |
+| `"current-password"` |  |
+| `"one-time-code"` |  |
+| `"organization-title"` |  |
+| `"organization"` |  |
+| `"street-address"` |  |
+| `"address-line1"` |  |
+| `"address-line2"` |  |
+| `"address-line3"` |  |
+| `"address-level4"` |  |
+| `"address-level3"` |  |
+| `"address-level2"` |  |
+| `"address-level1"` |  |
+| `"country"` |  |
+| `"country-name"` |  |
+| `"postal-code"` |  |
+| `"cc-name"` |  |
+| `"cc-given-name"` |  |
+| `"cc-additional-name"` |  |
+| `"cc-family-name"` |  |
+| `"cc-number"` |  |
+| `"cc-exp"` |  |
+| `"cc-exp-month"` |  |
+| `"cc-exp-year"` |  |
+| `"cc-csc"` |  |
+| `"cc-type"` |  |
+| `"transaction-currency"` |  |
+| `"transaction-amount"` |  |
+| `"language"` |  |
+| `"bday"` |  |
+| `"bday-day"` |  |
+| `"bday-month"` |  |
+| `"bday-year"` |  |
+| `"sex"` |  |
+| `"url"` |  |
+| `"photo"` |  |
+| `"home"` |  |
+| `"work"` |  |
+| `"mobile"` |  |
+| `"fax"` |  |
+| `"pager"` |  |
+| `"tel"` |  |
+| `"tel-country-code"` |  |
+| `"tel-national"` |  |
+| `"tel-area-code"` |  |
+| `"tel-local"` |  |
+| `"tel-local-prefix"` |  |
+| `"tel-local-suffix"` |  |
+| `"tel-extension"` |  |
+| `"email"` |  |
+| `"impp"` |  |
+
+#### `checked`
+
+[bool](../foundations/bool.md)
+
+Whether the control is checked.
+
+#### `colorspace`
+
+[str](../foundations/str.md)
+
+The color space of the serialized color.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"limited-srgb"` |  |
+| `"display-p3"` |  |
+
+#### `dirname`
+
+[str](../foundations/str.md)
+
+Name of form control to use for sending the element’s directionality in form submission.
+
+#### `disabled`
+
+[bool](../foundations/bool.md)
+
+Whether the form control is disabled.
+
+#### `form`
+
+[str](../foundations/str.md)
+
+Associates the element with a form element.
+
+#### `formaction`
+
+[str](../foundations/str.md)
+
+URL to use for form submission.
+
+#### `formenctype`
+
+[str](../foundations/str.md)
+
+Entry list encoding type to use for form submission.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"application/x-www-form-urlencoded"` |  |
+| `"multipart/form-data"` |  |
+| `"text/plain"` |  |
+
+#### `formmethod`
+
+[str](../foundations/str.md)
+
+Variant to use for form submission.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"GET"` |  |
+| `"POST"` |  |
+| `"dialog"` |  |
+
+#### `formnovalidate`
+
+[bool](../foundations/bool.md)
+
+Bypass form control validation for form submission.
+
+#### `formtarget`
+
+[str](../foundations/str.md)
+
+Navigable for form submission.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"_blank"` |  |
+| `"_self"` |  |
+| `"_parent"` |  |
+| `"_top"` |  |
+
+#### `height`
+
+[int](../foundations/int.md)
+
+Vertical dimension.
+
+#### `list`
+
+[str](../foundations/str.md)
+
+List of autocomplete options.
+
+#### `max`
+
+[float](../foundations/float.md) or [datetime](../foundations/datetime.md) or [str](../foundations/str.md)
+
+Maximum value.
+
+#### `maxlength`
+
+[int](../foundations/int.md)
+
+Maximum length of value.
+
+#### `min`
+
+[float](../foundations/float.md) or [datetime](../foundations/datetime.md) or [str](../foundations/str.md)
+
+Minimum value.
+
+#### `minlength`
+
+[int](../foundations/int.md)
+
+Minimum length of value.
+
+#### `multiple`
+
+[bool](../foundations/bool.md)
+
+Whether to allow multiple values.
+
+#### `name`
+
+[str](../foundations/str.md)
+
+Name of the element to use for form submission and in the form.elements API.
+
+#### `pattern`
+
+[str](../foundations/str.md)
+
+Pattern to be matched by the form control’s value.
+
+#### `placeholder`
+
+[str](../foundations/str.md)
+
+User-visible label to be placed within the form control.
+
+#### `popovertarget`
+
+[str](../foundations/str.md)
+
+Targets a popover element to toggle, show, or hide.
+
+#### `popovertargetaction`
+
+[str](../foundations/str.md)
+
+Indicates whether a targeted popover element is to be toggled, shown, or hidden.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"toggle"` |  |
+| `"show"` |  |
+| `"hide"` |  |
+
+#### `readonly`
+
+[bool](../foundations/bool.md)
+
+Whether to allow the value to be edited by the user.
+
+#### `required`
+
+[bool](../foundations/bool.md)
+
+Whether the control is required for form submission.
+
+#### `size`
+
+[int](../foundations/int.md)
+
+Size of the control.
+
+#### `src`
+
+[str](../foundations/str.md)
+
+Address of the resource.
+
+#### `step`
+
+[float](../foundations/float.md) or [str](../foundations/str.md)
+
+Granularity to be matched by the form control’s value.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"any"` |  |
+
+#### `type`
+
+[str](../foundations/str.md)
+
+Type of form control.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"hidden"` |  |
+| `"text"` |  |
+| `"search"` |  |
+| `"tel"` |  |
+| `"url"` |  |
+| `"email"` |  |
+| `"password"` |  |
+| `"date"` |  |
+| `"month"` |  |
+| `"week"` |  |
+| `"time"` |  |
+| `"datetime-local"` |  |
+| `"number"` |  |
+| `"range"` |  |
+| `"color"` |  |
+| `"checkbox"` |  |
+| `"radio"` |  |
+| `"file"` |  |
+| `"submit"` |  |
+| `"image"` |  |
+| `"reset"` |  |
+| `"button"` |  |
+
+#### `value`
+
+[float](../foundations/float.md) or [color](../visualize/color.md) or [datetime](../foundations/datetime.md) or [str](../foundations/str.md) or [array](../foundations/array.md)
+
+Value of the form control.
+
+#### `width`
+
+[int](../foundations/int.md)
+
+Horizontal dimension.
+
+### `ins`
 
 An addition to the document.
 
 ```typst
-#html.ins(
+html.ins(
   cite: str,
   datetime: datetime,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `cite`
 
-- cite:
-  - description: Link to the source of the quotation or more information about the edit.
-  - type: str
-  - default: None
-- datetime:
-  - description: Date and (optionally) time of the change.
-  - type: datetime
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[str](../foundations/str.md)
 
-# html.kbd
+Link to the source of the quotation or more information about the edit.
+
+#### `datetime`
+
+[datetime](../foundations/datetime.md)
+
+Date and (optionally) time of the change.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `kbd`
 
 User input.
 
 ```typst
-#html.kbd(
-  body
-) -> content
+html.kbd(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.label
+The contents of the HTML element.
+
+### `label`
 
 Caption for a form control.
 
 ```typst
-#html.label(
+html.label(
   for: str,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `for`
 
-- for:
-  - description: Associate the label with form control.
-  - type: str
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[str](../foundations/str.md)
 
-# html.legend
+Associate the label with form control.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `legend`
 
 Caption for fieldset.
 
 ```typst
-#html.legend(
-  body
-) -> content
+html.legend(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.li
+The contents of the HTML element.
+
+### `li`
 
 List item.
 
 ```typst
-#html.li(
+html.li(
   value: int,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `value`
 
-- value:
-  - description: Ordinal value of the list item.
-  - type: int
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[int](../foundations/int.md)
 
-# html.link
+Ordinal value of the list item.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `link`
 
 Link metadata.
 
 ```typst
-#html.link(
+html.link(
   as: str,
   blocking: str | array,
   color: color,
@@ -1610,634 +2143,785 @@ Link metadata.
   referrerpolicy: none | str,
   rel: str | array,
   sizes: array,
-  type: str
+  type: str,
 ) -> content
 ```
 
-## Parameters
+#### `as`
 
-- as:
-  - description: Potential destination for a preload request (for rel="preload" and rel="modulepreload").
-  - type: str
-  - default: None
-- blocking:
-  - description: Whether the element is potentially render-blocking.
-  - type: str | array
-  - default: None
-- color:
-  - description: Color to use when customizing a site\'s icon (for rel="mask-icon").
-  - type: color
-  - default: None
-- crossorigin:
-  - description: How the element handles crossorigin requests.
-  - type: str
-  - default: None
-- disabled:
-  - description: Whether the link is disabled.
-  - type: bool
-  - default: None
-- fetchpriority:
-  - description: Sets the priority for fetches initiated by the element.
-  - type: auto | str
-  - default: None
-- href:
-  - description: Address of the hyperlink.
-  - type: str
-  - default: None
-- hreflang:
-  - description: Language of the linked resource.
-  - type: str
-  - default: None
-- imagesizes:
-  - description: Image sizes for different page layouts (for rel="preload"). Expects an array of dictionaries with the keys `condition` (string) and `size` (length).
-  - type: array
-  - default: None
-- imagesrcset:
-  - description: Images to use in different situations, e.g., high-resolution displays, small monitors, etc. (for rel="preload"). Expects an array of dictionaries with the keys `src` (string) and `width` (integer) or `density` (float).
-  - type: array
-  - default: None
-- integrity:
-  - description: Integrity metadata used in Subresource Integrity checks.
-  - type: str
-  - default: None
-- media:
-  - description: Applicable media.
-  - type: str
-  - default: None
-- referrerpolicy:
-  - description: Referrer policy for fetches initiated by the element.
-  - type: none | str
-  - default: None
-- rel:
-  - description: Relationship between the document containing the hyperlink and the destination resource.
-  - type: str | array
-  - default: None
-- sizes:
-  - description: Sizes of the icons (for rel="icon"). Expects an array of sizes. Each size is specified as an array of two integers (width and height).
-  - type: array
-  - default: None
-- type:
-  - description: Hint for the type of the referenced resource.
-  - type: str
-  - default: None
+[str](../foundations/str.md)
 
-# html.main
+Potential destination for a preload request (for rel=“preload” and rel=“modulepreload”).
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"audio"` |  |
+| `"audioworklet"` |  |
+| `"document"` |  |
+| `"embed"` |  |
+| `"font"` |  |
+| `"frame"` |  |
+| `"iframe"` |  |
+| `"image"` |  |
+| `"json"` |  |
+| `"manifest"` |  |
+| `"object"` |  |
+| `"paintworklet"` |  |
+| `"report"` |  |
+| `"script"` |  |
+| `"serviceworker"` |  |
+| `"sharedworker"` |  |
+| `"style"` |  |
+| `"track"` |  |
+| `"video"` |  |
+| `"webidentity"` |  |
+| `"worker"` |  |
+| `"xslt"` |  |
+
+#### `blocking`
+
+[str](../foundations/str.md) or [array](../foundations/array.md)
+
+Whether the element is potentially render-blocking.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"blocking"` |  |
+
+#### `color`
+
+[color](../visualize/color.md)
+
+Color to use when customizing a site’s icon (for rel=“mask-icon”).
+
+#### `crossorigin`
+
+[str](../foundations/str.md)
+
+How the element handles crossorigin requests.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"anonymous"` |  |
+| `"use-credentials"` |  |
+
+#### `disabled`
+
+[bool](../foundations/bool.md)
+
+Whether the link is disabled.
+
+#### `fetchpriority`
+
+[auto](../foundations/auto.md) or [str](../foundations/str.md)
+
+Sets the priority for fetches initiated by the element.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"high"` |  |
+| `"low"` |  |
+
+#### `href`
+
+[str](../foundations/str.md)
+
+Address of the hyperlink.
+
+#### `hreflang`
+
+[str](../foundations/str.md)
+
+Language of the linked resource.
+
+#### `imagesizes`
+
+[array](../foundations/array.md)
+
+Image sizes for different page layouts (for rel=“preload”). Expects an array of dictionaries with the keys `condition` (string) and `size` (length).
+
+#### `imagesrcset`
+
+[array](../foundations/array.md)
+
+Images to use in different situations, e.g., high-resolution displays, small monitors, etc. (for rel=“preload”). Expects an array of dictionaries with the keys `src` (string) and `width` (integer) or `density` (float).
+
+#### `integrity`
+
+[str](../foundations/str.md)
+
+Integrity metadata used in Subresource Integrity checks.
+
+#### `media`
+
+[str](../foundations/str.md)
+
+Applicable media.
+
+#### `referrerpolicy`
+
+[none](../foundations/none.md) or [str](../foundations/str.md)
+
+Referrer policy for fetches initiated by the element.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"no-referrer"` |  |
+| `"no-referrer-when-downgrade"` |  |
+| `"same-origin"` |  |
+| `"origin"` |  |
+| `"strict-origin"` |  |
+| `"origin-when-cross-origin"` |  |
+| `"strict-origin-when-cross-origin"` |  |
+| `"unsafe-url"` |  |
+
+#### `rel`
+
+[str](../foundations/str.md) or [array](../foundations/array.md)
+
+Relationship between the document containing the hyperlink and the destination resource.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"alternate"` |  |
+| `"canonical"` |  |
+| `"author"` |  |
+| `"bookmark"` |  |
+| `"dns-prefetch"` |  |
+| `"expect"` |  |
+| `"external"` |  |
+| `"help"` |  |
+| `"icon"` |  |
+| `"manifest"` |  |
+| `"modulepreload"` |  |
+| `"license"` |  |
+| `"next"` |  |
+| `"nofollow"` |  |
+| `"noopener"` |  |
+| `"noreferrer"` |  |
+| `"opener"` |  |
+| `"pingback"` |  |
+| `"preconnect"` |  |
+| `"prefetch"` |  |
+| `"preload"` |  |
+| `"prev"` |  |
+| `"privacy-policy"` |  |
+| `"search"` |  |
+| `"stylesheet"` |  |
+| `"tag"` |  |
+| `"terms-of-service"` |  |
+
+#### `sizes`
+
+[array](../foundations/array.md)
+
+Sizes of the icons (for rel=“icon”). Expects an array of sizes. Each size is specified as an array of two integers (width and height).
+
+#### `type`
+
+[str](../foundations/str.md)
+
+Hint for the type of the referenced resource.
+
+### `main`
 
 Container for the dominant contents of the document.
 
 ```typst
-#html.main(
-  body
-) -> content
+html.main(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.map
+The contents of the HTML element.
+
+### `map`
 
 Image map.
 
 ```typst
-#html.map(
+html.map(
   name: str,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `name`
 
-- name:
-  - description: Name of image map to reference from the usemap attribute.
-  - type: str
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[str](../foundations/str.md)
 
-# html.mark
+Name of image map to reference from the usemap attribute.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `mark`
 
 Highlight.
 
 ```typst
-#html.mark(
-  body
-) -> content
+html.mark(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.menu
+The contents of the HTML element.
+
+### `menu`
 
 Menu of commands.
 
 ```typst
-#html.menu(
-  body
-) -> content
+html.menu(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.meta
+The contents of the HTML element.
+
+### `meta`
 
 Text metadata.
 
 ```typst
-#html.meta(
+html.meta(
   charset: str,
   content: str,
   http-equiv: str,
   media: str,
-  name: str
+  name: str,
 ) -> content
 ```
 
-## Parameters
+#### `charset`
 
-- charset:
-  - description: Character encoding declaration.
-  - type: str
-  - default: None
-- content:
-  - description: Value of the element.
-  - type: str
-  - default: None
-- http-equiv:
-  - description: Pragma directive.
-  - type: str
-  - default: None
-- media:
-  - description: Applicable media.
-  - type: str
-  - default: None
-- name:
-  - description: Metadata name.
-  - type: str
-  - default: None
+[str](../foundations/str.md)
 
-# html.meter
+Character encoding declaration.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"utf-8"` |  |
+
+#### `content`
+
+[str](../foundations/str.md)
+
+Value of the element.
+
+#### `http-equiv`
+
+[str](../foundations/str.md)
+
+Pragma directive.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"content-type"` |  |
+| `"default-style"` |  |
+| `"refresh"` |  |
+| `"x-ua-compatible"` |  |
+| `"content-security-policy"` |  |
+
+#### `media`
+
+[str](../foundations/str.md)
+
+Applicable media.
+
+#### `name`
+
+[str](../foundations/str.md)
+
+Metadata name.
+
+### `meter`
 
 Gauge.
 
 ```typst
-#html.meter(
+html.meter(
   high: float,
   low: float,
   max: float,
   min: float,
   optimum: float,
   value: float,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `high`
 
-- high:
-  - description: Low limit of high range.
-  - type: float
-  - default: None
-- low:
-  - description: High limit of low range.
-  - type: float
-  - default: None
-- max:
-  - description: Upper bound of range.
-  - type: float
-  - default: None
-- min:
-  - description: Lower bound of range.
-  - type: float
-  - default: None
-- optimum:
-  - description: Optimum value in gauge.
-  - type: float
-  - default: None
-- value:
-  - description: Current value of the element.
-  - type: float
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[float](../foundations/float.md)
 
-# html.nav
+Low limit of high range.
+
+#### `low`
+
+[float](../foundations/float.md)
+
+High limit of low range.
+
+#### `max`
+
+[float](../foundations/float.md)
+
+Upper bound of range.
+
+#### `min`
+
+[float](../foundations/float.md)
+
+Lower bound of range.
+
+#### `optimum`
+
+[float](../foundations/float.md)
+
+Optimum value in gauge.
+
+#### `value`
+
+[float](../foundations/float.md)
+
+Current value of the element.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `nav`
 
 Section with navigational links.
 
 ```typst
-#html.nav(
-  body
-) -> content
+html.nav(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.noscript
+The contents of the HTML element.
+
+### `noscript`
 
 Fallback content for script.
 
 ```typst
-#html.noscript(
-  body
-) -> content
+html.noscript(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.object
+The contents of the HTML element.
+
+### `object`
 
 Image, child navigable, or plugin.
 
 ```typst
-#html.object(
+html.object(
   data: str,
   form: str,
   height: int,
   name: str,
   type: str,
   width: int,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `data`
 
-- data:
-  - description: Address of the resource.
-  - type: str
-  - default: None
-- form:
-  - description: Associates the element with a form element.
-  - type: str
-  - default: None
-- height:
-  - description: Vertical dimension.
-  - type: int
-  - default: None
-- name:
-  - description: Name of content navigable.
-  - type: str
-  - default: None
-- type:
-  - description: Type of embedded resource.
-  - type: str
-  - default: None
-- width:
-  - description: Horizontal dimension.
-  - type: int
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[str](../foundations/str.md)
 
-# html.ol
+Address of the resource.
+
+#### `form`
+
+[str](../foundations/str.md)
+
+Associates the element with a form element.
+
+#### `height`
+
+[int](../foundations/int.md)
+
+Vertical dimension.
+
+#### `name`
+
+[str](../foundations/str.md)
+
+Name of content navigable.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"_blank"` |  |
+| `"_self"` |  |
+| `"_parent"` |  |
+| `"_top"` |  |
+
+#### `type`
+
+[str](../foundations/str.md)
+
+Type of embedded resource.
+
+#### `width`
+
+[int](../foundations/int.md)
+
+Horizontal dimension.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `ol`
 
 Ordered list.
 
 ```typst
-#html.ol(
+html.ol(
   reversed: bool,
   start: int,
   type: str,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `reversed`
 
-- reversed:
-  - description: Number the list backwards.
-  - type: bool
-  - default: None
-- start:
-  - description: Starting value of the list.
-  - type: int
-  - default: None
-- type:
-  - description: Kind of list marker.
-  - type: str
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[bool](../foundations/bool.md)
 
-# html.optgroup
+Number the list backwards.
+
+#### `start`
+
+[int](../foundations/int.md)
+
+Starting value of the list.
+
+#### `type`
+
+[str](../foundations/str.md)
+
+Kind of list marker.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"1"` |  |
+| `"a"` |  |
+| `"A"` |  |
+| `"i"` |  |
+| `"I"` |  |
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `optgroup`
 
 Group of options in a list box.
 
 ```typst
-#html.optgroup(
+html.optgroup(
   disabled: bool,
   label: str,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `disabled`
 
-- disabled:
-  - description: Whether the form control is disabled.
-  - type: bool
-  - default: None
-- label:
-  - description: User-visible label.
-  - type: str
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[bool](../foundations/bool.md)
 
-# html.option
+Whether the form control is disabled.
+
+#### `label`
+
+[str](../foundations/str.md)
+
+User-visible label.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `option`
 
 Option in a list box or combo box control.
 
 ```typst
-#html.option(
+html.option(
   disabled: bool,
   label: str,
   selected: bool,
   value: str,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `disabled`
 
-- disabled:
-  - description: Whether the form control is disabled.
-  - type: bool
-  - default: None
-- label:
-  - description: User-visible label.
-  - type: str
-  - default: None
-- selected:
-  - description: Whether the option is selected by default.
-  - type: bool
-  - default: None
-- value:
-  - description: Value to be used for form submission.
-  - type: str
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[bool](../foundations/bool.md)
 
-# html.output
+Whether the form control is disabled.
+
+#### `label`
+
+[str](../foundations/str.md)
+
+User-visible label.
+
+#### `selected`
+
+[bool](../foundations/bool.md)
+
+Whether the option is selected by default.
+
+#### `value`
+
+[str](../foundations/str.md)
+
+Value to be used for form submission.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `output`
 
 Calculated output value.
 
 ```typst
-#html.output(
+html.output(
   for: str | array,
   form: str,
   name: str,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `for`
 
-- for:
-  - description: Specifies controls from which the output was calculated.
-  - type: str | array
-  - default: None
-- form:
-  - description: Associates the element with a form element.
-  - type: str
-  - default: None
-- name:
-  - description: Name of the element to use for form submission and in the form.elements API.
-  - type: str
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[str](../foundations/str.md) or [array](../foundations/array.md)
 
-# html.p
+Specifies controls from which the output was calculated.
+
+#### `form`
+
+[str](../foundations/str.md)
+
+Associates the element with a form element.
+
+#### `name`
+
+[str](../foundations/str.md)
+
+Name of the element to use for form submission and in the form.elements API.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `p`
 
 Paragraph.
 
 ```typst
-#html.p(
-  body
-) -> content
+html.p(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.picture
+The contents of the HTML element.
+
+### `picture`
 
 Image.
 
 ```typst
-#html.picture(
-  body
-) -> content
+html.picture(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.pre
+The contents of the HTML element.
+
+### `pre`
 
 Block of preformatted text.
 
 ```typst
-#html.pre(
-  body
-) -> content
+html.pre(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.progress
+The contents of the HTML element.
+
+### `progress`
 
 Progress bar.
 
 ```typst
-#html.progress(
+html.progress(
   max: float,
   value: float,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `max`
 
-- max:
-  - description: Upper bound of range.
-  - type: float
-  - default: None
-- value:
-  - description: Current value of the element.
-  - type: float
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[float](../foundations/float.md)
 
-# html.q
+Upper bound of range.
+
+#### `value`
+
+[float](../foundations/float.md)
+
+Current value of the element.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `q`
 
 Quotation.
 
 ```typst
-#html.q(
+html.q(
   cite: str,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `cite`
 
-- cite:
-  - description: Link to the source of the quotation or more information about the edit.
-  - type: str
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[str](../foundations/str.md)
 
-# html.rp
+Link to the source of the quotation or more information about the edit.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `rp`
 
 Parenthesis for ruby annotation text.
 
 ```typst
-#html.rp(
-  body
-) -> content
+html.rp(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.rt
+The contents of the HTML element.
+
+### `rt`
 
 Ruby annotation text.
 
 ```typst
-#html.rt(
-  body
-) -> content
+html.rt(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.ruby
+The contents of the HTML element.
+
+### `ruby`
 
 Ruby annotation(s).
 
 ```typst
-#html.ruby(
-  body
-) -> content
+html.ruby(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.s
+The contents of the HTML element.
+
+### `s`
 
 Inaccurate text.
 
 ```typst
-#html.s(
-  body
-) -> content
+html.s(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.samp
+The contents of the HTML element.
+
+### `samp`
 
 Computer output.
 
 ```typst
-#html.samp(
-  body
-) -> content
+html.samp(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.script
+The contents of the HTML element.
+
+### `script`
 
 Embedded script.
 
 ```typst
-#html.script(
+html.script(
   async: bool,
   blocking: str | array,
   crossorigin: str,
@@ -2248,97 +2932,139 @@ Embedded script.
   referrerpolicy: none | str,
   src: str,
   type: str,
-  body
+  body: str,
 ) -> content
 ```
 
-## Parameters
+#### `async`
 
-- async:
-  - description: Execute script when available, without blocking while fetching.
-  - type: bool
-  - default: None
-- blocking:
-  - description: Whether the element is potentially render-blocking.
-  - type: str | array
-  - default: None
-- crossorigin:
-  - description: How the element handles crossorigin requests.
-  - type: str
-  - default: None
-- defer:
-  - description: Defer script execution.
-  - type: bool
-  - default: None
-- fetchpriority:
-  - description: Sets the priority for fetches initiated by the element.
-  - type: auto | str
-  - default: None
-- integrity:
-  - description: Integrity metadata used in Subresource Integrity checks.
-  - type: str
-  - default: None
-- nomodule:
-  - description: Prevents execution in user agents that support module scripts.
-  - type: bool
-  - default: None
-- referrerpolicy:
-  - description: Referrer policy for fetches initiated by the element.
-  - type: none | str
-  - default: None
-- src:
-  - description: Address of the resource.
-  - type: str
-  - default: None
-- type:
-  - description: Type of script.
-  - type: str
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[bool](../foundations/bool.md)
 
-# html.search
+Execute script when available, without blocking while fetching.
+
+#### `blocking`
+
+[str](../foundations/str.md) or [array](../foundations/array.md)
+
+Whether the element is potentially render-blocking.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"blocking"` |  |
+
+#### `crossorigin`
+
+[str](../foundations/str.md)
+
+How the element handles crossorigin requests.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"anonymous"` |  |
+| `"use-credentials"` |  |
+
+#### `defer`
+
+[bool](../foundations/bool.md)
+
+Defer script execution.
+
+#### `fetchpriority`
+
+[auto](../foundations/auto.md) or [str](../foundations/str.md)
+
+Sets the priority for fetches initiated by the element.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"high"` |  |
+| `"low"` |  |
+
+#### `integrity`
+
+[str](../foundations/str.md)
+
+Integrity metadata used in Subresource Integrity checks.
+
+#### `nomodule`
+
+[bool](../foundations/bool.md)
+
+Prevents execution in user agents that support module scripts.
+
+#### `referrerpolicy`
+
+[none](../foundations/none.md) or [str](../foundations/str.md)
+
+Referrer policy for fetches initiated by the element.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"no-referrer"` |  |
+| `"no-referrer-when-downgrade"` |  |
+| `"same-origin"` |  |
+| `"origin"` |  |
+| `"strict-origin"` |  |
+| `"origin-when-cross-origin"` |  |
+| `"strict-origin-when-cross-origin"` |  |
+| `"unsafe-url"` |  |
+
+#### `src`
+
+[str](../foundations/str.md)
+
+Address of the resource.
+
+#### `type`
+
+[str](../foundations/str.md)
+
+Type of script.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"module"` |  |
+
+#### `body`
+
+[str](../foundations/str.md)
+
+The text content of the HTML element.
+
+### `search`
 
 Container for search controls.
 
 ```typst
-#html.search(
-  body
-) -> content
+html.search(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.section
+The contents of the HTML element.
+
+### `section`
 
 Generic document or application section.
 
 ```typst
-#html.section(
-  body
-) -> content
+html.section(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.select
+The contents of the HTML element.
+
+### `select`
 
 List box control.
 
 ```typst
-#html.select(
+html.select(
   autocomplete: str | array,
   disabled: bool,
   form: str,
@@ -2346,357 +3072,448 @@ List box control.
   name: str,
   required: bool,
   size: int,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `autocomplete`
 
-- autocomplete:
-  - description: Hint for form autofill feature.
-  - type: str | array
-  - default: None
-- disabled:
-  - description: Whether the form control is disabled.
-  - type: bool
-  - default: None
-- form:
-  - description: Associates the element with a form element.
-  - type: str
-  - default: None
-- multiple:
-  - description: Whether to allow multiple values.
-  - type: bool
-  - default: None
-- name:
-  - description: Name of the element to use for form submission and in the form.elements API.
-  - type: str
-  - default: None
-- required:
-  - description: Whether the control is required for form submission.
-  - type: bool
-  - default: None
-- size:
-  - description: Size of the control.
-  - type: int
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[str](../foundations/str.md) or [array](../foundations/array.md)
 
-# html.slot
+Hint for form autofill feature.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"shipping"` |  |
+| `"billing"` |  |
+| `"name"` |  |
+| `"honorific-prefix"` |  |
+| `"given-name"` |  |
+| `"additional-name"` |  |
+| `"family-name"` |  |
+| `"honorific-suffix"` |  |
+| `"nickname"` |  |
+| `"username"` |  |
+| `"new-password"` |  |
+| `"current-password"` |  |
+| `"one-time-code"` |  |
+| `"organization-title"` |  |
+| `"organization"` |  |
+| `"street-address"` |  |
+| `"address-line1"` |  |
+| `"address-line2"` |  |
+| `"address-line3"` |  |
+| `"address-level4"` |  |
+| `"address-level3"` |  |
+| `"address-level2"` |  |
+| `"address-level1"` |  |
+| `"country"` |  |
+| `"country-name"` |  |
+| `"postal-code"` |  |
+| `"cc-name"` |  |
+| `"cc-given-name"` |  |
+| `"cc-additional-name"` |  |
+| `"cc-family-name"` |  |
+| `"cc-number"` |  |
+| `"cc-exp"` |  |
+| `"cc-exp-month"` |  |
+| `"cc-exp-year"` |  |
+| `"cc-csc"` |  |
+| `"cc-type"` |  |
+| `"transaction-currency"` |  |
+| `"transaction-amount"` |  |
+| `"language"` |  |
+| `"bday"` |  |
+| `"bday-day"` |  |
+| `"bday-month"` |  |
+| `"bday-year"` |  |
+| `"sex"` |  |
+| `"url"` |  |
+| `"photo"` |  |
+| `"home"` |  |
+| `"work"` |  |
+| `"mobile"` |  |
+| `"fax"` |  |
+| `"pager"` |  |
+| `"tel"` |  |
+| `"tel-country-code"` |  |
+| `"tel-national"` |  |
+| `"tel-area-code"` |  |
+| `"tel-local"` |  |
+| `"tel-local-prefix"` |  |
+| `"tel-local-suffix"` |  |
+| `"tel-extension"` |  |
+| `"email"` |  |
+| `"impp"` |  |
+
+#### `disabled`
+
+[bool](../foundations/bool.md)
+
+Whether the form control is disabled.
+
+#### `form`
+
+[str](../foundations/str.md)
+
+Associates the element with a form element.
+
+#### `multiple`
+
+[bool](../foundations/bool.md)
+
+Whether to allow multiple values.
+
+#### `name`
+
+[str](../foundations/str.md)
+
+Name of the element to use for form submission and in the form.elements API.
+
+#### `required`
+
+[bool](../foundations/bool.md)
+
+Whether the control is required for form submission.
+
+#### `size`
+
+[int](../foundations/int.md)
+
+Size of the control.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `slot`
 
 Shadow tree slot.
 
 ```typst
-#html.slot(
+html.slot(
   name: str,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `name`
 
-- name:
-  - description: Name of shadow tree slot.
-  - type: str
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[str](../foundations/str.md)
 
-# html.small
+Name of shadow tree slot.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `small`
 
 Side comment.
 
 ```typst
-#html.small(
-  body
-) -> content
+html.small(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.source
+The contents of the HTML element.
+
+### `source`
 
 Image source for img or media source for video or audio.
 
 ```typst
-#html.source(
+html.source(
   height: int,
   media: str,
   sizes: array,
   src: str,
   srcset: array,
   type: str,
-  width: int
+  width: int,
 ) -> content
 ```
 
-## Parameters
+#### `height`
 
-- height:
-  - description: Vertical dimension.
-  - type: int
-  - default: None
-- media:
-  - description: Applicable media.
-  - type: str
-  - default: None
-- sizes:
-  - description: Image sizes for different page layouts. Expects an array of dictionaries with the keys `condition` (string) and `size` (length).
-  - type: array
-  - default: None
-- src:
-  - description: Address of the resource.
-  - type: str
-  - default: None
-- srcset:
-  - description: Images to use in different situations, e.g., high-resolution displays, small monitors, etc. Expects an array of dictionaries with the keys `src` (string) and `width` (integer) or `density` (float).
-  - type: array
-  - default: None
-- type:
-  - description: Type of embedded resource.
-  - type: str
-  - default: None
-- width:
-  - description: Horizontal dimension.
-  - type: int
-  - default: None
+[int](../foundations/int.md)
 
-# html.span
+Vertical dimension.
+
+#### `media`
+
+[str](../foundations/str.md)
+
+Applicable media.
+
+#### `sizes`
+
+[array](../foundations/array.md)
+
+Image sizes for different page layouts. Expects an array of dictionaries with the keys `condition` (string) and `size` (length).
+
+#### `src`
+
+[str](../foundations/str.md)
+
+Address of the resource.
+
+#### `srcset`
+
+[array](../foundations/array.md)
+
+Images to use in different situations, e.g., high-resolution displays, small monitors, etc. Expects an array of dictionaries with the keys `src` (string) and `width` (integer) or `density` (float).
+
+#### `type`
+
+[str](../foundations/str.md)
+
+Type of embedded resource.
+
+#### `width`
+
+[int](../foundations/int.md)
+
+Horizontal dimension.
+
+### `span`
 
 Generic phrasing container.
 
 ```typst
-#html.span(
-  body
-) -> content
+html.span(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.strong
+The contents of the HTML element.
+
+### `strong`
 
 Importance.
 
 ```typst
-#html.strong(
-  body
-) -> content
+html.strong(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.style
+The contents of the HTML element.
+
+### `style`
 
 Embedded styling information.
 
 ```typst
-#html.style(
+html.style(
   blocking: str | array,
   media: str,
-  body
+  body: str,
 ) -> content
 ```
 
-## Parameters
+#### `blocking`
 
-- blocking:
-  - description: Whether the element is potentially render-blocking.
-  - type: str | array
-  - default: None
-- media:
-  - description: Applicable media.
-  - type: str
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[str](../foundations/str.md) or [array](../foundations/array.md)
 
-# html.sub
+Whether the element is potentially render-blocking.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"blocking"` |  |
+
+#### `media`
+
+[str](../foundations/str.md)
+
+Applicable media.
+
+#### `body`
+
+[str](../foundations/str.md)
+
+The text content of the HTML element.
+
+### `sub`
 
 Subscript.
 
 ```typst
-#html.sub(
-  body
-) -> content
+html.sub(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.summary
+The contents of the HTML element.
+
+### `summary`
 
 Caption for details.
 
 ```typst
-#html.summary(
-  body
-) -> content
+html.summary(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.sup
+The contents of the HTML element.
+
+### `sup`
 
 Superscript.
 
 ```typst
-#html.sup(
-  body
-) -> content
+html.sup(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.table
+The contents of the HTML element.
+
+### `table`
 
 Table.
 
 ```typst
-#html.table(
-  body
-) -> content
+html.table(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.tbody
+The contents of the HTML element.
+
+### `tbody`
 
 Group of rows in a table.
 
 ```typst
-#html.tbody(
-  body
-) -> content
+html.tbody(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.td
+The contents of the HTML element.
+
+### `td`
 
 Table cell.
 
 ```typst
-#html.td(
+html.td(
   colspan: int,
   headers: str | array,
   rowspan: int,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `colspan`
 
-- colspan:
-  - description: Number of columns that the cell is to span.
-  - type: int
-  - default: None
-- headers:
-  - description: The header cells for this cell.
-  - type: str | array
-  - default: None
-- rowspan:
-  - description: Number of rows that the cell is to span.
-  - type: int
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[int](../foundations/int.md)
 
-# html.template
+Number of columns that the cell is to span.
+
+#### `headers`
+
+[str](../foundations/str.md) or [array](../foundations/array.md)
+
+The header cells for this cell.
+
+#### `rowspan`
+
+[int](../foundations/int.md)
+
+Number of rows that the cell is to span.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `template`
 
 Template.
 
 ```typst
-#html.template(
+html.template(
   shadowrootclonable: bool,
   shadowrootcustomelementregistry: bool,
   shadowrootdelegatesfocus: bool,
   shadowrootmode: str,
   shadowrootserializable: bool,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `shadowrootclonable`
 
-- shadowrootclonable:
-  - description: Sets clonable on a declarative shadow root.
-  - type: bool
-  - default: None
-- shadowrootcustomelementregistry:
-  - description: Enables declarative shadow roots to indicate they will use a custom element registry.
-  - type: bool
-  - default: None
-- shadowrootdelegatesfocus:
-  - description: Sets delegates focus on a declarative shadow root.
-  - type: bool
-  - default: None
-- shadowrootmode:
-  - description: Enables streaming declarative shadow roots.
-  - type: str
-  - default: None
-- shadowrootserializable:
-  - description: Sets serializable on a declarative shadow root.
-  - type: bool
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[bool](../foundations/bool.md)
 
-# html.textarea
+Sets clonable on a declarative shadow root.
+
+#### `shadowrootcustomelementregistry`
+
+[bool](../foundations/bool.md)
+
+Enables declarative shadow roots to indicate they will use a custom element registry.
+
+#### `shadowrootdelegatesfocus`
+
+[bool](../foundations/bool.md)
+
+Sets delegates focus on a declarative shadow root.
+
+#### `shadowrootmode`
+
+[str](../foundations/str.md)
+
+Enables streaming declarative shadow roots.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"open"` |  |
+| `"closed"` |  |
+
+#### `shadowrootserializable`
+
+[bool](../foundations/bool.md)
+
+Sets serializable on a declarative shadow root.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `textarea`
 
 Multiline text controls.
 
 ```typst
-#html.textarea(
+html.textarea(
   autocomplete: str | array,
   cols: int,
   dirname: str,
@@ -2710,295 +3527,400 @@ Multiline text controls.
   required: bool,
   rows: int,
   wrap: str,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `autocomplete`
 
-- autocomplete:
-  - description: Hint for form autofill feature.
-  - type: str | array
-  - default: None
-- cols:
-  - description: Maximum number of characters per line.
-  - type: int
-  - default: None
-- dirname:
-  - description: Name of form control to use for sending the element\'s directionality in form submission.
-  - type: str
-  - default: None
-- disabled:
-  - description: Whether the form control is disabled.
-  - type: bool
-  - default: None
-- form:
-  - description: Associates the element with a form element.
-  - type: str
-  - default: None
-- maxlength:
-  - description: Maximum length of value.
-  - type: int
-  - default: None
-- minlength:
-  - description: Minimum length of value.
-  - type: int
-  - default: None
-- name:
-  - description: Name of the element to use for form submission and in the form.elements API.
-  - type: str
-  - default: None
-- placeholder:
-  - description: User-visible label to be placed within the form control.
-  - type: str
-  - default: None
-- readonly:
-  - description: Whether to allow the value to be edited by the user.
-  - type: bool
-  - default: None
-- required:
-  - description: Whether the control is required for form submission.
-  - type: bool
-  - default: None
-- rows:
-  - description: Number of lines to show.
-  - type: int
-  - default: None
-- wrap:
-  - description: How the value of the form control is to be wrapped for form submission.
-  - type: str
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[str](../foundations/str.md) or [array](../foundations/array.md)
 
-# html.tfoot
+Hint for form autofill feature.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"shipping"` |  |
+| `"billing"` |  |
+| `"name"` |  |
+| `"honorific-prefix"` |  |
+| `"given-name"` |  |
+| `"additional-name"` |  |
+| `"family-name"` |  |
+| `"honorific-suffix"` |  |
+| `"nickname"` |  |
+| `"username"` |  |
+| `"new-password"` |  |
+| `"current-password"` |  |
+| `"one-time-code"` |  |
+| `"organization-title"` |  |
+| `"organization"` |  |
+| `"street-address"` |  |
+| `"address-line1"` |  |
+| `"address-line2"` |  |
+| `"address-line3"` |  |
+| `"address-level4"` |  |
+| `"address-level3"` |  |
+| `"address-level2"` |  |
+| `"address-level1"` |  |
+| `"country"` |  |
+| `"country-name"` |  |
+| `"postal-code"` |  |
+| `"cc-name"` |  |
+| `"cc-given-name"` |  |
+| `"cc-additional-name"` |  |
+| `"cc-family-name"` |  |
+| `"cc-number"` |  |
+| `"cc-exp"` |  |
+| `"cc-exp-month"` |  |
+| `"cc-exp-year"` |  |
+| `"cc-csc"` |  |
+| `"cc-type"` |  |
+| `"transaction-currency"` |  |
+| `"transaction-amount"` |  |
+| `"language"` |  |
+| `"bday"` |  |
+| `"bday-day"` |  |
+| `"bday-month"` |  |
+| `"bday-year"` |  |
+| `"sex"` |  |
+| `"url"` |  |
+| `"photo"` |  |
+| `"home"` |  |
+| `"work"` |  |
+| `"mobile"` |  |
+| `"fax"` |  |
+| `"pager"` |  |
+| `"tel"` |  |
+| `"tel-country-code"` |  |
+| `"tel-national"` |  |
+| `"tel-area-code"` |  |
+| `"tel-local"` |  |
+| `"tel-local-prefix"` |  |
+| `"tel-local-suffix"` |  |
+| `"tel-extension"` |  |
+| `"email"` |  |
+| `"impp"` |  |
+
+#### `cols`
+
+[int](../foundations/int.md)
+
+Maximum number of characters per line.
+
+#### `dirname`
+
+[str](../foundations/str.md)
+
+Name of form control to use for sending the element’s directionality in form submission.
+
+#### `disabled`
+
+[bool](../foundations/bool.md)
+
+Whether the form control is disabled.
+
+#### `form`
+
+[str](../foundations/str.md)
+
+Associates the element with a form element.
+
+#### `maxlength`
+
+[int](../foundations/int.md)
+
+Maximum length of value.
+
+#### `minlength`
+
+[int](../foundations/int.md)
+
+Minimum length of value.
+
+#### `name`
+
+[str](../foundations/str.md)
+
+Name of the element to use for form submission and in the form.elements API.
+
+#### `placeholder`
+
+[str](../foundations/str.md)
+
+User-visible label to be placed within the form control.
+
+#### `readonly`
+
+[bool](../foundations/bool.md)
+
+Whether to allow the value to be edited by the user.
+
+#### `required`
+
+[bool](../foundations/bool.md)
+
+Whether the control is required for form submission.
+
+#### `rows`
+
+[int](../foundations/int.md)
+
+Number of lines to show.
+
+#### `wrap`
+
+[str](../foundations/str.md)
+
+How the value of the form control is to be wrapped for form submission.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"soft"` |  |
+| `"hard"` |  |
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `tfoot`
 
 Group of footer rows in a table.
 
 ```typst
-#html.tfoot(
-  body
-) -> content
+html.tfoot(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.th
+The contents of the HTML element.
+
+### `th`
 
 Table header cell.
 
 ```typst
-#html.th(
+html.th(
   abbr: str,
   colspan: int,
   headers: str | array,
   rowspan: int,
   scope: str,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `abbr`
 
-- abbr:
-  - description: Alternative label to use for the header cell when referencing the cell in other contexts.
-  - type: str
-  - default: None
-- colspan:
-  - description: Number of columns that the cell is to span.
-  - type: int
-  - default: None
-- headers:
-  - description: The header cells for this cell.
-  - type: str | array
-  - default: None
-- rowspan:
-  - description: Number of rows that the cell is to span.
-  - type: int
-  - default: None
-- scope:
-  - description: Specifies which cells the header cell applies to.
-  - type: str
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[str](../foundations/str.md)
 
-# html.thead
+Alternative label to use for the header cell when referencing the cell in other contexts.
+
+#### `colspan`
+
+[int](../foundations/int.md)
+
+Number of columns that the cell is to span.
+
+#### `headers`
+
+[str](../foundations/str.md) or [array](../foundations/array.md)
+
+The header cells for this cell.
+
+#### `rowspan`
+
+[int](../foundations/int.md)
+
+Number of rows that the cell is to span.
+
+#### `scope`
+
+[str](../foundations/str.md)
+
+Specifies which cells the header cell applies to.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"row"` |  |
+| `"col"` |  |
+| `"rowgroup"` |  |
+| `"colgroup"` |  |
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `thead`
 
 Group of heading rows in a table.
 
 ```typst
-#html.thead(
-  body
-) -> content
+html.thead(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.time
+The contents of the HTML element.
+
+### `time`
 
 Machine-readable equivalent of date- or time-related data.
 
 ```typst
-#html.time(
+html.time(
   datetime: datetime | duration,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `datetime`
 
-- datetime:
-  - description: Machine-readable value.
-  - type: datetime | duration
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[datetime](../foundations/datetime.md) or [duration](../foundations/duration.md)
 
-# html.title
+Machine-readable value.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `title`
 
 Document title.
 
 ```typst
-#html.title(
-  body
-) -> content
+html.title(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.tr
+The contents of the HTML element.
+
+### `tr`
 
 Table row.
 
 ```typst
-#html.tr(
-  body
-) -> content
+html.tr(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.track
+The contents of the HTML element.
+
+### `track`
 
 Timed text track.
 
 ```typst
-#html.track(
+html.track(
   default: bool,
   kind: str,
   label: str,
   src: str,
-  srclang: str
+  srclang: str,
 ) -> content
 ```
 
-## Parameters
+#### `default`
 
-- default:
-  - description: Enable the track if no other text track is more suitable.
-  - type: bool
-  - default: None
-- kind:
-  - description: The type of text track.
-  - type: str
-  - default: None
-- label:
-  - description: User-visible label.
-  - type: str
-  - default: None
-- src:
-  - description: Address of the resource.
-  - type: str
-  - default: None
-- srclang:
-  - description: Language of the text track.
-  - type: str
-  - default: None
+[bool](../foundations/bool.md)
 
-# html.u
+Enable the track if no other text track is more suitable.
+
+#### `kind`
+
+[str](../foundations/str.md)
+
+The type of text track.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"subtitles"` |  |
+| `"captions"` |  |
+| `"descriptions"` |  |
+| `"chapters"` |  |
+| `"metadata"` |  |
+
+#### `label`
+
+[str](../foundations/str.md)
+
+User-visible label.
+
+#### `src`
+
+[str](../foundations/str.md)
+
+Address of the resource.
+
+#### `srclang`
+
+[str](../foundations/str.md)
+
+Language of the text track.
+
+### `u`
 
 Unarticulated annotation.
 
 ```typst
-#html.u(
-  body
-) -> content
+html.u(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.ul
+The contents of the HTML element.
+
+### `ul`
 
 List.
 
 ```typst
-#html.ul(
-  body
-) -> content
+html.ul(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.var
+The contents of the HTML element.
+
+### `var`
 
 Variable.
 
 ```typst
-#html.var(
-  body
-) -> content
+html.var(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# html.video
+The contents of the HTML element.
+
+### `video`
 
 Video player.
 
 ```typst
-#html.video(
+html.video(
   autoplay: bool,
   controls: bool,
   crossorigin: str,
@@ -3010,63 +3932,737 @@ Video player.
   preload: none | auto | str,
   src: str,
   width: int,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `autoplay`
 
-- autoplay:
-  - description: Hint that the media resource can be started automatically when the page is loaded.
-  - type: bool
-  - default: None
-- controls:
-  - description: Show user agent controls.
-  - type: bool
-  - default: None
-- crossorigin:
-  - description: How the element handles crossorigin requests.
-  - type: str
-  - default: None
-- height:
-  - description: Vertical dimension.
-  - type: int
-  - default: None
-- loop:
-  - description: Whether to loop the media resource.
-  - type: bool
-  - default: None
-- muted:
-  - description: Whether to mute the media resource by default.
-  - type: bool
-  - default: None
-- playsinline:
-  - description: Encourage the user agent to display video content within the element\'s playback area.
-  - type: bool
-  - default: None
-- poster:
-  - description: Poster frame to show prior to video playback.
-  - type: str
-  - default: None
-- preload:
-  - description: Hints how much buffering the media resource will likely need.
-  - type: none | auto | str
-  - default: None
-- src:
-  - description: Address of the resource.
-  - type: str
-  - default: None
-- width:
-  - description: Horizontal dimension.
-  - type: int
-  - default: None
-- body:
-  - description: The contents of the HTML element.
-  - type: content
-  - default: None
+[bool](../foundations/bool.md)
 
-# html.wbr
+Hint that the media resource can be started automatically when the page is loaded.
+
+#### `controls`
+
+[bool](../foundations/bool.md)
+
+Show user agent controls.
+
+#### `crossorigin`
+
+[str](../foundations/str.md)
+
+How the element handles crossorigin requests.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"anonymous"` |  |
+| `"use-credentials"` |  |
+
+#### `height`
+
+[int](../foundations/int.md)
+
+Vertical dimension.
+
+#### `loop`
+
+[bool](../foundations/bool.md)
+
+Whether to loop the media resource.
+
+#### `muted`
+
+[bool](../foundations/bool.md)
+
+Whether to mute the media resource by default.
+
+#### `playsinline`
+
+[bool](../foundations/bool.md)
+
+Encourage the user agent to display video content within the element’s playback area.
+
+#### `poster`
+
+[str](../foundations/str.md)
+
+Poster frame to show prior to video playback.
+
+#### `preload`
+
+[none](../foundations/none.md) or [auto](../foundations/auto.md) or [str](../foundations/str.md)
+
+Hints how much buffering the media resource will likely need.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"metadata"` |  |
+
+#### `src`
+
+[str](../foundations/str.md)
+
+Address of the resource.
+
+#### `width`
+
+[int](../foundations/int.md)
+
+Horizontal dimension.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The contents of the HTML element.
+
+### `wbr`
 
 Line breaking opportunity.
 
+```typst
+html.wbr() -> content
+```
 
+## Global Attributes
+
+These parameters are common to all typed HTML functions. They are listed here once instead of explicitly on each element for readability.
+
+### `accesskey`
+
+[str](../foundations/str.md) or [array](../foundations/array.md)
+
+Keyboard shortcut to activate or focus element. Expects a single-codepoint string or an array thereof.
+
+### `aria-activedescendant`
+
+[str](../foundations/str.md)
+
+Identifies the currently active element when DOM focus is on a composite widget, textbox, group, or application.
+
+### `aria-atomic`
+
+[bool](../foundations/bool.md)
+
+Indicates whether assistive technologies will present all, or only parts of, the changed region based on the change notifications defined by the aria-relevant attribute.
+
+### `aria-autocomplete`
+
+[none](../foundations/none.md) or [str](../foundations/str.md)
+
+Indicates whether inputting text could trigger display of one or more predictions of the user’s intended value for an input and specifies how predictions would be presented if they are made.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"inline"` | When a user is providing input, text suggesting one way to complete the provided input may be dynamically inserted after the caret. |
+| `"list"` | When a user is providing input, an element containing a collection of values that could complete the provided input may be displayed. |
+| `"both"` | When a user is providing input, an element containing a collection of values that could complete the provided input may be displayed. If displayed, one value in the collection is automatically selected, and the text needed to complete the automatically selected value appears after the caret in the input. |
+
+### `aria-busy`
+
+[bool](../foundations/bool.md)
+
+Indicates an element is being modified and that assistive technologies MAY want to wait until the modifications are complete before exposing them to the user.
+
+### `aria-checked`
+
+[bool](../foundations/bool.md) or [str](../foundations/str.md)
+
+Indicates the current “checked” state of checkboxes, radio buttons, and other widgets. See related aria-pressed and aria-selected.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"mixed"` | An intermediate value between true and false. |
+
+### `aria-colcount`
+
+[int](../foundations/int.md)
+
+Defines the total number of columns in a table, grid, or treegrid. See related aria-colindex.
+
+### `aria-colindex`
+
+[int](../foundations/int.md)
+
+Defines an element’s column index or position with respect to the total number of columns within a table, grid, or treegrid. See related aria-colcount and aria-colspan.
+
+### `aria-colspan`
+
+[int](../foundations/int.md)
+
+Defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid. See related aria-colindex and aria-rowspan.
+
+### `aria-controls`
+
+[str](../foundations/str.md) or [array](../foundations/array.md)
+
+Identifies the element (or elements) whose contents or presence are controlled by the current element. See related aria-owns.
+
+### `aria-current`
+
+[bool](../foundations/bool.md) or [str](../foundations/str.md)
+
+Indicates the element that represents the current item within a container or set of related elements.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"page"` | Represents the current page within a set of pages. |
+| `"step"` | Represents the current step within a process. |
+| `"location"` | Represents the current location within an environment or context. |
+| `"date"` | Represents the current date within a collection of dates. |
+| `"time"` | Represents the current time within a set of times. |
+
+### `aria-describedby`
+
+[str](../foundations/str.md) or [array](../foundations/array.md)
+
+Identifies the element (or elements) that describes the object. See related aria-labelledby.
+
+### `aria-details`
+
+[str](../foundations/str.md)
+
+Identifies the element that provides a detailed, extended description for the object. See related aria-describedby.
+
+### `aria-disabled`
+
+[bool](../foundations/bool.md)
+
+Indicates that the element is perceivable but disabled, so it is not editable or otherwise operable. See related aria-hidden and aria-readonly.
+
+### `aria-errormessage`
+
+[str](../foundations/str.md)
+
+Identifies the element that provides an error message for the object. See related aria-invalid and aria-describedby.
+
+### `aria-expanded`
+
+[none](../foundations/none.md) or [bool](../foundations/bool.md)
+
+Indicates whether the element, or another grouping element it controls, is currently expanded or collapsed.
+
+### `aria-flowto`
+
+[str](../foundations/str.md) or [array](../foundations/array.md)
+
+Identifies the next element (or elements) in an alternate reading order of content which, at the user’s discretion, allows assistive technology to override the general default of reading in document source order.
+
+### `aria-haspopup`
+
+[bool](../foundations/bool.md) or [str](../foundations/str.md)
+
+Indicates the availability and type of interactive popup element, such as menu or dialog, that can be triggered by an element.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"menu"` | Indicates the popup is a menu. |
+| `"listbox"` | Indicates the popup is a listbox. |
+| `"tree"` | Indicates the popup is a tree. |
+| `"grid"` | Indicates the popup is a grid. |
+| `"dialog"` | Indicates the popup is a dialog. |
+
+### `aria-hidden`
+
+[none](../foundations/none.md) or [bool](../foundations/bool.md)
+
+Indicates whether the element is exposed to an accessibility API. See related aria-disabled.
+
+### `aria-invalid`
+
+[bool](../foundations/bool.md) or [str](../foundations/str.md)
+
+Indicates the entered value does not conform to the format expected by the application. See related aria-errormessage.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"grammar"` | A grammatical error was detected. |
+| `"spelling"` | A spelling error was detected. |
+
+### `aria-keyshortcuts`
+
+[str](../foundations/str.md)
+
+Indicates keyboard shortcuts that an author has implemented to activate or give focus to an element.
+
+### `aria-label`
+
+[str](../foundations/str.md)
+
+Defines a string value that labels the current element. See related aria-labelledby.
+
+### `aria-labelledby`
+
+[str](../foundations/str.md) or [array](../foundations/array.md)
+
+Identifies the element (or elements) that labels the current element. See related aria-describedby.
+
+### `aria-level`
+
+[int](../foundations/int.md)
+
+Defines the hierarchical level of an element within a structure.
+
+### `aria-live`
+
+[str](../foundations/str.md)
+
+Indicates that an element will be updated, and describes the types of updates the user agents, assistive technologies, and user can expect from the live region.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"assertive"` | Indicates that updates to the region have the highest priority and should be presented the user immediately. |
+| `"off"` | Indicates that updates to the region should not be presented to the user unless the used is currently focused on that region. |
+| `"polite"` | Indicates that updates to the region should be presented at the next graceful opportunity, such as at the end of speaking the current sentence or when the user pauses typing. |
+
+### `aria-modal`
+
+[bool](../foundations/bool.md)
+
+Indicates whether an element is modal when displayed.
+
+### `aria-multiline`
+
+[bool](../foundations/bool.md)
+
+Indicates whether a text box accepts multiple lines of input or only a single line.
+
+### `aria-multiselectable`
+
+[bool](../foundations/bool.md)
+
+Indicates that the user may select more than one item from the current selectable descendants.
+
+### `aria-orientation`
+
+[str](../foundations/str.md)
+
+Indicates whether the element’s orientation is horizontal, vertical, or unknown/ambiguous.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"horizontal"` | The element is oriented horizontally. |
+| `"undefined"` | The element’s orientation is unknown/ambiguous. |
+| `"vertical"` | The element is oriented vertically. |
+
+### `aria-owns`
+
+[str](../foundations/str.md) or [array](../foundations/array.md)
+
+Identifies an element (or elements) in order to define a visual, functional, or contextual parent/child relationship between DOM elements where the DOM hierarchy cannot be used to represent the relationship. See related aria-controls.
+
+### `aria-placeholder`
+
+[str](../foundations/str.md)
+
+Defines a short hint (a word or short phrase) intended to aid the user with data entry when the control has no value. A hint could be a sample value or a brief description of the expected format.
+
+### `aria-posinset`
+
+[int](../foundations/int.md)
+
+Defines an element’s number or position in the current set of listitems or treeitems. Not required if all elements in the set are present in the DOM. See related aria-setsize.
+
+### `aria-pressed`
+
+[bool](../foundations/bool.md) or [str](../foundations/str.md)
+
+Indicates the current “pressed” state of toggle buttons. See related aria-checked and aria-selected.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"mixed"` | An intermediate value between true and false. |
+
+### `aria-readonly`
+
+[bool](../foundations/bool.md)
+
+Indicates that the element is not editable, but is otherwise operable. See related aria-disabled.
+
+### `aria-relevant`
+
+[str](../foundations/str.md) or [array](../foundations/array.md)
+
+Indicates what notifications the user agent will trigger when the accessibility tree within a live region is modified. See related aria-atomic.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"additions"` | Element nodes are added to the accessibility tree within the live region. |
+| `"additions text"` | Equivalent to the combination of values, “additions text”. |
+| `"all"` | Equivalent to the combination of all values, “additions removals text”. |
+| `"removals"` | Text content, a text alternative, or an element node within the live region is removed from the accessibility tree. |
+| `"text"` | Text content or a text alternative is added to any descendant in the accessibility tree of the live region. |
+
+### `aria-required`
+
+[bool](../foundations/bool.md)
+
+Indicates that user input is required on the element before a form may be submitted.
+
+### `aria-roledescription`
+
+[str](../foundations/str.md)
+
+Defines a human-readable, author-localized description for the role of an element.
+
+### `aria-rowcount`
+
+[int](../foundations/int.md)
+
+Defines the total number of rows in a table, grid, or treegrid. See related aria-rowindex.
+
+### `aria-rowindex`
+
+[int](../foundations/int.md)
+
+Defines an element’s row index or position with respect to the total number of rows within a table, grid, or treegrid. See related aria-rowcount and aria-rowspan.
+
+### `aria-rowspan`
+
+[int](../foundations/int.md)
+
+Defines the number of rows spanned by a cell or gridcell within a table, grid, or treegrid. See related aria-rowindex and aria-colspan.
+
+### `aria-selected`
+
+[none](../foundations/none.md) or [bool](../foundations/bool.md)
+
+Indicates the current “selected” state of various widgets. See related aria-checked and aria-pressed.
+
+### `aria-setsize`
+
+[int](../foundations/int.md)
+
+Defines the number of items in the current set of listitems or treeitems. Not required if all elements in the set are present in the DOM. See related aria-posinset.
+
+### `aria-sort`
+
+[none](../foundations/none.md) or [str](../foundations/str.md)
+
+Indicates if items in a table or grid are sorted in ascending or descending order.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"ascending"` | Items are sorted in ascending order by this column. |
+| `"descending"` | Items are sorted in descending order by this column. |
+| `"other"` | A sort algorithm other than ascending or descending has been applied. |
+
+### `aria-valuemax`
+
+[float](../foundations/float.md)
+
+Defines the maximum allowed value for a range widget.
+
+### `aria-valuemin`
+
+[float](../foundations/float.md)
+
+Defines the minimum allowed value for a range widget.
+
+### `aria-valuenow`
+
+[float](../foundations/float.md)
+
+Defines the current value for a range widget. See related aria-valuetext.
+
+### `aria-valuetext`
+
+[str](../foundations/str.md)
+
+Defines the human readable text alternative of aria-valuenow for a range widget.
+
+### `autocapitalize`
+
+[none](../foundations/none.md) or [bool](../foundations/bool.md) or [str](../foundations/str.md)
+
+Recommended autocapitalization behavior (for supported input methods).
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"sentences"` |  |
+| `"words"` |  |
+| `"characters"` |  |
+
+### `autocorrect`
+
+[bool](../foundations/bool.md)
+
+Recommended autocorrection behavior (for supported input methods).
+
+### `autofocus`
+
+[bool](../foundations/bool.md)
+
+Automatically focus the element when the page is loaded.
+
+### `class`
+
+[str](../foundations/str.md) or [array](../foundations/array.md)
+
+Classes to which the element belongs.
+
+### `contenteditable`
+
+[bool](../foundations/bool.md) or [str](../foundations/str.md)
+
+Whether the element is editable.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"plaintext-only"` |  |
+
+### `dir`
+
+[auto](../foundations/auto.md) or [direction](../layout/direction.md)
+
+The text directionality of the element.
+
+### `draggable`
+
+[bool](../foundations/bool.md)
+
+Whether the element is draggable.
+
+### `enterkeyhint`
+
+[str](../foundations/str.md)
+
+Hint for selecting an enter key action.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"enter"` |  |
+| `"done"` |  |
+| `"go"` |  |
+| `"next"` |  |
+| `"previous"` |  |
+| `"search"` |  |
+| `"send"` |  |
+
+### `hidden`
+
+[bool](../foundations/bool.md) or [str](../foundations/str.md)
+
+Whether the element is relevant.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"until-found"` |  |
+
+### `id`
+
+[str](../foundations/str.md)
+
+The element’s ID.
+
+### `inert`
+
+[bool](../foundations/bool.md)
+
+Whether the element is inert.
+
+### `inputmode`
+
+[none](../foundations/none.md) or [str](../foundations/str.md)
+
+Hint for selecting an input modality.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"text"` |  |
+| `"tel"` |  |
+| `"email"` |  |
+| `"url"` |  |
+| `"numeric"` |  |
+| `"decimal"` |  |
+| `"search"` |  |
+
+### `is`
+
+[str](../foundations/str.md)
+
+Creates a customized built-in element.
+
+### `itemid`
+
+[str](../foundations/str.md)
+
+Global identifier for a microdata item.
+
+### `itemprop`
+
+[str](../foundations/str.md) or [array](../foundations/array.md)
+
+Property names of a microdata item.
+
+### `itemref`
+
+[str](../foundations/str.md) or [array](../foundations/array.md)
+
+Referenced elements.
+
+### `itemscope`
+
+[bool](../foundations/bool.md)
+
+Introduces a microdata item.
+
+### `itemtype`
+
+[str](../foundations/str.md) or [array](../foundations/array.md)
+
+Item types of a microdata item.
+
+### `lang`
+
+[none](../foundations/none.md) or [str](../foundations/str.md)
+
+Language of the element.
+
+### `nonce`
+
+[str](../foundations/str.md)
+
+Cryptographic nonce used in Content Security Policy checks.
+
+### `popover`
+
+[auto](../foundations/auto.md) or [str](../foundations/str.md)
+
+Makes the element a popover element.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"manual"` |  |
+
+### `role`
+
+[none](../foundations/none.md) or [str](../foundations/str.md)
+
+An ARIA role.
+
+| **Variant** | **Details** |
+| --- | --- |
+| `"alert"` | A type of live region with important, and usually time-sensitive, information. See related alertdialog and status. |
+| `"alertdialog"` | A type of dialog that contains an alert message, where initial focus goes to an element within the dialog. See related alert and dialog. |
+| `"application"` | A structure containing one or more focusable elements requiring user input, such as keyboard or gesture events, that do not follow a standard interaction pattern supported by a widget role. |
+| `"article"` | A section of a page that consists of a composition that forms an independent part of a document, page, or site. |
+| `"banner"` | A region that contains mostly site-oriented content, rather than page-specific content. |
+| `"button"` | An input that allows for user-triggered actions when clicked or pressed. See related link. |
+| `"cell"` | A cell in a tabular container. See related gridcell. |
+| `"checkbox"` | A checkable input that has three possible values: true, false, or mixed. |
+| `"columnheader"` | A cell containing header information for a column. |
+| `"combobox"` | A composite widget containing a single-line textbox and another element, such as a listbox or grid, that can dynamically pop up to help the user set the value of the textbox. |
+| `"command"` | A form of widget that performs an action but does not receive input data. |
+| `"complementary"` | A supporting section of the document, designed to be complementary to the main content at a similar level in the DOM hierarchy, but remains meaningful when separated from the main content. |
+| `"composite"` | A widget that may contain navigable descendants or owned children. |
+| `"contentinfo"` | A large perceivable region that contains information about the parent document. |
+| `"definition"` | A definition of a term or concept. See related term. |
+| `"dialog"` | A dialog is a descendant window of the primary window of a web application. For HTML pages, the primary application window is the entire web document, i.e., the body element. |
+| `"directory"` | A list of references to members of a group, such as a static table of contents. |
+| `"document"` | An element containing content that assistive technology users may want to browse in a reading mode. |
+| `"feed"` | A scrollable list of articles where scrolling may cause articles to be added to or removed from either end of the list. |
+| `"figure"` | A perceivable section of content that typically contains a graphical document, images, code snippets, or example text. The parts of a figure MAY be user-navigable. |
+| `"form"` | A landmark region that contains a collection of items and objects that, as a whole, combine to create a form. See related search. |
+| `"grid"` | A composite widget containing a collection of one or more rows with one or more cells where some or all cells in the grid are focusable by using methods of two-dimensional navigation, such as directional arrow keys. |
+| `"gridcell"` | A cell in a grid or treegrid. |
+| `"group"` | A set of user interface objects which are not intended to be included in a page summary or table of contents by assistive technologies. |
+| `"heading"` | A heading for a section of the page. |
+| `"img"` | A container for a collection of elements that form an image. |
+| `"input"` | A generic type of widget that allows user input. |
+| `"landmark"` | A perceivable section containing content that is relevant to a specific, author-specified purpose and sufficiently important that users will likely want to be able to navigate to the section easily and to have it listed in a summary of the page. Such a page summary could be generated dynamically by a user agent or assistive technology. |
+| `"link"` | An interactive reference to an internal or external resource that, when activated, causes the user agent to navigate to that resource. See related button. |
+| `"list"` | A section containing listitem elements. See related listbox. |
+| `"listbox"` | A widget that allows the user to select one or more items from a list of choices. See related combobox and list. |
+| `"listitem"` | A single item in a list or directory. |
+| `"log"` | A type of live region where new information is added in meaningful order and old information may disappear. See related marquee. |
+| `"main"` | The main content of a document. |
+| `"marquee"` | A type of live region where non-essential information changes frequently. See related log. |
+| `"math"` | Content that represents a mathematical expression. |
+| `"menu"` | A type of widget that offers a list of choices to the user. |
+| `"menubar"` | A presentation of menu that usually remains visible and is usually presented horizontally. |
+| `"menuitem"` | An option in a set of choices contained by a menu or menubar. |
+| `"menuitemcheckbox"` | A menuitem with a checkable state whose possible values are true, false, or mixed. |
+| `"menuitemradio"` | A checkable menuitem in a set of elements with the same role, only one of which can be checked at a time. |
+| `"navigation"` | A collection of navigational elements (usually links) for navigating the document or related documents. |
+| `"note"` | A section whose content is parenthetic or ancillary to the main content of the resource. |
+| `"option"` | A selectable item in a select list. |
+| `"presentation"` | An element whose implicit native role semantics will not be mapped to the accessibility API. See synonym none. |
+| `"progressbar"` | An element that displays the progress status for tasks that take a long time. |
+| `"radio"` | A checkable input in a group of elements with the same role, only one of which can be checked at a time. |
+| `"radiogroup"` | A group of radio buttons. |
+| `"range"` | An input representing a range of values that can be set by the user. |
+| `"region"` | A perceivable section containing content that is relevant to a specific, author-specified purpose and sufficiently important that users will likely want to be able to navigate to the section easily and to have it listed in a summary of the page. Such a page summary could be generated dynamically by a user agent or assistive technology. |
+| `"roletype"` | The base role from which all other roles in this taxonomy inherit. |
+| `"row"` | A row of cells in a tabular container. |
+| `"rowgroup"` | A structure containing one or more row elements in a tabular container. |
+| `"rowheader"` | A cell containing header information for a row in a grid. |
+| `"scrollbar"` | A graphical object that controls the scrolling of content within a viewing area, regardless of whether the content is fully displayed within the viewing area. |
+| `"search"` | A landmark region that contains a collection of items and objects that, as a whole, combine to create a search facility. See related form and searchbox. |
+| `"searchbox"` | A type of textbox intended for specifying search criteria. See related textbox and search. |
+| `"section"` | A renderable structural containment unit in a document or application. |
+| `"sectionhead"` | A structure that labels or summarizes the topic of its related section. |
+| `"select"` | A form widget that allows the user to make selections from a set of choices. |
+| `"separator"` | A divider that separates and distinguishes sections of content or groups of menuitems. |
+| `"slider"` | A user input where the user selects a value from within a given range. |
+| `"spinbutton"` | A form of range that expects the user to select from among discrete choices. |
+| `"status"` | A type of live region whose content is advisory information for the user but is not important enough to justify an alert, often but not necessarily presented as a status bar. |
+| `"structure"` | A document structural element. |
+| `"switch"` | A type of checkbox that represents on/off values, as opposed to checked/unchecked values. See related checkbox. |
+| `"tab"` | A grouping label providing a mechanism for selecting the tab content that is to be rendered to the user. |
+| `"table"` | A section containing data arranged in rows and columns. See related grid. |
+| `"tablist"` | A list of tab elements, which are references to tabpanel elements. |
+| `"tabpanel"` | A container for the resources associated with a tab, where each tab is contained in a tablist. |
+| `"term"` | A word or phrase with a corresponding definition. See related definition. |
+| `"textbox"` | A type of input that allows free-form text as its value. |
+| `"timer"` | A type of live region containing a numerical counter which indicates an amount of elapsed time from a start point, or the time remaining until an end point. |
+| `"toolbar"` | A collection of commonly used function buttons or controls represented in compact visual form. |
+| `"tooltip"` | A contextual popup that displays a description for an element. |
+| `"tree"` | A type of list that may contain sub-level nested groups that can be collapsed and expanded. |
+| `"treegrid"` | A grid whose rows can be expanded and collapsed in the same manner as for a tree. |
+| `"treeitem"` | An option item of a tree. This is an element within a tree that may be expanded or collapsed if it contains a sub-level group of tree item elements. |
+| `"widget"` | An interactive component of a graphical user interface (GUI). |
+| `"window"` | A browser or application window. |
+
+### `slot`
+
+[str](../foundations/str.md)
+
+The element’s desired slot.
+
+### `spellcheck`
+
+[bool](../foundations/bool.md)
+
+Whether the element is to have its spelling and grammar checked.
+
+### `style`
+
+[str](../foundations/str.md)
+
+Presentational and formatting instructions.
+
+### `tabindex`
+
+[int](../foundations/int.md)
+
+Whether the element is focusable and sequentially focusable, and the relative order of the element for the purposes of sequential focus navigation.
+
+### `title`
+
+[str](../foundations/str.md)
+
+Advisory information for the element.
+
+### `translate`
+
+[bool](../foundations/bool.md)
+
+Whether the element is to be translated when the page is localized.
+
+### `writingsuggestions`
+
+[bool](../foundations/bool.md)
+
+Whether the element can offer writing suggestions or not.

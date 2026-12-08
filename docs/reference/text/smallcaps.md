@@ -23,7 +23,7 @@ In the future, this function will support synthesizing smallcaps from normal let
 
 ## Smallcaps headings
 
-You can use a [show rule](/docs/reference/styling/#show-rules) to apply smallcaps formatting to all your headings. In the example below, we also center-align our headings and disable the standard bold font.
+You can use a [show rule](../styling.md#show-rules) to apply smallcaps formatting to all your headings. In the example below, we also center-align our headings and disable the standard bold font.
 
 ```typst
 #set par(justify: true)
@@ -39,22 +39,32 @@ You can use a [show rule](/docs/reference/styling/#show-rules) to apply smallcap
 #lorem(40)
 ```
 
+## Parameters
+
 ```typst
-#smallcaps(
+smallcaps(
   all: bool,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+### `all`
 
-- all:
-  - description: Whether to turn uppercase letters into small capitals as well. Unless overridden by a show rule, this enables the `c2sc` OpenType feature. ```typst #smallcaps(all: true)[UNICEF] is an agency of #smallcaps(all: true)[UN]. ```
-  - type: bool
-  - default: false
-- body:
-  - description: The content to display in small capitals.
-  - type: content
-  - default: None
+[bool](../foundations/bool.md)
 
+Default: false
 
+Whether to turn uppercase letters into small capitals as well.
+
+Unless overridden by a show rule, this enables the `c2sc` OpenType feature.
+
+```typst
+#smallcaps(all: true)[UNICEF] is an
+agency of #smallcaps(all: true)[UN].
+```
+
+### `body`
+
+[content](../foundations/content.md)
+
+The content to display in small capitals.

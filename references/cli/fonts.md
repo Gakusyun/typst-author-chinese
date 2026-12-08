@@ -13,7 +13,7 @@ typst fonts [OPTIONS]
 | `--font-path <DIR>` | 额外字体搜索目录 [env: TYPST_FONT_PATHS=] |
 | `--ignore-system-fonts` | 不搜索系统字体 |
 | `--ignore-embedded-fonts` | 不使用内嵌字体 |
-| `--variants` | 同时列出每个字体的样式变体（粗体、斜体等） |
+| `--variants` | 同时列出样式变体、字体文件路径；可变字体还会显示 variation 轴 |
 
 ## 常用示例
 

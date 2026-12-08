@@ -25,7 +25,7 @@ typst update [OPTIONS] [VERSION]
 typst update
 
 # 安装指定版本
-typst update 0.12.0
+typst update 0.15.1
 
 # 降级（需要 --force）
 typst update 0.11.0 --force

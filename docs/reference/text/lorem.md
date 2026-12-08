@@ -16,17 +16,14 @@ This function yields a Latin-like _Lorem Ipsum_ blind text with the given number
 #lorem(15)
 ```
 
-```typst
-#lorem(
-  words
-) -> str
-```
-
 ## Parameters
 
-- words:
-  - description: The length of the blind text in words.
-  - type: int
-  - default: None
+```typst
+lorem(words: int) -> str
+```
 
+### `words`
 
+[int](../foundations/int.md)
+
+The length of the blind text in words.

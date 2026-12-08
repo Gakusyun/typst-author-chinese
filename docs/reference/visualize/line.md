@@ -17,37 +17,67 @@ A line from one point to another.
 )
 ```
 
+## Parameters
+
 ```typst
-#line(
+line(
   start: array,
   end: none | array,
   length: relative,
   angle: angle,
-  stroke: length | color | gradient | stroke | tiling | dictionary
+  stroke: length | color | gradient | stroke | tiling | dictionary,
 ) -> content
 ```
 
-## Parameters
+### `start`
 
-- start:
-  - description: The start point of the line. Must be an array of exactly two relative lengths.
-  - type: array
-  - default: (0 % + 0pt, 0 % + 0pt)
-- end:
-  - description: The point where the line ends.
-  - type: none | array
-  - default: none
-- length:
-  - description: The line\'s length. This is only respected if `end` is `none`.
-  - type: relative
-  - default: 0 % + 30pt
-- angle:
-  - description: The angle at which the line points away from the origin. This is only respected if `end` is `none`.
-  - type: angle
-  - default: 0deg
-- stroke:
-  - description: How to [stroke](/docs/reference/visualize/stroke/) the line. ```typst #set line(length: 100%) #stack(  spacing: 1em,  line(stroke: 2pt + red),  line(stroke: (paint: blue, thickness: 4pt, cap: "round")),  line(stroke: (paint: blue, thickness: 1pt, dash: "dashed")),  line(stroke: (paint: blue, thickness: 1pt, dash: ("dot", 2pt, 4pt, 2pt))), ) ```
-  - type: length | color | gradient | stroke | tiling | dictionary
-  - default: 1pt + black
+[array](../foundations/array.md)
 
+Default: (0% + 0pt, 0% + 0pt)
 
+The start point of the line.
+
+Must be an array of exactly two relative lengths.
+
+### `end`
+
+[none](../foundations/none.md) or [array](../foundations/array.md)
+
+Default: none
+
+The point where the line ends.
+
+### `length`
+
+[relative](../layout/relative.md)
+
+Default: 0% + 30pt
+
+The line’s length. This is only respected if `end` is `none`.
+
+### `angle`
+
+[angle](../layout/angle.md)
+
+Default: 0deg
+
+The angle at which the line points away from the origin. This is only respected if `end` is `none`.
+
+### `stroke`
+
+[length](../layout/length.md) or [color](color.md) or [gradient](gradient.md) or [stroke](stroke.md) or [tiling](tiling.md) or [dictionary](../foundations/dictionary.md)
+
+Default: 1pt + black
+
+How to [stroke](stroke.md) the line.
+
+```typst
+#set line(length: 100%)
+#stack(
+  spacing: 1em,
+  line(stroke: 2pt + red),
+  line(stroke: (paint: blue, thickness: 4pt, cap: "round")),
+  line(stroke: (paint: blue, thickness: 1pt, dash: "dashed")),
+  line(stroke: (paint: blue, thickness: 1pt, dash: ("dot", 2pt, 4pt, 2pt))),
+)
+```

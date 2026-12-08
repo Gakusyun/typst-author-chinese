@@ -4,8 +4,8 @@ An angle describing a rotation.
 
 Typst supports the following angular units:
 
-- Degrees: `180deg`
-- Radians: `3.14rad`
+-   Degrees: `180deg`
+-   Radians: `3.14rad`
 
 ## Example
 
@@ -13,15 +13,20 @@ Typst supports the following angular units:
 #rotate(10deg)[Hello there!]
 ```
 
+## Definitions
 
-## Methods
-
-## angle.rad
+### `angle.rad`
 
 Converts this angle to radians.
 
-## angle.deg
+```typst
+angle.rad() -> float
+```
+
+### `angle.deg`
 
 Converts this angle to degrees.
 
-
+```typst
+angle.deg() -> float
+```

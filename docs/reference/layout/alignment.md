@@ -4,16 +4,16 @@ Where to align something along an axis.
 
 Possible values are:
 
-- `start`: Aligns at the [start](/docs/reference/layout/direction/#definitions-start) of the [text direction](/docs/reference/text/text/#parameters-dir).
-- `end`: Aligns at the [end](/docs/reference/layout/direction/#definitions-end) of the [text direction](/docs/reference/text/text/#parameters-dir).
-- `left`: Align at the left.
-- `center`: Aligns in the middle, horizontally.
-- `right`: Aligns at the right.
-- `top`: Aligns at the top.
-- `horizon`: Aligns in the middle, vertically.
-- `bottom`: Align at the bottom.
+-   `start`: Aligns at the [start](direction.md#definitions-start) of the [text direction](../text/text.md#parameters-dir).
+-   `end`: Aligns at the [end](direction.md#definitions-end) of the [text direction](../text/text.md#parameters-dir).
+-   `left`: Align at the left.
+-   `center`: Aligns in the middle, horizontally.
+-   `right`: Aligns at the right.
+-   `top`: Aligns at the top.
+-   `horizon`: Aligns in the middle, vertically.
+-   `bottom`: Align at the bottom.
 
-These values are available globally and also in the alignment type's scope, so you can write either of the following two:
+These values are available globally and also in the alignment type’s scope, so you can write either of the following two:
 
 ```typst
 #align(center)[Hi]
@@ -31,7 +31,7 @@ To align along both axes at the same time, add the two alignments using the `+` 
 
 ## Fields
 
-The `x` and `y` fields hold the alignment's horizontal and vertical components, respectively (as yet another `alignment`). They may be `none`.
+The `x` and `y` fields hold the alignment’s horizontal and vertical components, respectively (as yet another `alignment`). They may be `none`.
 
 ```typst
 #(top + right).x \
@@ -39,23 +39,26 @@ The `x` and `y` fields hold the alignment's horizontal and vertical components, 
 #left.y (none)
 ```
 
+## Definitions
 
-## Methods
-
-## alignment.axis
+### `alignment.axis`
 
 The axis this alignment belongs to.
 
-- `"horizontal"` for `start`, `left`, `center`, `right`, and `end`
-- `"vertical"` for `top`, `horizon`, and `bottom`
-- `none` for 2-dimensional alignments
+-   `"horizontal"` for `start`, `left`, `center`, `right`, and `end`
+-   `"vertical"` for `top`, `horizon`, and `bottom`
+-   `none` for 2-dimensional alignments
 
 ```typst
 #left.axis() \
 #bottom.axis()
 ```
 
-## alignment.inv
+```typst
+alignment.axis() -> none | str
+```
+
+### `alignment.inv`
 
 The inverse alignment.
 
@@ -66,4 +69,6 @@ The inverse alignment.
 #(left + bottom).inv()
 ```
 
-
+```typst
+alignment.inv() -> alignment
+```

@@ -8,23 +8,20 @@ Arguments are displayed to the user (not rendered in the document) as strings, c
 
 ## Example
 
-The code below produces the error `panicked with: "this is wrong"`.
+The code below produces the error `panicked with: this is wrong`.
 
 ```typst
 #panic("this is wrong")
 ```
 
-```typst
-#panic(
-  values
-) -> 
-```
-
 ## Parameters
 
-- values:
-  - description: The values to panic with and display to the user.
-  - type: any
-  - default: None
+```typst
+panic(values: any)
+```
 
+### `values`
 
+any
+
+The values to panic with and display to the user.

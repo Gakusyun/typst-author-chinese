@@ -4,7 +4,9 @@ Module for calculations and processing of numeric values.
 
 These definitions are part of the `calc` module and not imported by default. In addition to the functions listed below, the `calc` module also defines the constants `pi`, `tau`, `e`, and `inf`.
 
-# calc.abs
+## Functions
+
+### `calc.abs`
 
 Calculates the absolute value of a numeric value.
 
@@ -16,19 +18,16 @@ Calculates the absolute value of a numeric value.
 ```
 
 ```typst
-#calc.abs(
-  value
-) -> any
+calc.abs(value: int | float | length | angle | ratio | fraction | decimal) -> any
 ```
 
-## Parameters
+#### `value`
 
-- value:
-  - description: The value whose absolute value to calculate.
-  - type: int | float | length | angle | ratio | fraction | decimal
-  - default: None
+[int](int.md) or [float](float.md) or [length](../layout/length.md) or [angle](../layout/angle.md) or [ratio](../layout/ratio.md) or [fraction](../layout/fraction.md) or [decimal](decimal.md)
 
-# calc.pow
+The value whose absolute value to calculate.
+
+### `calc.pow`
 
 Raises a value to some exponent.
 
@@ -38,45 +37,45 @@ Raises a value to some exponent.
 ```
 
 ```typst
-#calc.pow(
-  base,
-  exponent
-) -> int float decimal
+calc.pow(
+  base: int | float | decimal,
+  exponent: int | float,
+) -> int | float | decimal
 ```
 
-## Parameters
+#### `base`
 
-- base:
-  - description: The base of the power. If this is a [`decimal`](/docs/reference/foundations/decimal/), the exponent can only be an [integer](/docs/reference/foundations/int/).
-  - type: int | float | decimal
-  - default: None
-- exponent:
-  - description: The exponent of the power.
-  - type: int | float
-  - default: None
+[int](int.md) or [float](float.md) or [decimal](decimal.md)
 
-# calc.exp
+The base of the power.
 
-Raises a value to some exponent of e.
+If this is a [`decimal`](decimal.md), the exponent can only be an [integer](int.md).
+
+#### `exponent`
+
+[int](int.md) or [float](float.md)
+
+The exponent of the power.
+
+### `calc.exp`
+
+Raises a value to some exponent of 𝑒.
 
 ```typst
 #calc.exp(1)
 ```
 
 ```typst
-#calc.exp(
-  exponent
-) -> float
+calc.exp(exponent: int | float) -> float
 ```
 
-## Parameters
+#### `exponent`
 
-- exponent:
-  - description: The exponent of the power.
-  - type: int | float
-  - default: None
+[int](int.md) or [float](float.md)
 
-# calc.sqrt
+The exponent of the power.
+
+### `calc.sqrt`
 
 Calculates the square root of a number.
 
@@ -86,23 +85,20 @@ Calculates the square root of a number.
 ```
 
 ```typst
-#calc.sqrt(
-  value
-) -> float
+calc.sqrt(value: int | float) -> float
 ```
 
-## Parameters
+#### `value`
 
-- value:
-  - description: The number whose square root to calculate. Must be non-negative.
-  - type: int | float
-  - default: None
+[int](int.md) or [float](float.md)
 
-# calc.root
+The number whose square root to calculate. Must be non-negative.
 
-Calculates the real nth root of a number.
+### `calc.root`
 
-If the number is negative, then n must be odd.
+Calculates the real 𝑛th root of a number.
+
+If the number is negative, then 𝑛 must be odd.
 
 ```typst
 #calc.root(16.0, 4) \
@@ -110,24 +106,25 @@ If the number is negative, then n must be odd.
 ```
 
 ```typst
-#calc.root(
-  radicand,
-  index
+calc.root(
+  radicand: float,
+  index: int,
 ) -> float
 ```
 
-## Parameters
+#### `radicand`
 
-- radicand:
-  - description: The expression to take the root of.
-  - type: float
-  - default: None
-- index:
-  - description: Which root of the radicand to take.
-  - type: int
-  - default: None
+[float](float.md)
 
-# calc.sin
+The expression to take the root of.
+
+#### `index`
+
+[int](int.md)
+
+The value of 𝑛.
+
+### `calc.sin`
 
 Calculates the sine of an angle.
 
@@ -139,19 +136,16 @@ When called with an integer or a float, they will be interpreted as radians.
 ```
 
 ```typst
-#calc.sin(
-  angle
-) -> float
+calc.sin(angle: int | float | angle) -> float
 ```
 
-## Parameters
+#### `angle`
 
-- angle:
-  - description: The angle whose sine to calculate.
-  - type: int | float | angle
-  - default: None
+[int](int.md) or [float](float.md) or [angle](../layout/angle.md)
 
-# calc.cos
+The angle whose sine to calculate.
+
+### `calc.cos`
 
 Calculates the cosine of an angle.
 
@@ -163,19 +157,16 @@ When called with an integer or a float, they will be interpreted as radians.
 ```
 
 ```typst
-#calc.cos(
-  angle
-) -> float
+calc.cos(angle: int | float | angle) -> float
 ```
 
-## Parameters
+#### `angle`
 
-- angle:
-  - description: The angle whose cosine to calculate.
-  - type: int | float | angle
-  - default: None
+[int](int.md) or [float](float.md) or [angle](../layout/angle.md)
 
-# calc.tan
+The angle whose cosine to calculate.
+
+### `calc.tan`
 
 Calculates the tangent of an angle.
 
@@ -187,19 +178,16 @@ When called with an integer or a float, they will be interpreted as radians.
 ```
 
 ```typst
-#calc.tan(
-  angle
-) -> float
+calc.tan(angle: int | float | angle) -> float
 ```
 
-## Parameters
+#### `angle`
 
-- angle:
-  - description: The angle whose tangent to calculate.
-  - type: int | float | angle
-  - default: None
+[int](int.md) or [float](float.md) or [angle](../layout/angle.md)
 
-# calc.asin
+The angle whose tangent to calculate.
+
+### `calc.asin`
 
 Calculates the arcsine of a number.
 
@@ -209,19 +197,16 @@ Calculates the arcsine of a number.
 ```
 
 ```typst
-#calc.asin(
-  value
-) -> angle
+calc.asin(value: int | float) -> angle
 ```
 
-## Parameters
+#### `value`
 
-- value:
-  - description: The number whose arcsine to calculate. Must be between -1 and 1.
-  - type: int | float
-  - default: None
+[int](int.md) or [float](float.md)
 
-# calc.acos
+The number whose arcsine to calculate. Must be between −1 and 1.
+
+### `calc.acos`
 
 Calculates the arccosine of a number.
 
@@ -231,19 +216,16 @@ Calculates the arccosine of a number.
 ```
 
 ```typst
-#calc.acos(
-  value
-) -> angle
+calc.acos(value: int | float) -> angle
 ```
 
-## Parameters
+#### `value`
 
-- value:
-  - description: The number whose arccosine to calculate. Must be between -1 and 1.
-  - type: int | float
-  - default: None
+[int](int.md) or [float](float.md)
 
-# calc.atan
+The number whose arccosine to calculate. Must be between −1 and 1.
+
+### `calc.atan`
 
 Calculates the arctangent of a number.
 
@@ -253,23 +235,24 @@ Calculates the arctangent of a number.
 ```
 
 ```typst
-#calc.atan(
-  value
-) -> angle
+calc.atan(value: int | float) -> angle
 ```
 
-## Parameters
+#### `value`
 
-- value:
-  - description: The number whose arctangent to calculate.
-  - type: int | float
-  - default: None
+[int](int.md) or [float](float.md)
 
-# calc.atan2
+The number whose arctangent to calculate.
+
+### `calc.atan2`
 
 Calculates the four-quadrant arctangent of a coordinate.
 
-The arguments are `(x, y)`, not `(y, x)`.
+The four-quadrant arctangent of (𝑥,𝑦) is defined as the argument of the complex number 𝑥+𝑖𝑦.
+
+Returns an [`angle`](../layout/angle.md) between `-180deg` and `180deg`.
+
+Note that this function accepts (𝑥,𝑦), not (𝑦,𝑥).
 
 ```typst
 #calc.atan2(1, 1) \
@@ -277,26 +260,31 @@ The arguments are `(x, y)`, not `(y, x)`.
 ```
 
 ```typst
-#calc.atan2(
-  x,
-  y
+calc.atan2(
+  x: int | float,
+  y: int | float,
 ) -> angle
 ```
 
-## Parameters
+#### `x`
 
-- x:
-  - description: The X coordinate.
-  - type: int | float
-  - default: None
-- y:
-  - description: The Y coordinate.
-  - type: int | float
-  - default: None
+[int](int.md) or [float](float.md)
 
-# calc.sinh
+The 𝑥 coordinate.
+
+#### `y`
+
+[int](int.md) or [float](float.md)
+
+The 𝑦 coordinate.
+
+### `calc.sinh`
 
 Calculates the hyperbolic sine of a hyperbolic angle.
+
+The hyperbolic sine of 𝑥 is defined as follows:
+
+𝑒𝑥−𝑒−𝑥2
 
 ```typst
 #calc.sinh(0) \
@@ -304,21 +292,22 @@ Calculates the hyperbolic sine of a hyperbolic angle.
 ```
 
 ```typst
-#calc.sinh(
-  value
-) -> float
+calc.sinh(value: float) -> float
 ```
 
-## Parameters
+#### `value`
 
-- value:
-  - description: The hyperbolic angle whose hyperbolic sine to calculate.
-  - type: float
-  - default: None
+[float](float.md)
 
-# calc.cosh
+The hyperbolic angle whose hyperbolic sine to calculate.
+
+### `calc.cosh`
 
 Calculates the hyperbolic cosine of a hyperbolic angle.
+
+The hyperbolic cosine of 𝑥 is defined as follows:
+
+𝑒𝑥+𝑒−𝑥2
 
 ```typst
 #calc.cosh(0) \
@@ -326,21 +315,22 @@ Calculates the hyperbolic cosine of a hyperbolic angle.
 ```
 
 ```typst
-#calc.cosh(
-  value
-) -> float
+calc.cosh(value: float) -> float
 ```
 
-## Parameters
+#### `value`
 
-- value:
-  - description: The hyperbolic angle whose hyperbolic cosine to calculate.
-  - type: float
-  - default: None
+[float](float.md)
 
-# calc.tanh
+The hyperbolic angle whose hyperbolic cosine to calculate.
+
+### `calc.tanh`
 
 Calculates the hyperbolic tangent of a hyperbolic angle.
+
+The hyperbolic tangent of 𝑥 is defined as follows:
+
+𝑒𝑥−𝑒−𝑥𝑒𝑥+𝑒−𝑥
 
 ```typst
 #calc.tanh(0) \
@@ -348,47 +338,116 @@ Calculates the hyperbolic tangent of a hyperbolic angle.
 ```
 
 ```typst
-#calc.tanh(
-  value
-) -> float
+calc.tanh(value: float) -> float
 ```
 
-## Parameters
+#### `value`
 
-- value:
-  - description: The hyperbolic angle whose hyperbolic tangent to calculate.
-  - type: float
-  - default: None
+[float](float.md)
 
-# calc.log
+The hyperbolic angle whose hyperbolic tangent to calculate.
+
+### `calc.asinh`
+
+Calculates the inverse hyperbolic sine of a number.
+
+The inverse hyperbolic sine of 𝑥 is defined as follows:
+
+ln(𝑥+𝑥2+1)
+
+```typst
+#calc.asinh(0) \
+#calc.asinh(1)
+```
+
+```typst
+calc.asinh(value: float) -> float
+```
+
+#### `value`
+
+[float](float.md)
+
+The number whose inverse hyperbolic sine to calculate.
+
+### `calc.acosh`
+
+Calculates the inverse hyperbolic cosine of a number.
+
+The inverse hyperbolic cosine of 𝑥 is defined as follows:
+
+ln(𝑥+𝑥2−1)
+
+```typst
+#calc.acosh(1) \
+#calc.acosh(2.5)
+```
+
+```typst
+calc.acosh(value: float) -> float
+```
+
+#### `value`
+
+[float](float.md)
+
+The number whose inverse hyperbolic cosine to calculate. Must be greater than or equal to 1.
+
+### `calc.atanh`
+
+Calculates the inverse hyperbolic tangent of a number.
+
+The inverse hyperbolic tangent of 𝑥 is defined as follows:
+
+12ln(1+𝑥1−𝑥)
+
+```typst
+#calc.atanh(0) \
+#calc.atanh(0.5)
+```
+
+```typst
+calc.atanh(value: float) -> float
+```
+
+#### `value`
+
+[float](float.md)
+
+The number whose inverse hyperbolic tangent to calculate. Must be between −1 and 1 (exclusive).
+
+### `calc.log`
 
 Calculates the logarithm of a number.
 
-If the base is not specified, the logarithm is calculated in base 10.
+If the base is not specified, the logarithm is calculated in base ten.
 
 ```typst
 #calc.log(100)
 ```
 
 ```typst
-#calc.log(
-  value,
-  base: float
+calc.log(
+  value: int | float,
+  base: float,
 ) -> float
 ```
 
-## Parameters
+#### `value`
 
-- value:
-  - description: The number whose logarithm to calculate. Must be strictly positive.
-  - type: int | float
-  - default: None
-- base:
-  - description: The base of the logarithm. May not be zero.
-  - type: float
-  - default: 10.0
+[int](int.md) or [float](float.md)
 
-# calc.ln
+The number whose logarithm to calculate. Must be strictly positive.
+
+#### `base`
+
+[float](float.md)
+
+Default: 10.0
+
+The base of the logarithm. May not be zero.
+
+### `calc.ln`
 
 Calculates the natural logarithm of a number.
 
@@ -397,19 +456,38 @@ Calculates the natural logarithm of a number.
 ```
 
 ```typst
-#calc.ln(
-  value
-) -> float
+calc.ln(value: int | float) -> float
 ```
 
-## Parameters
+#### `value`
 
-- value:
-  - description: The number whose logarithm to calculate. Must be strictly positive.
-  - type: int | float
-  - default: None
+[int](int.md) or [float](float.md)
 
-# calc.fact
+The number whose logarithm to calculate. Must be strictly positive.
+
+### `calc.erf`
+
+Applies the error function to a number.
+
+The value of the error function at 𝑥 is defined as follows:
+
+2𝜋∫0𝑥𝑒−𝑡2d𝑡
+
+```typst
+#calc.erf(0.2)
+```
+
+```typst
+calc.erf(value: float) -> float
+```
+
+#### `value`
+
+[float](float.md)
+
+The number at which to calculate the error function.
+
+### `calc.fact`
 
 Calculates the factorial of a number.
 
@@ -418,76 +496,78 @@ Calculates the factorial of a number.
 ```
 
 ```typst
-#calc.fact(
-  number
-) -> int
+calc.fact(number: int) -> int
 ```
 
-## Parameters
+#### `number`
 
-- number:
-  - description: The number whose factorial to calculate. Must be non-negative.
-  - type: int
-  - default: None
+[int](int.md)
 
-# calc.perm
+The number whose factorial to calculate. Must be non-negative.
+
+### `calc.perm`
 
 Calculates a permutation.
 
-Returns the `k`-permutation of `n`, or the number of ways to choose `k` items from a set of `n` with regard to order.
+Returns the 𝑘\-permutation of 𝑛, or the number of ways to choose 𝑘 items from a set of 𝑛 with regard to order, defined as follows:
+
+{0if𝑘\>𝑛𝑛!(𝑛−𝑘)!if𝑘≤𝑛
 
 ```typst
-$ "perm"(n, k) &= n!/((n - k)!) \
-  "perm"(5, 3) &= #calc.perm(5, 3) $
+#calc.perm(5, 3)
 ```
 
 ```typst
-#calc.perm(
-  base,
-  numbers
+calc.perm(
+  base: int,
+  numbers: int,
 ) -> int
 ```
 
-## Parameters
+#### `base`
 
-- base:
-  - description: The base number. Must be non-negative.
-  - type: int
-  - default: None
-- numbers:
-  - description: The number of permutations. Must be non-negative.
-  - type: int
-  - default: None
+[int](int.md)
 
-# calc.binom
+The value of 𝑛: The number of items to choose from. Must be non-negative.
+
+#### `numbers`
+
+[int](int.md)
+
+The value of 𝑘: The number of items to choose. Must be non-negative.
+
+### `calc.binom`
 
 Calculates a binomial coefficient.
 
-Returns the `k`-combination of `n`, or the number of ways to choose `k` items from a set of `n` without regard to order.
+Returns the 𝑘\-combination of 𝑛, or the number of ways to choose 𝑘 items from a set of 𝑛 without regard to order, defined as follows:
+
+{𝑛!𝑘!(𝑛−𝑘)!if0≤𝑘≤𝑛0otherwise
 
 ```typst
 #calc.binom(10, 5)
 ```
 
 ```typst
-#calc.binom(
-  n,
-  k
+calc.binom(
+  n: int,
+  k: int,
 ) -> int
 ```
 
-## Parameters
+#### `n`
 
-- n:
-  - description: The upper coefficient. Must be non-negative.
-  - type: int
-  - default: None
-- k:
-  - description: The lower coefficient. Must be non-negative.
-  - type: int
-  - default: None
+[int](int.md)
 
-# calc.gcd
+The value of 𝑛: The numbers of items to choose from. Must be non-negative.
+
+#### `k`
+
+[int](int.md)
+
+The value of 𝑘: The number of items to choose. Must be non-negative.
+
+### `calc.gcd`
 
 Calculates the greatest common divisor of two integers.
 
@@ -498,24 +578,25 @@ This will error if the result of integer division would be larger than the maxim
 ```
 
 ```typst
-#calc.gcd(
-  a,
-  b
+calc.gcd(
+  a: int,
+  b: int,
 ) -> int
 ```
 
-## Parameters
+#### `a`
 
-- a:
-  - description: The first integer.
-  - type: int
-  - default: None
-- b:
-  - description: The second integer.
-  - type: int
-  - default: None
+[int](int.md)
 
-# calc.lcm
+The first integer.
+
+#### `b`
+
+[int](int.md)
+
+The second integer.
+
+### `calc.lcm`
 
 Calculates the least common multiple of two integers.
 
@@ -524,30 +605,31 @@ Calculates the least common multiple of two integers.
 ```
 
 ```typst
-#calc.lcm(
-  a,
-  b
+calc.lcm(
+  a: int,
+  b: int,
 ) -> int
 ```
 
-## Parameters
+#### `a`
 
-- a:
-  - description: The first integer.
-  - type: int
-  - default: None
-- b:
-  - description: The second integer.
-  - type: int
-  - default: None
+[int](int.md)
 
-# calc.floor
+The first integer.
+
+#### `b`
+
+[int](int.md)
+
+The second integer.
+
+### `calc.floor`
 
 Rounds a number down to the nearest integer.
 
 If the number is already an integer, it is returned unchanged.
 
-Note that this function will always return an [integer](/docs/reference/foundations/int/), and will error if the resulting [`float`](/docs/reference/foundations/float/) or [`decimal`](/docs/reference/foundations/decimal/) is larger than the maximum 64-bit signed integer or smaller than the minimum for that type.
+Note that this function will always return an [integer](int.md), and will error if the resulting [`float`](float.md) or [`decimal`](decimal.md) is larger than the maximum 64-bit signed integer or smaller than the minimum for that type.
 
 ```typst
 #calc.floor(500.1)
@@ -557,25 +639,22 @@ Note that this function will always return an [integer](/docs/reference/foundati
 ```
 
 ```typst
-#calc.floor(
-  value
-) -> int
+calc.floor(value: int | float | decimal) -> int
 ```
 
-## Parameters
+#### `value`
 
-- value:
-  - description: The number to round down.
-  - type: int | float | decimal
-  - default: None
+[int](int.md) or [float](float.md) or [decimal](decimal.md)
 
-# calc.ceil
+The number to round down.
+
+### `calc.ceil`
 
 Rounds a number up to the nearest integer.
 
 If the number is already an integer, it is returned unchanged.
 
-Note that this function will always return an [integer](/docs/reference/foundations/int/), and will error if the resulting [`float`](/docs/reference/foundations/float/) or [`decimal`](/docs/reference/foundations/decimal/) is larger than the maximum 64-bit signed integer or smaller than the minimum for that type.
+Note that this function will always return an [integer](int.md), and will error if the resulting [`float`](float.md) or [`decimal`](decimal.md) is larger than the maximum 64-bit signed integer or smaller than the minimum for that type.
 
 ```typst
 #calc.ceil(500.1)
@@ -585,25 +664,22 @@ Note that this function will always return an [integer](/docs/reference/foundati
 ```
 
 ```typst
-#calc.ceil(
-  value
-) -> int
+calc.ceil(value: int | float | decimal) -> int
 ```
 
-## Parameters
+#### `value`
 
-- value:
-  - description: The number to round up.
-  - type: int | float | decimal
-  - default: None
+[int](int.md) or [float](float.md) or [decimal](decimal.md)
 
-# calc.trunc
+The number to round up.
+
+### `calc.trunc`
 
 Returns the integer part of a number.
 
 If the number is already an integer, it is returned unchanged.
 
-Note that this function will always return an [integer](/docs/reference/foundations/int/), and will error if the resulting [`float`](/docs/reference/foundations/float/) or [`decimal`](/docs/reference/foundations/decimal/) is larger than the maximum 64-bit signed integer or smaller than the minimum for that type.
+Note that this function will always return an [integer](int.md), and will error if the resulting [`float`](float.md) or [`decimal`](decimal.md) is larger than the maximum 64-bit signed integer or smaller than the minimum for that type.
 
 ```typst
 #calc.trunc(15.9)
@@ -613,19 +689,16 @@ Note that this function will always return an [integer](/docs/reference/foundati
 ```
 
 ```typst
-#calc.trunc(
-  value
-) -> int
+calc.trunc(value: int | float | decimal) -> int
 ```
 
-## Parameters
+#### `value`
 
-- value:
-  - description: The number to truncate.
-  - type: int | float | decimal
-  - default: None
+[int](int.md) or [float](float.md) or [decimal](decimal.md)
 
-# calc.fract
+The number to truncate.
+
+### `calc.fract`
 
 Returns the fractional part of a number.
 
@@ -638,19 +711,16 @@ If the number is an integer, returns `0`.
 ```
 
 ```typst
-#calc.fract(
-  value
-) -> int float decimal
+calc.fract(value: int | float | decimal) -> int | float | decimal
 ```
 
-## Parameters
+#### `value`
 
-- value:
-  - description: The number to truncate.
-  - type: int | float | decimal
-  - default: None
+[int](int.md) or [float](float.md) or [decimal](decimal.md)
 
-# calc.round
+The number to truncate.
+
+### `calc.round`
 
 Rounds a number to the nearest integer.
 
@@ -658,7 +728,7 @@ Half-integers are rounded away from zero.
 
 Optionally, a number of decimal places can be specified. If negative, its absolute value will indicate the amount of significant integer digits to remove before the decimal point.
 
-Note that this function will return the same type as the operand. That is, applying `round` to a [`float`](/docs/reference/foundations/float/) will return a `float`, and to a [`decimal`](/docs/reference/foundations/decimal/), another `decimal`. You may explicitly convert the output of this function to an integer with [`int`](/docs/reference/foundations/int/), but note that such a conversion will error if the `float` or `decimal` is larger than the maximum 64-bit signed integer or smaller than the minimum integer.
+Note that this function will return the same type as the operand. That is, applying `round` to a [`float`](float.md) will return a `float`, and to a [`decimal`](decimal.md), another `decimal`. You may explicitly convert the output of this function to an integer with [`int`](int.md), but note that such a conversion will error if the `float` or `decimal` is larger than the maximum 64-bit signed integer or smaller than the minimum integer.
 
 In addition, this function can error if there is an attempt to round beyond the maximum or minimum integer or `decimal`. If the number is a `float`, such an attempt will cause `float.inf` or `-float.inf` to be returned for maximum and minimum respectively.
 
@@ -678,24 +748,29 @@ In addition, this function can error if there is an attempt to round beyond the 
 ```
 
 ```typst
-#calc.round(
-  value,
-  digits: int
-) -> int float decimal
+calc.round(
+  value: int | float | decimal,
+  digits: int,
+) -> int | float | decimal
 ```
 
-## Parameters
+#### `value`
 
-- value:
-  - description: The number to round.
-  - type: int | float | decimal
-  - default: None
-- digits:
-  - description: If positive, the number of decimal places. If negative, the number of significant integer digits that should be removed before the decimal point.
-  - type: int
-  - default: 0
+[int](int.md) or [float](float.md) or [decimal](decimal.md)
 
-# calc.clamp
+The number to round.
+
+#### `digits`
+
+[int](int.md)
+
+Default: 0
+
+If positive, the number of decimal places.
+
+If negative, the number of significant integer digits that should be removed before the decimal point.
+
+### `calc.clamp`
 
 Clamps a number between a minimum and maximum value.
 
@@ -708,29 +783,32 @@ Clamps a number between a minimum and maximum value.
 ```
 
 ```typst
-#calc.clamp(
-  value,
-  min,
-  max
-) -> int float decimal
+calc.clamp(
+  value: int | float | decimal,
+  min: int | float | decimal,
+  max: int | float | decimal,
+) -> int | float | decimal
 ```
 
-## Parameters
+#### `value`
 
-- value:
-  - description: The number to clamp.
-  - type: int | float | decimal
-  - default: None
-- min:
-  - description: The inclusive minimum value.
-  - type: int | float | decimal
-  - default: None
-- max:
-  - description: The inclusive maximum value.
-  - type: int | float | decimal
-  - default: None
+[int](int.md) or [float](float.md) or [decimal](decimal.md)
 
-# calc.min
+The number to clamp.
+
+#### `min`
+
+[int](int.md) or [float](float.md) or [decimal](decimal.md)
+
+The inclusive minimum value.
+
+#### `max`
+
+[int](int.md) or [float](float.md) or [decimal](decimal.md)
+
+The inclusive maximum value.
+
+### `calc.min`
 
 Determines the minimum of a sequence of values.
 
@@ -740,19 +818,16 @@ Determines the minimum of a sequence of values.
 ```
 
 ```typst
-#calc.min(
-  values
-) -> any
+calc.min(values: any) -> any
 ```
 
-## Parameters
+#### `values`
 
-- values:
-  - description: The sequence of values from which to extract the minimum. Must not be empty.
-  - type: any
-  - default: None
+any
 
-# calc.max
+The sequence of values from which to extract the minimum. Must not be empty.
+
+### `calc.max`
 
 Determines the maximum of a sequence of values.
 
@@ -762,19 +837,16 @@ Determines the maximum of a sequence of values.
 ```
 
 ```typst
-#calc.max(
-  values
-) -> any
+calc.max(values: any) -> any
 ```
 
-## Parameters
+#### `values`
 
-- values:
-  - description: The sequence of values from which to extract the maximum. Must not be empty.
-  - type: any
-  - default: None
+any
 
-# calc.even
+The sequence of values from which to extract the maximum. Must not be empty.
+
+### `calc.even`
 
 Determines whether an integer is even.
 
@@ -785,19 +857,16 @@ Determines whether an integer is even.
 ```
 
 ```typst
-#calc.even(
-  value
-) -> bool
+calc.even(value: int) -> bool
 ```
 
-## Parameters
+#### `value`
 
-- value:
-  - description: The number to check for evenness.
-  - type: int
-  - default: None
+[int](int.md)
 
-# calc.odd
+The number to check for evenness.
+
+### `calc.odd`
 
 Determines whether an integer is odd.
 
@@ -808,25 +877,22 @@ Determines whether an integer is odd.
 ```
 
 ```typst
-#calc.odd(
-  value
-) -> bool
+calc.odd(value: int) -> bool
 ```
 
-## Parameters
+#### `value`
 
-- value:
-  - description: The number to check for oddness.
-  - type: int
-  - default: None
+[int](int.md)
 
-# calc.rem
+The number to check for oddness.
+
+### `calc.rem`
 
 Calculates the remainder of two numbers.
 
 The value `calc.rem(x, y)` always has the same sign as `x`, and is smaller in magnitude than `y`.
 
-This can error if given a [`decimal`](/docs/reference/foundations/decimal/) input and the dividend is too small in magnitude compared to the divisor.
+This can error if given a [`decimal`](decimal.md) input and the dividend is too small in magnitude compared to the divisor.
 
 ```typst
 #calc.rem(7, 3) \
@@ -837,24 +903,25 @@ This can error if given a [`decimal`](/docs/reference/foundations/decimal/) inpu
 ```
 
 ```typst
-#calc.rem(
-  dividend,
-  divisor
-) -> int float decimal
+calc.rem(
+  dividend: int | float | decimal,
+  divisor: int | float | decimal,
+) -> int | float | decimal
 ```
 
-## Parameters
+#### `dividend`
 
-- dividend:
-  - description: The dividend of the remainder.
-  - type: int | float | decimal
-  - default: None
-- divisor:
-  - description: The divisor of the remainder.
-  - type: int | float | decimal
-  - default: None
+[int](int.md) or [float](float.md) or [decimal](decimal.md)
 
-# calc.div-euclid
+The dividend of the remainder.
+
+#### `divisor`
+
+[int](int.md) or [float](float.md) or [decimal](decimal.md)
+
+The divisor of the remainder.
+
+### `calc.div-euclid`
 
 Performs euclidean division of two numbers.
 
@@ -872,30 +939,31 @@ This can error if the resulting number is larger than the maximum value or small
 ```
 
 ```typst
-#calc.div-euclid(
-  dividend,
-  divisor
-) -> int float decimal
+calc.div-euclid(
+  dividend: int | float | decimal,
+  divisor: int | float | decimal,
+) -> int | float | decimal
 ```
 
-## Parameters
+#### `dividend`
 
-- dividend:
-  - description: The dividend of the division.
-  - type: int | float | decimal
-  - default: None
-- divisor:
-  - description: The divisor of the division.
-  - type: int | float | decimal
-  - default: None
+[int](int.md) or [float](float.md) or [decimal](decimal.md)
 
-# calc.rem-euclid
+The dividend of the division.
+
+#### `divisor`
+
+[int](int.md) or [float](float.md) or [decimal](decimal.md)
+
+The divisor of the division.
+
+### `calc.rem-euclid`
 
 This calculates the least nonnegative remainder of a division.
 
 Warning: Due to a floating point round-off error, the remainder may equal the absolute value of the divisor if the dividend is much smaller in magnitude than the divisor and the dividend is negative. This only applies for floating point inputs.
 
-In addition, this can error if given a [`decimal`](/docs/reference/foundations/decimal/) input and the dividend is too small in magnitude compared to the divisor.
+In addition, this can error if given a [`decimal`](decimal.md) input and the dividend is too small in magnitude compared to the divisor.
 
 ```typst
 #calc.rem-euclid(7, 3) \
@@ -907,28 +975,29 @@ In addition, this can error if given a [`decimal`](/docs/reference/foundations/d
 ```
 
 ```typst
-#calc.rem-euclid(
-  dividend,
-  divisor
-) -> int float decimal
+calc.rem-euclid(
+  dividend: int | float | decimal,
+  divisor: int | float | decimal,
+) -> int | float | decimal
 ```
 
-## Parameters
+#### `dividend`
 
-- dividend:
-  - description: The dividend of the remainder.
-  - type: int | float | decimal
-  - default: None
-- divisor:
-  - description: The divisor of the remainder.
-  - type: int | float | decimal
-  - default: None
+[int](int.md) or [float](float.md) or [decimal](decimal.md)
 
-# calc.quo
+The dividend of the remainder.
+
+#### `divisor`
+
+[int](int.md) or [float](float.md) or [decimal](decimal.md)
+
+The divisor of the remainder.
+
+### `calc.quo`
 
 Calculates the quotient (floored division) of two numbers.
 
-Note that this function will always return an [integer](/docs/reference/foundations/int/), and will error if the resulting number is larger than the maximum 64-bit signed integer or smaller than the minimum for that type.
+Note that this function will always return an [integer](int.md), and will error if the resulting number is larger than the maximum 64-bit signed integer or smaller than the minimum for that type.
 
 ```typst
 $ "quo"(a, b) &= floor(a/b) \
@@ -937,26 +1006,31 @@ $ "quo"(a, b) &= floor(a/b) \
 ```
 
 ```typst
-#calc.quo(
-  dividend,
-  divisor
+calc.quo(
+  dividend: int | float | decimal,
+  divisor: int | float | decimal,
 ) -> int
 ```
 
-## Parameters
+#### `dividend`
 
-- dividend:
-  - description: The dividend of the quotient.
-  - type: int | float | decimal
-  - default: None
-- divisor:
-  - description: The divisor of the quotient.
-  - type: int | float | decimal
-  - default: None
+[int](int.md) or [float](float.md) or [decimal](decimal.md)
 
-# calc.norm
+The dividend of the quotient.
 
-Calculates the p-norm of a sequence of values.
+#### `divisor`
+
+[int](int.md) or [float](float.md) or [decimal](decimal.md)
+
+The divisor of the quotient.
+
+### `calc.norm`
+
+Calculates the 𝑝\-norm of a sequence of values.
+
+The 𝑝\-norm of 𝑥1,…,𝑥𝑛 is defined as follows:
+
+{(∑𝑖\=1𝑛|𝑥𝑖|𝑝)1/𝑝if0<𝑝<+∞max𝑖\=1𝑛|𝑥𝑖|if𝑝\=+∞
 
 ```typst
 #calc.norm(1, 2, -3, 0.5) \
@@ -964,21 +1038,26 @@ Calculates the p-norm of a sequence of values.
 ```
 
 ```typst
-#calc.norm(
+calc.norm(
   p: float,
-  values
+  values: float,
 ) -> float
 ```
 
-## Parameters
+#### `p`
 
-- p:
-  - description: The p value to calculate the p-norm of.
-  - type: float
-  - default: 2.0
-- values:
-  - description: The sequence of values from which to calculate the p-norm. Returns `0.0` if empty.
-  - type: float
-  - default: None
+[float](float.md)
 
+Default: 2.0
 
+The value of 𝑝. Must be greater than zero.
+
+The default value of `2.0` corresponds to the Euclidean norm:
+
+∑𝑖\=1𝑛𝑥𝑖2
+
+#### `values`
+
+[float](float.md)
+
+The sequence of values to calculate the 𝑝\-norm of. Returns `0.0` if empty.

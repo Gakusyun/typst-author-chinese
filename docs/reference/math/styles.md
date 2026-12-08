@@ -2,9 +2,11 @@
 
 Alternate letterforms within formulas.
 
-These functions are distinct from the [`text`](/docs/reference/text/text/) function because math fonts contain multiple variants of each letter.
+These functions are distinct from the [`text`](../text/text.md) function because math fonts contain multiple variants of each letter.
 
-# math.upright
+## Functions
+
+### `upright`
 
 Upright (non-italic) font style in math.
 
@@ -13,38 +15,32 @@ $ upright(A) != A $
 ```
 
 ```typst
-#math.upright(
-  body
-) -> content
+math.upright(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The content to style.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# math.italic
+The content to style.
+
+### `italic`
 
 Italic font style in math.
 
 For roman letters and greek lowercase letters, this is already the default.
 
 ```typst
-#math.italic(
-  body
-) -> content
+math.italic(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The content to style.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# math.bold
+The content to style.
+
+### `bold`
 
 Bold font style in math.
 
@@ -53,16 +49,11 @@ $ bold(A) := B^+ $
 ```
 
 ```typst
-#math.bold(
-  body
-) -> content
+math.bold(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The content to style.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-
+The content to style.

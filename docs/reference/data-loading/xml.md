@@ -6,9 +6,9 @@ Reads structured data from an XML file.
 
 The XML file is parsed into an array of dictionaries and strings. XML nodes can be elements or strings. Elements are represented as dictionaries with the following keys:
 
-- `tag`: The name of the element as a string.
-- `attrs`: A dictionary of the element's attributes as strings.
-- `children`: An array of the element's child nodes.
+-   `tag`: The name of the element as a string.
+-   `attrs`: A dictionary of the element’s attributes as strings.
+-   `children`: An array of the element’s child nodes.
 
 The XML file in the example contains a root `news` tag with multiple `article` tags. Each article has a `title`, `author`, and `content` tag. The `content` tag contains one or more paragraphs, which are represented as `p` tags.
 
@@ -47,36 +47,14 @@ The XML file in the example contains a root `news` tag with multiple `article` t
 }
 ```
 
-```typst
-#xml(
-  source
-) -> any
-```
-
 ## Parameters
 
-- source:
-  - description: A [path](/docs/reference/syntax/#paths) to an XML file or raw XML bytes.
-  - type: str | bytes
-  - default: None
-
-
-## Definitions
-### xml.decode
-
-Reads structured data from an XML string/bytes.
-
 ```typst
-#xml.decode(
-  data
-) -> any
+xml(source: str | path | bytes) -> any
 ```
 
-#### Parameters
+### `source`
 
-- data:
-  - description: XML data.
-  - type: str | bytes
-  - default: None
+[str](../foundations/str.md) or [path](../foundations/path.md) or [bytes](../foundations/bytes.md)
 
-
+A path to an XML file or raw XML bytes.

@@ -17,52 +17,54 @@ $ \{ (x / y) \} $
 $ { (a / b), a, b in (0; 1/2] } $
 ```
 
-# math.lr
+## Functions
+
+### `lr`Element
 
 Scales delimiters.
 
 While matched delimiters scale by default, this can be used to scale unmatched delimiters and to control the delimiter scaling more precisely.
 
 ```typst
-#math.lr(
+math.lr(
   size: relative,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `size`
 
-- size:
-  - description: The size of the brackets, relative to the height of the wrapped content.
-  - type: relative
-  - default: 100 % + 0pt
-- body:
-  - description: The delimited content, including the delimiters.
-  - type: content
-  - default: None
+[relative](../layout/relative.md)
 
-# math.mid
+Default: 100% + 0pt
+
+The size of the brackets, relative to the height of the wrapped content.
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The delimited content, including the delimiters.
+
+### `mid`Element
 
 Scales delimiters vertically to the nearest surrounding `lr()` group.
 
 ```typst
-$ { x mid(|) sum_(i=1)^n w_i|f_i (x)| < 1 } $
+$ { x mid(|) sum_(i=1)^n w_i abs(f_i (x)) < 1 } $
 ```
 
 ```typst
-#math.mid(
-  body
-) -> content
+math.mid(body: content) -> content
 ```
 
-## Parameters
+#### `body`
 
-- body:
-  - description: The content to be scaled.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
-# math.abs
+The content to be scaled.
+
+### `abs`
 
 Takes the absolute value of an expression.
 
@@ -71,24 +73,27 @@ $ abs(x/2) $
 ```
 
 ```typst
-#math.abs(
+math.abs(
   size: relative,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `size`
 
-- size:
-  - description: The size of the brackets, relative to the height of the wrapped content.
-  - type: relative
-  - default: None
-- body:
-  - description: The expression to take the absolute value of.
-  - type: content
-  - default: None
+[relative](../layout/relative.md)
 
-# math.norm
+The size of the brackets, relative to the height of the wrapped content.
+
+Default: The current value of [`lr.size`](#functions-lr-size).
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The expression to take the absolute value of.
+
+### `norm`
 
 Takes the norm of an expression.
 
@@ -97,24 +102,27 @@ $ norm(x/2) $
 ```
 
 ```typst
-#math.norm(
+math.norm(
   size: relative,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `size`
 
-- size:
-  - description: The size of the brackets, relative to the height of the wrapped content.
-  - type: relative
-  - default: None
-- body:
-  - description: The expression to take the norm of.
-  - type: content
-  - default: None
+[relative](../layout/relative.md)
 
-# math.floor
+The size of the brackets, relative to the height of the wrapped content.
+
+Default: The current value of [`lr.size`](#functions-lr-size).
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The expression to take the norm of.
+
+### `floor`
 
 Floors an expression.
 
@@ -123,24 +131,27 @@ $ floor(x/2) $
 ```
 
 ```typst
-#math.floor(
+math.floor(
   size: relative,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `size`
 
-- size:
-  - description: The size of the brackets, relative to the height of the wrapped content.
-  - type: relative
-  - default: None
-- body:
-  - description: The expression to floor.
-  - type: content
-  - default: None
+[relative](../layout/relative.md)
 
-# math.ceil
+The size of the brackets, relative to the height of the wrapped content.
+
+Default: The current value of [`lr.size`](#functions-lr-size).
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The expression to floor.
+
+### `ceil`
 
 Ceils an expression.
 
@@ -149,24 +160,27 @@ $ ceil(x/2) $
 ```
 
 ```typst
-#math.ceil(
+math.ceil(
   size: relative,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `size`
 
-- size:
-  - description: The size of the brackets, relative to the height of the wrapped content.
-  - type: relative
-  - default: None
-- body:
-  - description: The expression to ceil.
-  - type: content
-  - default: None
+[relative](../layout/relative.md)
 
-# math.round
+The size of the brackets, relative to the height of the wrapped content.
+
+Default: The current value of [`lr.size`](#functions-lr-size).
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The expression to ceil.
+
+### `round`
 
 Rounds an expression.
 
@@ -175,21 +189,22 @@ $ round(x/2) $
 ```
 
 ```typst
-#math.round(
+math.round(
   size: relative,
-  body
+  body: content,
 ) -> content
 ```
 
-## Parameters
+#### `size`
 
-- size:
-  - description: The size of the brackets, relative to the height of the wrapped content.
-  - type: relative
-  - default: None
-- body:
-  - description: The expression to round.
-  - type: content
-  - default: None
+[relative](../layout/relative.md)
 
+The size of the brackets, relative to the height of the wrapped content.
 
+Default: The current value of [`lr.size`](#functions-lr-size).
+
+#### `body`
+
+[content](../foundations/content.md)
+
+The expression to round.

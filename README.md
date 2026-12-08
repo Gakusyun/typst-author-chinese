@@ -31,7 +31,8 @@ git clone https://github.com/Gakusyun/typst-author-chinese.git ~/.codex/skills/t
 
 - 生成、编辑、调试 Typst（`.typ`）文档
 - 中文排版专项支持：字体配置、首行缩进、标点挤压、中英混排
-- 内置完整 Typst 参考文档（语法、样式、脚本、数学等）
+- 内置完整 Typst 0.15.1 参考文档（语法、样式、脚本、数学等）
+- 0.15 迁移指南：破坏性变更、新特性与升级检查清单
 - 编译验证（需 `typst`）
 
 ## 验证命令
@@ -67,6 +68,7 @@ typst-author-chinese/
     ├── list.md
     ├── bibliography.md
     ├── templates.md      # 可套用模板
+    ├── typst-0.15.md     # 0.15 迁移与新特性
     ├── docs-index.md     # Typst 官方文档索引
     └── cli/              # Typst CLI 命令参考
         ├── README.md

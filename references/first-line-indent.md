@@ -10,6 +10,14 @@
 
 如果只想让标题后缩进（其他元素后不缩进），不要用 `all: true`，而是对特定元素单独处理。
 
+Typst 0.15 起 `par.first-line-indent` 会折叠（fold），多条 `set par` 中的部分字典会自动合并，可以分开写：
+
+```typst
+#set par(first-line-indent: (amount: 2em))
+#set par(first-line-indent: (all: true))
+// 等价于 (amount: 2em, all: true)
+```
+
 ## 块级元素后不缩进
 
 行间公式后的文本会被错误缩进，因为公式被当作段间分隔。

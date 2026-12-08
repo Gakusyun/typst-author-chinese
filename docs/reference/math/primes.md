@@ -12,17 +12,14 @@ $ a'''_b = a^'''_b $
 
 This function has dedicated syntax: use apostrophes instead of primes. They will automatically attach to the previous element, moving superscripts to the next level.
 
-```typst
-#math.primes(
-  count
-) -> content
-```
-
 ## Parameters
 
-- count:
-  - description: The number of grouped primes.
-  - type: int
-  - default: None
+```typst
+math.primes(count: int) -> content
+```
 
+### `count`
 
+[int](../foundations/int.md)
+
+The number of grouped primes.

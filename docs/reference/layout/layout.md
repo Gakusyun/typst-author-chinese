@@ -2,9 +2,9 @@
 
 # layout
 
-Provides access to the current outer container's (or page's, if none) dimensions (width and height).
+Provides access to the current outer container’s (or page’s, if none) dimensions (width and height).
 
-Accepts a function that receives a single parameter, which is a dictionary with keys `width` and `height`, both of type [`length`](/docs/reference/layout/length/). The function is provided [context](/docs/reference/context/), meaning you don't need to use it in combination with the `context` keyword. This is why [`measure`](/docs/reference/layout/measure/) can be called in the example below.
+Accepts a function that receives a single parameter, which is a dictionary with keys `width` and `height`, both of type [`length`](length.md). The function is provided [context](../context.md), meaning you don’t need to use it in combination with the `context` keyword. This is why [`measure`](measure.md) can be called in the example below.
 
 ```typst
 #let text = lorem(30)
@@ -19,11 +19,11 @@ Accepts a function that receives a single parameter, which is a dictionary with 
 ])
 ```
 
-Note that the `layout` function forces its contents into a [block](/docs/reference/layout/block/)-level container, so placement relative to the page or pagebreaks are not possible within it.
+Note that the `layout` function forces its contents into a [block](block.md)\-level container, so placement relative to the page or pagebreaks are not possible within it.
 
-If the `layout` call is placed inside a box with a width of `800pt` and a height of `400pt`, then the specified function will be given the argument `(width: 800pt, height: 400pt)`. If it is placed directly into the page, it receives the page's dimensions minus its margins. This is mostly useful in combination with [measurement](/docs/reference/layout/measure/).
+If the `layout` call is placed inside a box with a width of `800pt` and a height of `400pt`, then the specified function will be given the argument `(width: 800pt, height: 400pt)`. If it is placed directly into the page, it receives the page’s dimensions minus its margins. This is mostly useful in combination with [measurement](measure.md).
 
-To retrieve the _remaining_ height of the page rather than its full size, you can wrap your `layout` call in a `block(height: 1fr)`. This works because the block automatically grows to fill the remaining space (see the [fraction](/docs/reference/layout/fraction/) documentation for more details).
+To retrieve the _remaining_ height of the page rather than its full size, you can wrap your `layout` call in a `block(height: 1fr)`. This works because the block automatically grows to fill the remaining space (see the [fraction](fraction.md) documentation for more details).
 
 ```typst
 #set page(height: 150pt)
@@ -35,7 +35,7 @@ To retrieve the _remaining_ height of the page rather than its full size, you ca
 ]))
 ```
 
-You can also use this function to resolve a [`ratio`](/docs/reference/layout/ratio/) to a fixed length. This might come in handy if you're building your own layout abstractions.
+You can also use this function to resolve a [`ratio`](ratio.md) to a fixed length. This might come in handy if you’re building your own layout abstractions.
 
 ```typst
 #layout(size => {
@@ -46,17 +46,18 @@ You can also use this function to resolve a [`ratio`](/docs/reference/layout/rat
 
 Note that the width or height provided by `layout` will be infinite if the corresponding page dimension is set to `auto`.
 
-```typst
-#layout(
-  func
-) -> content
-```
-
 ## Parameters
 
-- func:
-  - description: A function to call with the outer container\'s size. Its return value is displayed in the document. The container\'s size is given as a [dictionary](/docs/reference/foundations/dictionary/) with the keys `width` and `height`, both of type [`length`](/docs/reference/layout/length/). This function is called once for each time the content returned by `layout` appears in the document. This makes it possible to generate content that depends on the dimensions of its container.
-  - type: function
-  - default: None
+```typst
+layout(func: function) -> content
+```
 
+### `func`
 
+[function](../foundations/function.md)
+
+A function to call with the outer container’s size. Its return value is displayed in the document.
+
+The container’s size is given as a [dictionary](../foundations/dictionary.md) with the keys `width` and `height`, both of type [`length`](length.md).
+
+This function is called once for each time the content returned by `layout` appears in the document. This makes it possible to generate content that depends on the dimensions of its container.

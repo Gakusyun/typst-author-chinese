@@ -11,22 +11,23 @@ $ binom(n, k) $
 $ binom(n, k_1, k_2, k_3, ..., k_m) $
 ```
 
+## Parameters
+
 ```typst
-#math.binom(
-  upper,
-  lower
+math.binom(
+  upper: content,
+  lower: content,
 ) -> content
 ```
 
-## Parameters
+### `upper`
 
-- upper:
-  - description: The binomial\'s upper index.
-  - type: content
-  - default: None
-- lower:
-  - description: The binomial\'s lower index.
-  - type: content
-  - default: None
+[content](../foundations/content.md)
 
+The binomial’s upper index.
 
+### `lower`
+
+[content](../foundations/content.md)
+
+The binomial’s lower index.

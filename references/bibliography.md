@@ -42,6 +42,44 @@
 #bibliography("refs.bib", style: "ieee")
 ```
 
+Typst 0.15 起重命名了部分 CSL 样式：`vancouver` → `nlm-citation-sequence`，`vancouver-superscript` → `nlm-citation-sequence-superscript`，`council-of-science-editors` → `cse-citation-sequence-brackets-8th-edition`，`modern-language-association-8`/`mla-8` → `modern-language-association`/`mla`。旧名会给出弃用提示。
+
+## 多篇参考文献（0.15+）
+
+一个文档可以包含多篇文献表。默认 `target: auto` 时，Typst 会把引用分配给最近的、包含该 key 的文献表（优先后续，其次前面），因此按章节放多个 `bibliography` 通常即可：
+
+```typst
+= 第一章
+引用 @a。
+
+#bibliography("refs1.bib")
+
+= 第二章
+引用 @b。
+
+#bibliography("refs2.bib", group: none)
+```
+
+需要精确限定某篇文献表收录哪些引用时，用 `target` 选择器。下面的组件让每章拥有独立文献表，只收录本章内的引用：
+
+```typst
+#let chapter-bib(body) = context block[
+  #body
+  #bibliography(
+    "refs.bib",
+    target: selector(cite).within(here()),
+    group: none,
+  )
+]
+
+= 第一章
+#chapter-bib[
+  引用 @a。
+]
+```
+
+`target` 接受标签、选择器、位置或函数。`group` 为 `none` 时各组独立编号，为字符串时同名组共享编号。
+
 ## 引用编号上标
 
 引用编号飞出括号时，禁用排版上标：

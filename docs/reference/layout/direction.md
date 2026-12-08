@@ -4,22 +4,21 @@ The four directions into which content can be laid out.
 
 Possible values are:
 
-- `ltr`: Left to right.
-- `rtl`: Right to left.
-- `ttb`: Top to bottom.
-- `btt`: Bottom to top.
+-   `ltr`: Left to right.
+-   `rtl`: Right to left.
+-   `ttb`: Top to bottom.
+-   `btt`: Bottom to top.
 
-These values are available globally and also in the direction type's scope, so you can write either of the following two:
+These values are available globally and also in the direction type’s scope, so you can write either of the following two:
 
 ```typst
 #stack(dir: rtl)[A][B][C]
 #stack(dir: direction.rtl)[A][B][C]
 ```
 
+## Definitions
 
-## Methods
-
-## direction.from
+### `direction.from`
 
 Returns a direction from a starting point.
 
@@ -31,19 +30,14 @@ Returns a direction from a starting point.
 ```
 
 ```typst
-#direction.from(
-  side
-) -> direction
+direction.from(side: alignment) -> direction
 ```
 
-### Parameters
+#### `side`
 
-- side:
-  - description: 
-  - type: alignment
-  - default: None
+[alignment](alignment.md)
 
-## direction.to
+### `direction.to`
 
 Returns a direction from an end point.
 
@@ -55,19 +49,14 @@ Returns a direction from an end point.
 ```
 
 ```typst
-#direction.to(
-  side
-) -> direction
+direction.to(side: alignment) -> direction
 ```
 
-### Parameters
+#### `side`
 
-- side:
-  - description: 
-  - type: alignment
-  - default: None
+[alignment](alignment.md)
 
-## direction.axis
+### `direction.axis`
 
 The axis this direction belongs to, either `"horizontal"` or `"vertical"`.
 
@@ -76,7 +65,11 @@ The axis this direction belongs to, either `"horizontal"` or `"vertical"`.
 #ttb.axis()
 ```
 
-## direction.sign
+```typst
+direction.axis() -> str
+```
+
+### `direction.sign`
 
 The corresponding sign, for use in calculations.
 
@@ -87,7 +80,11 @@ The corresponding sign, for use in calculations.
 #btt.sign()
 ```
 
-## direction.start
+```typst
+direction.sign() -> int
+```
+
+### `direction.start`
 
 The start point of this direction, as an alignment.
 
@@ -98,7 +95,11 @@ The start point of this direction, as an alignment.
 #btt.start()
 ```
 
-## direction.end
+```typst
+direction.start() -> alignment
+```
+
+### `direction.end`
 
 The end point of this direction, as an alignment.
 
@@ -109,7 +110,11 @@ The end point of this direction, as an alignment.
 #btt.end()
 ```
 
-## direction.inv
+```typst
+direction.end() -> alignment
+```
+
+### `direction.inv`
 
 The inverse direction.
 
@@ -120,4 +125,6 @@ The inverse direction.
 #btt.inv()
 ```
 
-
+```typst
+direction.inv() -> direction
+```
